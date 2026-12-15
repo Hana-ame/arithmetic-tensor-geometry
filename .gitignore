@@ -1,0 +1,10 @@
+# 本地研究素材与截图（不入库）
+research/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编辑器/系统文件
+.DS_Store
+Thumbs.db
