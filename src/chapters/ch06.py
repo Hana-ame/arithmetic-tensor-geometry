@@ -191,7 +191,7 @@ def build():
             (r"I_r", r"\(r\times r\) 单位矩阵；目标 \(Y\) 在这块上的理想部分。"),
             (r"B", r"实际得到的块 \(Z_0+G_0\)，它等于 \(I_r-E_0\)；因为 \(Y=Z+G+E\)，移到残差上得到这式。"),
             (r"s", r"块 \(B\) 的秩；要证明它接近 \(r\)。"),
-            (r"\ge(1-\epsilon^2)r", r"证明：\(\ker B\) 上 \(E_0\) 等于恒等，故 \(\dim\ker B\le\|E_0\|_F^2\le\epsilon^2r\)，于是 \(s=r-\dim\ker B\ge(1-\epsilon^2)r\)。"),
+            (r"\ge(1-\epsilon^2)r", r"证明：因为 \(B=I_r-E_0\)，故在 \(\ker B\) 上 \(E_0\) 等于恒等。取 \(\ker B\) 的一组标准正交基 \(u_1,\dots,u_d\)（\(d=\dim\ker B\)）并扩充为 \(\mathbb R^r\) 的标准正交基；由 Frobenius 范数的正交不变性，\(\|E_0\|_F^2\ge\sum_{i=1}^{d}\|E_0u_i\|^2=\sum_{i=1}^{d}\|u_i\|^2=d\)，即 \(d\le\|E_0\|_F^2\le\epsilon^2r\)。于是 \(s=r-\dim\ker B\ge(1-\epsilon^2)r\)。"),
         ],
         label="第 1 步：单位阵块上的秩与误差", tag="B 级 · 证明细节"
     ))
@@ -341,9 +341,9 @@ def build():
         {
             "title": r"Corollary 1.2：单位正方形 \(D_S(8)\) 的每副本下界",
             "level": "核心 · 张量幂",
-            "q": r"<p>单位正方形四个顶点 \(S\)，取 \(Y=D_S(8)\)。设对每个 \(n\) 有分解 \(Y^{\otimes n}=Z_n+G_n+L_n\)，满足 \(b_n=n\)、\(q_n=n^2\)、\(\|L_n\|_F/\|Y\|_F^n=1/n\)，且 \(Z_n\) 是 \(2^{n/5}\) 个线乘积的张量限制之和。</p><ol><li>验证 Corollary 1.2 的两个条件；</li><li>写出每副本的渐近下界；</li><li>给出候选线乘积最大加权线长的下界。</li></ol>",
-            "hint": r"\(w(Y)=\Delta(S)\log_2 8=2\cdot3=6\)；\(b_n/q_n=1/n\to0\)；\(\log_2 m_n=n/5=o(n)\)。",
-            "a": r"<p><b>参考答案：</b></p><ol><li>\(b_n/q_n=n/n^2=1/n\to0\)；\(\|L_n\|_F/\|Y\|_F^n=1/n\to0\)，两个条件都满足。因此 \(\alpha_n=\log_2(1+3/n)\to0\)，\(\beta_n=b_n/(b_n+q_n)=n/(n+n^2)=1/(1+n)\to0\)。</li><li>\(w(Y)=\Delta(S)\log_2 8=2\times3=6\)。由 Corollary 1.2，\(\liminf_{n\to\infty}\mathcal P(Z_n)/n\ge6\)，即每副本至少保留 6 单位价格（因为正方形半周长 2，每个 8 值标签 3 比特）。</li><li>候选个数 \(m_n=2^{n/5}\)，\(\Delta(S)\log_2 m_n=2\cdot(n/5)=0.4n=o(n)\)。由分支求和界，某个候选线乘积的加权线长至少为 \(6n-o(n)\)；具体地，至少 \(6n-0.4n-o(n)=5.6n-o(n)\)（还要扣除误差项，误差项除 \(n\) 后趋于 0）。</li></ol>",
+            "q": r"<p>单位正方形四个顶点 \(S\)，取 \(Y=D_S(8)\)。设对每个 \(n\) 有分解 \(Y^{\otimes n}=Z_n+G_n+L_n\)，满足 \(b_n=n\)、\(q_n=n^2\)、\(\|L_n\|_F/\|Y\|_F^n=1/n\)，且 \(Z_n\) 是 \(2^{\sqrt n}\) 个线乘积的张量限制之和。</p><ol><li>验证 Corollary 1.2 的两个条件；</li><li>写出每副本的渐近下界；</li><li>给出候选线乘积最大加权线长的下界。</li></ol>",
+            "hint": r"\(w(Y)=\Delta(S)\log_2 8=2\cdot3=6\)；\(b_n/q_n=1/n\to0\)；\(\log_2 m_n=\sqrt n=o(n)\)。",
+            "a": r"<p><b>参考答案：</b></p><ol><li>\(b_n/q_n=n/n^2=1/n\to0\)；\(\|L_n\|_F/\|Y\|_F^n=1/n\to0\)，两个条件都满足。因此 \(\alpha_n=\log_2(1+3/n)\to0\)，\(\beta_n=b_n/(b_n+q_n)=n/(n+n^2)=1/(1+n)\to0\)。</li><li>\(w(Y)=\Delta(S)\log_2 8=2\times3=6\)。由 Corollary 1.2，\(\liminf_{n\to\infty}\mathcal P(Z_n)/n\ge6\)，即每副本至少保留 6 单位价格（因为正方形半周长 2，每个 8 值标签 3 比特）。</li><li>候选个数 \(m_n=2^{\sqrt n}\)，\(\Delta(S)\log_2 m_n=2\sqrt n=o(n)\)。由分支求和界，某个候选线乘积的加权线长至少为 \(6n-o(n)\)；具体地，至少 \(6n-2\sqrt n-o(n)=6n-o(n)\)（还要扣除误差项，误差项除 \(n\) 后趋于 0）。</li></ol>",
         },
         {
             "title": "主定理中的误差预算：为什么必须取张量幂",
