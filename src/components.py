@@ -222,7 +222,7 @@ def topbar(root):
     <a class="top-link hide-mobile" href="{root}index.html">学习地图</a>
     <a class="top-link hide-mobile" href="{root}chapters/09-exam.html">综合验收</a>
     <a class="top-link" href="{root}chapters/10-symbols.html">符号表</a>
-    <span class="progress-pill" data-progress-pill>门禁 0 / 9</span>
+    <span class="progress-pill" data-progress-pill>门禁 0 / 10</span>
   </nav>
 </header>
 """
@@ -250,7 +250,7 @@ def chapter_page(ch, chapters, groups, prev_ch, next_ch):
     if ch.get("examples"):
         items = []
         for i, ex in enumerate(ch["examples"], 1):
-            num = f'{ch["num"]}.{i}'
+            num = f'{ch.get("num_label", ch["num"])}.{i}'
             key = f'{ch["id"]}-ex{i}'
             items.append(example(num, ex["title"], ex["level"], ex["q"], ex.get("hint", ""), ex["a"], key, ex.get("badge", "")))
         ex_html = (
@@ -304,7 +304,7 @@ def chapter_page(ch, chapters, groups, prev_ch, next_ch):
 
     html = head(f'{ch["nav_num"]} · {ch["title"]} | 算术张量几何学习地图', ch.get("desc", ch["subtitle"]), root)
     html += f"""
-<body data-page="{ch["id"]}" data-root="{root}" data-chapter="{ch["num"]}">
+<body data-page="{ch["id"]}" data-root="{root}" data-chapter="{ch.get("num_label", ch["num"])}">
 {topbar(root)}
 <div class="layout">
 {sidebar_html(chapters, groups, ch["id"], root)}
@@ -369,7 +369,7 @@ def index_page(chapters, groups, body, hero_svg):
       <div class="status-main"><b>你的学习进度</b><span class="muted">（仅保存在本机浏览器）</span>
         <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
       </div>
-      <div class="center"><div class="small muted">已通过先修门禁</div><b data-progress-text>0 / 9</b></div>
+      <div class="center"><div class="small muted">已通过先修门禁</div><b data-progress-text>0 / 10</b></div>
       <a class="btn btn-primary btn-small" href="#roadmap">选择阶段</a>
     </div>
 

@@ -64,7 +64,7 @@ def build():
         label="间隙与高度预算：局部可以错，但加权总和受高度控制", tag="B 级 · 预印本推论"
     ))
     b.append(figure(
-        FIGURES["adelic_gap"](), 24,
+        FIGURES["adelic_gap"](), 29,
         r"Adelic 比较的局部间隙：每个位 \(v\) 有一根“外柱” \(H(T)+\lambda\ln F_v(T)\) 和一根“内柱” \(P_v(T)\)，两者高度差是间隙 \(g_v\ge0\)；按权重 \(n_v\) 加权求和后总间隙不超过 \(\lambda h_F(T)\)。",
         r"从左到右四个示例位：无穷位、\(v\mid2\)、\(v\mid5\)、\(v\mid3\)。外框顶部表示上界 \(H+\lambda\ln F_v\)，青色内柱是局部价格 \(P_v\)，顶部橙色部分是间隙 \(g_v\)。最右边小框总结 \(\sum_v n_v\mathbb E[g_v]\le\lambda h_F(T)\)；最底部提醒：标量时每个间隙都是 0，总间隙为 0，正是乘积公式。柱子只是示意高度，不对应具体数值。",
         fid="fig-adelicgap"
@@ -97,7 +97,7 @@ def build():
         label=r"\(\operatorname{diag}(1,p^m)\)：模 \(p\) 秩恒为 1，有限位间隙却随 \(m\) 增大", tag="B 级 · 预印本例子"
     ))
     b.append(figure(
-        FIGURES["diag_pm"](), 25,
+        FIGURES["diag_pm"](), 30,
         r"左：整数矩阵 \(\mathrm{diag}(1,p^m)\) 在 \(\mathbb Q\) 上秩为 2、几何价格 \(\ln2\)，模 \(p\) 约化后秩降为 1；右：\(p=2,\lambda=1\) 时，有限位间隙 \(g_v=\ln 2-\ln(1+2^{-m})\) 占 \(\ln2\) 的比例随 \(m\) 严格增大并趋于 1。",
         r"先看左边上下两个矩阵：上面是 \(\mathrm{diag}(1,p^m)\)，两个对角元都非零；模 \(p\) 约化后下对角元变成 0，只剩一个 1，所以 \(\mathbb F_p\) 上秩为 1——但两个整数元素 1 和 \(p^m\) 是互素的，通常的“公因数”看不见这个掉秩。右图的横轴是 \(m\)，纵轴是间隙除以 \(\ln2\)：从 \(m=0\) 的 0 上升到接近 1，金色虚线是极限 \(\ln2\)。",
         fid="fig-diagpm"
@@ -162,7 +162,7 @@ def build():
         label="标准背景：Hodge 过滤与 Griffiths 横截性", tag="A 级 · 标准 Hodge 理论（未在预印本中证明）"
     ))
     b.append(figure(
-        FIGURES["hodge_flag"](), 26,
+        FIGURES["hodge_flag"](), 31,
         r"Hodge 过滤是一列嵌套子空间 \(F^0\supset F^1\supset\cdots\)；Griffiths 横截性 \(\nabla(F^p)\subset F^{p-1}\otimes\Omega^1\) 限制微分只能把过滤层级往下推一步。",
         r"从下往上看，向量空间被分成一层层“旗子”：\(F^0\) 整空间，\(F^1\) 拿掉最低一层，\(F^2\) 再拿掉一层。右侧金色箭头表示求导 \(\nabla\)：它把 \(F^p\) 中的元素送到 \(F^{p-1}\)（允许下降一级），不能跳到更低以外的 \(F^{p-2}\) 里没有的关系；在高维权重中，这控制了周期映射的微分只能有特定形式。",
         fid="fig-hodgeflag"

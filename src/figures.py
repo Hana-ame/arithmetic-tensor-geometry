@@ -1173,6 +1173,272 @@ def fig_trace_lifting():
 
 
 # ---------------------------------------------------------------------------
+# 29. Gaussian prime types (ramified / inert / split)
+# ---------------------------------------------------------------------------
+def fig_gauss_prime_types():
+    b = []
+    b.append(rect(18, 14, 804, 372, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    b.append(T(420, 44, "有理素数在 Z[i] 中的三种行为：分歧、惰性、分裂", "lbl-sm", fill="#2f3d52", size=14.5))
+    panels = [
+        (28, "p = 2：分歧（ramified）", "2 = −i·(1+i)²", "#8b6414", "fill-warm", "gold"),
+        (292, "q ≡ 3 (mod 4)：惰性（inert）", "例 q = 3：仍为素元", "#6650a4", "fill-violet", "violet"),
+        (556, "p ≡ 1 (mod 4)：分裂（split）", "例 p = 5 = (2+i)(2−i)", "#0b5954", "fill-soft", "teal"),
+    ]
+    for idx, (x, title, headline, col, cls, dotc) in enumerate(panels):
+        b.append(rect(x, 66, 232, 272, 14, cls, f'stroke="{col}" stroke-width="1.5"'))
+        b.append(T(x + 116, 94, title, "lbl-sm", fill=col, size=12))
+        b.append(T(x + 116, 118, headline, "math", fill="#142033", size=14.5))
+        cx, cy = x + 116, 198
+        # tiny coordinate grid
+        if idx == 0:
+            sc = 26
+            for k in range(-2, 3):
+                b.append(line(cx + k * sc, cy - 2.2 * sc, cx + k * sc, cy + 2.2 * sc, "grid"))
+                b.append(line(cx - 2.2 * sc, cy - k * sc, cx + 2.2 * sc, cy - k * sc, "grid"))
+            b.append(line(cx - 2.4 * sc, cy, cx + 2.4 * sc, cy, "axis"))
+            b.append(line(cx, cy - 2.4 * sc, cx, cy + 2.4 * sc, "axis"))
+            for (a, c_) in [(1, 1), (-1, 1), (-1, -1), (1, -1)]:
+                b.append(circ(cx + a * sc, cy - c_ * sc, 6, "dot-gold"))
+            b.append(T(cx + sc + 10, cy - sc - 8, "1+i", "math", anchor="start", size=15, fill="#8b6414"))
+            b.append(T(x + 116, 292, "唯一素因子 1+i，指数 2", "small", size=11, fill="#142033"))
+            b.append(T(x + 116, 316, "N(1+i) = 2；4 个点都是相伴", "small", size=10.5))
+        elif idx == 1:
+            sc = 21
+            for k in range(-1, 2):
+                b.append(line(cx + k * sc, cy - 3.5 * sc, cx + k * sc, cy + 3.5 * sc, "grid"))
+                b.append(line(cx - 3.5 * sc, cy - k * sc, cx + 3.5 * sc, cy - k * sc, "grid"))
+            b.append(line(cx - 3.6 * sc, cy, cx + 3.6 * sc, cy, "axis"))
+            b.append(line(cx, cy - 3.6 * sc, cx, cy + 3.6 * sc, "axis"))
+            b.append(circ(cx + 3 * sc, cy, 6.5, "dot-violet"))
+            b.append(T(cx + 3 * sc, cy - 16, "3", "math", size=15, fill="#6650a4"))
+            b.append(T(x + 116, 292, "3 本身是高斯素数，不裂开", "small", size=11, fill="#142033"))
+            b.append(T(x + 116, 316, "N(3) = 3² = 9；商环 ≅ F₉", "small", size=10.5))
+        else:
+            sc = 24
+            for k in range(-1, 4):
+                b.append(line(cx + k * sc, cy - 2.2 * sc, cx + k * sc, cy + 2.2 * sc, "grid"))
+                b.append(line(cx - 1.4 * sc, cy - k * sc, cx + 3.8 * sc, cy - k * sc, "grid"))
+            b.append(line(cx - 1.6 * sc, cy, cx + 4.0 * sc, cy, "axis"))
+            b.append(line(cx, cy - 2.4 * sc, cx, cy + 2.4 * sc, "axis"))
+            b.append(circ(cx + 2 * sc, cy - sc, 6.5, "dot-teal"))
+            b.append(circ(cx + 2 * sc, cy + sc, 6.5, "dot-accent"))
+            b.append(T(cx + 2 * sc + 8, cy - sc - 8, "2+i", "math", anchor="start", size=14, fill="#0b5954"))
+            b.append(T(cx + 2 * sc + 8, cy + sc + 14, "2−i", "math", anchor="start", size=14, fill="#b63d1c"))
+            b.append(T(x + 116, 292, "5 = (2+i)(2−i)：两个不同素因子", "small", size=10.8, fill="#142033"))
+            b.append(T(x + 116, 316, "N(2±i) = 5；两个都叫高斯素数", "small", size=10.5))
+    b.append(T(420, 362, "更高次的 q 同理：q ≡ 3 (mod 4) 惰性；p ≡ 1 (mod 4) 分裂为 a±bi；2 分歧", "small", size=11, fill="#2f3d52"))
+    return wrap(840, 400, "高斯素数的三种类型", "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# 30. Euclidean division in Z[i]
+# ---------------------------------------------------------------------------
+def fig_gauss_division():
+    b = []
+    b.append(rect(18, 14, 764, 396, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    b.append(T(400, 44, "高斯整数的带余除法：选最近的格点，余数长度严格变小", "lbl-sm", fill="#2f3d52", size=14.5))
+    cx, cy, sc = 212, 220, 150
+    # unit square around q = 0
+    b.append(rect(cx - sc / 2, cy - sc / 2, sc, sc, 4, "fill-soft", 'stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 4"'))
+    # neighboring lattice points and faint grid
+    for k in (-1, 0, 1):
+        b.append(line(cx + k * sc, cy - sc * 1.15, cx + k * sc, cy + sc * 1.15, "grid"))
+        b.append(line(cx - sc * 1.15, cy + k * sc, cx + sc * 1.15, cy + k * sc, "grid"))
+    for (a, c_) in [(0, 0), (-1, 0), (1, 0), (0, 1), (0, -1)]:
+        b.append(circ(cx + a * sc, cy - c_ * sc, 5.5 if (a, c_) != (0, 0) else 6.5, "dot" if (a, c_) == (0, 0) else "dot-muted"))
+    b.append(T(cx - 8, cy + 22, "q", "math", anchor="end", size=17, fill="#142033"))
+    # z inside the square
+    zx, zy = 0.34, 0.25
+    px, py = cx + zx * sc, cy - zy * sc
+    b.append(arrow(cx, cy, px, py, "accent", width=2.4, head=9))
+    b.append(circ(px, py, 6.5, "dot-accent"))
+    b.append(T(px + 14, py + 8, "z = α/β", "math", anchor="start", size=15, fill="#b63d1c"))
+    b.append(line(px, py, px, cy, "thinline", 'stroke-dasharray="3 4"'))
+    b.append(line(px, py, cx, py, "thinline", 'stroke-dasharray="3 4"'))
+    b.append(T(cx + zx * sc / 2, cy + 18, "|Δx| ≤ 1/2", "tiny", size=10))
+    b.append(T(cx - 10, cy - zy * sc / 2, "|Δy| ≤ 1/2", "tiny", anchor="end", size=10))
+    # corner radius
+    rx, ry = cx + sc / 2, cy - sc / 2
+    b.append(line(cx, cy, rx, ry, "wire-teal", 'stroke-width="1.6" stroke-dasharray="4 4"'))
+    b.append(T(cx + sc * 0.64, cy - sc * 0.60, "最远 1/√2", "tiny", size=10, fill="#0b5954"))
+    b.append(T(212, 384, "每个高斯整数 q 是边长 1 的小正方形中心；任意复数 z 离最近格点不超过 1/√2", "small", size=10.5))
+    # right steps
+    x0 = 424
+    steps = [
+        (70, 62, "第 1 步：分别取最近整数", ["Re(α/β) 与 Im(α/β) 各四舍五入", "得到 q ∈ Z[i]，坐标误差 ≤ 1/2"]),
+        (142, 70, "第 2 步：余数", ["r = α − βq = β(α/β − q)", "因此 r ∈ Z[i] 且 α = βq + r"]),
+        (222, 88, "第 3 步：范数严格下降", ["N(r) = N(β) · N(α/β − q)", "≤ N(β) · ((1/2)² + (1/2)²) = N(β)/2", "只要 r ≠ 0，就有 N(r) < N(β)"]),
+    ]
+    for y, h, title, lines in steps:
+        b.append(rect(x0, y, 336, h, 12, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+        b.append(T(x0 + 16, y + 23, title, "lbl-sm", anchor="start", fill="#2f3d52", size=12.5))
+        for j, txt in enumerate(lines):
+            b.append(T(x0 + 16, y + 44 + j * 18, txt, "small", anchor="start", size=10.8))
+    b.append(rect(x0, 322, 336, 48, 12, "fill-soft", 'stroke="#0f766e" stroke-width="1.4"'))
+    b.append(T(x0 + 168, 351, "欧几里得整环 ⇒ 主理想整环 ⇒ 唯一分解", "small", size=11.2, fill="#0b5954", weight="700"))
+    return wrap(800, 426, "高斯整数的欧几里得带余除法", "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# 31. Two-square theorem and circles
+# ---------------------------------------------------------------------------
+def fig_two_squares():
+    b = []
+    b.append(rect(18, 14, 824, 388, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    b.append(T(430, 44, "两平方和定理：p ≡ 1 (mod 4) 时半径为 √p 的圆必过整点", "lbl-sm", fill="#2f3d52", size=14.5))
+    exs = [(5, 1, 2), (13, 2, 3), (17, 1, 4), (29, 2, 5)]
+    positions = [(36, 66), (226, 66), (36, 228), (226, 228)]
+    sc = 8.2
+    for (p, a1, b1), (x, y) in zip(exs, positions):
+        b.append(rect(x, y, 178, 150, 12, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+        cx, cy = x + 89, y + 78
+        b.append(T(x + 89, y + 20, f"p = {p} = {a1}² + {b1}²", "lbl-sm", size=11.5, fill="#0b5954"))
+        b.append(line(cx - 66, cy, cx + 66, cy, "grid"))
+        b.append(line(cx, cy - 56, cx, cy + 56, "grid"))
+        r = math.sqrt(p) * sc
+        b.append(circ(cx, cy, r, "", 'fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4" opacity=".65"'))
+        seen = set()
+        for sa in (a1, -a1):
+            for sb in (b1, -b1):
+                for (u, v) in ((sa, sb), (sb, sa)):
+                    if (u, v) in seen:
+                        continue
+                    seen.add((u, v))
+                    b.append(circ(cx + u * sc, cy - v * sc, 4.6, "dot-teal"))
+        b.append(T(x + 89, y + 140, "8 个整点 = a±bi 的 4 个单位倍", "tiny", size=9.8))
+    # right explanation
+    b.append(rect(430, 66, 374, 312, 14, "fill-warm", 'stroke="#c88b16" stroke-width="1.5"'))
+    b.append(T(617, 96, "为什么 q ≡ 3 (mod 4) 不行？", "lbl-sm", fill="#8b6414", size=13))
+    b.append(T(617, 124, "平方模 4 只能取 0 或 1", "small", size=11.5, fill="#142033"))
+    b.append(T(617, 148, "两平方和模 4 只能是 0、1、2", "small", size=11.5, fill="#142033"))
+    b.append(T(617, 176, "3 ≡ 3 (mod 4) 永远写不成 a² + b²", "small", size=11.5, fill="#b63d1c", weight="700"))
+    b.append(line(456, 194, 778, 194, "grid"))
+    b.append(T(617, 220, "所以 3, 7, 11, 19, 23, … 在 Z[i] 中", "small", size=11.2, fill="#142033"))
+    b.append(T(617, 242, "没有范数为 q 的元素，自己保持不变", "small", size=11.2, fill="#142033"))
+    b.append(T(617, 274, "每个整点 (a, b) ↔ 高斯整数 a + bi", "small", size=11.2, fill="#2f3d52"))
+    b.append(T(617, 298, "N(a + bi) = a² + b² = 圆的半径平方", "small", size=11.2, fill="#2f3d52"))
+    b.append(T(617, 330, "对素数 p，a > b > 0 的表示唯一", "small", size=11.2, fill="#0b5954", weight="700"))
+    b.append(T(617, 354, "（差符号与交换 a、b）", "tiny", size=10))
+    b.append(T(430, 394, "注：p = 2 是唯一例外，2 = 1² + 1²，对应 1 + i 分歧", "tiny", size=10, fill="#667286"))
+    return wrap(860, 418, "两平方和定理的格点圆示意", "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# 32. Gaussian prime plot
+# ---------------------------------------------------------------------------
+def fig_gauss_primes_plot():
+    b = []
+    b.append(rect(16, 14, 868, 570, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    b.append(T(450, 44, "高斯素数在复平面上的分布（|Re|, |Im| ≤ 7）", "lbl-sm", fill="#2f3d52", size=14.5))
+    cx, cy, sc, N = 262, 300, 29, 7
+    # grid
+    for k in range(-N, N + 1):
+        b.append(line(cx + k * sc, cy - N * sc, cx + k * sc, cy + N * sc, "grid", 'opacity=".55"'))
+        b.append(line(cx - N * sc, cy + k * sc, cx + N * sc, cy + k * sc, "grid", 'opacity=".55"'))
+    b.append(line(cx - N * sc - 14, cy, cx + N * sc + 18, cy, "axis"))
+    b.append(line(cx, cy - N * sc - 14, cx, cy + N * sc + 18, "axis"))
+    b.append(T(cx + N * sc + 10, cy + 5, "Re", "math", anchor="start", size=15))
+    b.append(T(cx - 10, cy - N * sc - 22, "Im", "math", size=15))
+    for k in (-7, -5, -3, -1, 1, 3, 5, 7):
+        b.append(T(cx + k * sc, cy + 17, str(k), "tiny", size=9.2))
+    # dots
+    type_a = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
+    type_b = [(3, 0), (-3, 0), (0, 3), (0, -3), (7, 0), (-7, 0), (0, 7), (0, -7)]
+    type_c = []
+    for a in range(-N, N + 1):
+        for b_ in range(-N, N + 1):
+            if a == 0 or b_ == 0 or (abs(a) == 1 and abs(b_) == 1):
+                continue
+            p = a * a + b_ * b_
+            if p > 1 and all(p % d for d in range(2, int(p ** 0.5) + 1)):
+                if p % 4 == 1:
+                    type_c.append((a, b_))
+    for (a, b_) in type_a:
+        b.append(circ(cx + a * sc, cy - b_ * sc, 6.2, "dot-gold"))
+    for (a, b_) in type_b:
+        b.append(circ(cx + a * sc, cy - b_ * sc, 6.2, "dot-violet"))
+    for (a, b_) in type_c:
+        b.append(circ(cx + a * sc, cy - b_ * sc, 5.2, "dot-teal"))
+    # labels
+    b.append(T(cx + sc - 8, cy - sc - 6, "1+i", "math", anchor="end", size=12.5, fill="#8b6414"))
+    b.append(T(cx + 3 * sc, cy - 16, "3", "math", size=13, fill="#6650a4"))
+    b.append(T(cx + 2 * sc + 8, cy - sc - 13, "2+i", "math", anchor="start", size=12, fill="#0b5954"))
+    b.append(T(cx - 3 * sc - 8, cy - 2 * sc + 14, "−3−2i", "math", anchor="end", size=11.5, fill="#0b5954"))
+    # legend panel
+    b.append(rect(516, 70, 348, 470, 14, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    b.append(T(690, 100, "颜色 = 它上方的有理素数类型", "lbl-sm", fill="#2f3d52", size=12.5))
+    legend = [
+        (134, "dot-gold", "#8b6414", "范数 2：1+i 及其相伴", "4 个点：对角线 (±1,±1)"),
+        (206, "dot-violet", "#6650a4", "范数 q²：q ≡ 3 (mod 4) 惰性", "8 个点：坐标轴上的 3、7"),
+        (278, "dot-teal", "#0b5954", "范数 p：p ≡ 1 (mod 4) 分裂", f"{len(type_c)} 个点：p = 5,13,17,29,37,41,53,61"),
+    ]
+    for y, dot, col, l1, l2 in legend:
+        b.append(circ(546, y - 5, 7, dot))
+        b.append(T(564, y, l1, "small", anchor="start", size=11.4, fill=col, weight="700"))
+        b.append(T(564, y + 22, l2, "tiny", anchor="start", size=10.2, fill="#142033"))
+    b.append(line(536, 318, 844, 318, "grid"))
+    b.append(T(690, 346, "读图要点", "lbl-sm", fill="#2f3d52", size=12))
+    b.append(T(690, 372, "• 不是所有素点都在坐标轴上", "small", size=10.8))
+    b.append(T(690, 396, "• 轴上的非零素点恰是 q ≡ 3 (mod 4)", "small", size=10.8))
+    b.append(T(690, 420, "• 每个素点乘 4 个单位旋转仍是素点", "small", size=10.8))
+    b.append(T(690, 444, "• 共轭成对出现：a+bi 与 a−bi", "small", size=10.8))
+    b.append(T(690, 480, "图中没有把 0 或单位算作素数", "tiny", size=10))
+    b.append(T(690, 504, "所有点由分类定理逐一生成", "tiny", size=10, fill="#0b5954", weight="700"))
+    b.append(T(450, 562, "范数不超过 50 的高斯素数全部落在这些彩色点上；坐标 7 处还包含范数 53 与 61 的素点", "small", size=10.8, fill="#2f3d52"))
+    return wrap(900, 600, "高斯素数在复平面上的分布", "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# 33. Factor 65: unique factorization, many pairings
+# ---------------------------------------------------------------------------
+def fig_gauss_factor_65():
+    b = []
+    b.append(rect(18, 14, 804, 372, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    b.append(T(420, 44, "65 的高斯素数分解：唯一分解不等于平方和表示唯一", "lbl-sm", fill="#2f3d52", size=14.5))
+    # left tree
+    b.append(rect(32, 66, 338, 292, 14, "fill-soft", 'stroke="#0f766e" stroke-width="1.4"'))
+    b.append(T(201, 94, "先分解有理素数，再各自裂开", "lbl-sm", fill="#0b5954", size=12.5))
+    b.append(rect(160, 108, 82, 34, 10, "chip", ''))
+    b.append(T(201, 131, "65", "math", size=20))
+    b.append(line(201, 142, 118, 176, "wire-teal", 'stroke-width="1.8"'))
+    b.append(line(201, 142, 284, 176, "wire-teal", 'stroke-width="1.8"'))
+    b.append(rect(78, 176, 80, 30, 9, "chip", ''))
+    b.append(T(118, 197, "5", "math", size=17))
+    b.append(rect(244, 176, 80, 30, 9, "chip", ''))
+    b.append(T(284, 197, "13", "math", size=17))
+    for (x, l, r) in [(118, "2+i", "2−i"), (284, "3+2i", "3−2i")]:
+        b.append(line(x, 206, x, 228, "thinline", 'stroke-width="1.4"'))
+        b.append(line(x, 228, x - 48, 242, "wire-teal", 'stroke-width="1.5"'))
+        b.append(line(x, 228, x + 48, 242, "wire-teal", 'stroke-width="1.5"'))
+        b.append(rect(x - 72, 242, 62, 28, 8, "node-teal", ''))
+        b.append(T(x - 41, 261, l, "math", size=13, fill="#0b5954"))
+        b.append(rect(x + 10, 242, 62, 28, 8, "node-teal", ''))
+        b.append(T(x + 41, 261, r, "math", size=13, fill="#0b5954"))
+    b.append(T(201, 310, "65 = (2+i)(2−i)(3+2i)(3−2i)", "math", size=13.5, fill="#142033"))
+    b.append(T(201, 338, "四个素因子写全；顺序与单位 ±1, ±i 不计", "small", size=10.5))
+    # right pairings
+    b.append(rect(386, 66, 418, 292, 14, "fill-warm", 'stroke="#c88b16" stroke-width="1.4"'))
+    b.append(T(595, 94, "从每对共轭中各选一个：四种配对", "lbl-sm", fill="#8b6414", size=12.5))
+    pairs = [
+        ("(2+i)(3+2i)", "4+7i", "65 = 4² + 7²"),
+        ("(2−i)(3−2i)", "4−7i", "共轭，同一个平方和"),
+        ("(2+i)(3−2i)", "8−i", "65 = 8² + 1²"),
+        ("(2−i)(3+2i)", "8+i", "共轭，同一个平方和"),
+    ]
+    for i, (lhs, mid, rhs) in enumerate(pairs):
+        y = 128 + i * 46
+        b.append(T(410, y, lhs, "math", anchor="start", size=13, fill="#142033"))
+        b.append(T(562, y, "=", "math", size=14))
+        b.append(T(590, y, mid, "math", anchor="middle", size=14, fill="#b63d1c"))
+        b.append(T(790, y, rhs, "small", anchor="end", size=10.5, fill="#2f3d52"))
+    b.append(line(406, 302, 784, 302, "grid"))
+    b.append(T(595, 326, "|4+7i|² = 4² + 7² = 65，|8−i|² = 8² + 1² = 65", "small", size=10.8, fill="#0b5954", weight="700"))
+    b.append(T(595, 348, "两种平方和不是两种分解：只是把同一组四个素因子重新配对", "tiny", size=10.2))
+    b.append(T(420, 374, "一般地：N(α) = α·ᾱ；α 的高斯素数分解唯一，所以平方和表示的种类由共轭配对决定", "small", size=10.8, fill="#2f3d52"))
+    return wrap(840, 400, "65 的高斯素数分解与平方和表示", "".join(b))
+
+
+# ---------------------------------------------------------------------------
 # Public registry
 # ---------------------------------------------------------------------------
 FIGURES = {
@@ -1206,4 +1472,9 @@ FIGURES = {
     "paper_architecture": fig_paper_architecture,
     "cat0": fig_cat0,
     "trace_lifting": fig_trace_lifting,
+    "gauss_prime_types": fig_gauss_prime_types,
+    "gauss_division": fig_gauss_division,
+    "two_squares": fig_two_squares,
+    "gauss_primes_plot": fig_gauss_primes_plot,
+    "gauss_factor_65": fig_gauss_factor_65,
 }

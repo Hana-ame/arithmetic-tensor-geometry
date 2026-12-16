@@ -15,14 +15,14 @@ sys.path.insert(0, str(SRC / "chapters"))
 from components import chapter_page, index_page  # noqa: E402
 from figures import FIGURES  # noqa: E402
 
-import ch00, ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11  # noqa: E402
+import ch00, ch01, ch02, ch03, ch04, ch04a, ch05, ch06, ch07, ch08, ch09, ch10, ch11  # noqa: E402
 
-MODULES = [ch00, ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11]
+MODULES = [ch00, ch01, ch02, ch03, ch04, ch04a, ch05, ch06, ch07, ch08, ch09, ch10, ch11]
 
 GROUPS = [
     ("起点", ["00-orientation"]),
     ("小学 → 高中 → 本科", ["01-elementary", "02-highschool", "03-undergrad"]),
-    ("代数数论与谱几何", ["04-algebra-numbertheory", "05-spectral-geometry"]),
+    ("代数数论与谱几何", ["04-algebra-numbertheory", "04a-gaussian-primes", "05-spectral-geometry"]),
     ("前沿：算术张量几何", ["06-two-errors", "07-adelic-comparison", "08-frontier"]),
     ("验收与工具", ["09-exam", "10-symbols", "11-references"]),
 ]
@@ -34,9 +34,10 @@ def roadmap_html(chapters):
         g = ch.get("gate")
         attrs = ' data-stage-card data-gate="%s"' % g["id"] if g else ""
         state = '<span class="stage-state">进入并检查</span>' if g else '<span class="stage-state">查阅</span>'
+        num_label = ch.get("num_label") or f'{ch["num"]:02d}'
         cards.append(
             f'<a class="stage-card"{attrs} href="./chapters/{ch["id"]}.html">'
-            f'<span class="stage-num">{ch["num"]:02d}</span>'
+            f'<span class="stage-num">{num_label}</span>'
             f'<span class="stage-main">'
             f'<span class="stage-kicker">{ch["stage"]} · {ch["duration"]}</span>'
             f'<span class="stage-title">{ch["nav_title"]}</span>'
@@ -69,7 +70,7 @@ def validate(chapters):
         errors.append("duplicate chapter ids")
     expected = [
         "00-orientation", "01-elementary", "02-highschool", "03-undergrad",
-        "04-algebra-numbertheory", "05-spectral-geometry", "06-two-errors",
+        "04-algebra-numbertheory", "04a-gaussian-primes", "05-spectral-geometry", "06-two-errors",
         "07-adelic-comparison", "08-frontier", "09-exam", "10-symbols", "11-references",
     ]
     if ids != expected:
