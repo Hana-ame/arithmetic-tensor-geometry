@@ -510,13 +510,13 @@ def fig_tensor_product_grid():
     b.append(T(204, 46, "U ⊗ V 的一组基：2 × 3 = 6 个", "lbl-sm", fill="#2f3d52", size="14"))
     x0, y0, cw, ch = 106, 94, 76, 58
     for j in range(3):
-        b.append(T(x0 + j * cw + cw / 2, 82, f"f_{j}", "math", size="17", fill="#8b6414"))
+        b.append(T(x0 + j * cw + cw / 2, 82, f"f_{j+1}", "math", size="17", fill="#8b6414"))
     for i in range(2):
-        b.append(T(x0 - 26, y0 + i * ch + 36, f"e_{i}", "math", size="17", fill="#0b5954"))
+        b.append(T(x0 - 26, y0 + i * ch + 36, f"e_{i+1}", "math", size="17", fill="#0b5954"))
         for j in range(3):
             x = x0 + j * cw; y = y0 + i * ch
             b.append(rect(x, y, cw, ch, 7, "chip-teal", ''))
-            b.append(T(x + cw / 2, y + 36, f"e_{i}⊗f_{j}", "math", size="15.5", fill="#0b5954"))
+            b.append(T(x + cw / 2, y + 36, f"e_{i+1}⊗f_{j+1}", "math", size="15.5", fill="#0b5954"))
     b.append(T(204, 240, "dim(U ⊗ V) = dim U · dim V", "math", size="18", fill="#142033"))
     b.append(T(204, 278, "每个站点只作用一个联合线性映射；", "small", size="12"))
     b.append(T(204, 297, "同一个站点上的腿可以一起被变换。", "small", size="12"))
@@ -525,14 +525,14 @@ def fig_tensor_product_grid():
     cols = ["#e2f2ef", "#fbf1d7", "#fce9df"]
     rx0, ry0, rw, rh = 520, 92, 62, 48
     for j in range(3):
-        b.append(T(rx0 + j * rw + rw / 2, 80, f"v_{j}", "math", size="16", fill="#8b6414"))
+        b.append(T(rx0 + j * rw + rw / 2, 80, f"v_{j+1}", "math", size="16", fill="#8b6414"))
     for i in range(2):
-        b.append(T(rx0 - 24, ry0 + i * rh + 30, f"u_{i}", "math", size="16", fill="#0b5954"))
+        b.append(T(rx0 - 24, ry0 + i * rh + 30, f"u_{i+1}", "math", size="16", fill="#0b5954"))
         for j in range(3):
             x = rx0 + j * rw; y = ry0 + i * rh
             b.append(f'<rect x="{x}" y="{y}" width="{rw}" height="{rh}" rx="6" fill="{cols[j]}" stroke="#d9cfbb" stroke-width="1.2"/>')
-            b.append(T(x + rw / 2, y + 30, f"u_{i}v_{j}", "math", size="14", fill="#2f3d52"))
-    b.append(T(616, 226, "(u ⊗ v)_{ij} = u_i v_j", "math", size="17", fill="#142033"))
+            b.append(T(x + rw / 2, y + 30, f"u_{i+1}v_{j+1}", "math", size="14", fill="#2f3d52"))
+    b.append(T(616, 226, "(u ⊗ v)_{ij} = u_i v_j  (i=1,2; j=1,2,3)", "math", size="17", fill="#142033"))
     b.append(T(616, 262, "一般张量 = 若干个简单张量之和", "small", size="12.5", fill="#b63d1c"))
     b.append(T(616, 286, "简单张量计数为 1；一般张量计数可大于 1", "small", size="11.5"))
     b.append(T(616, 316, "把矩阵拆成秩 1 项之和，就是张量分解的雏形", "small", size="11.5"))
@@ -844,7 +844,7 @@ def fig_cut_ranks_square():
         b.append(circ(x, y, 5.5, "dot"))
     # right table
     b.append(rect(430, 62, 304, 240, 16, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
-    b.append(T(582, 92, "两条线的“切秩向量”", "lbl-sm", fill="#2f3d52", size="13.5"))
+    b.append(T(582, 92, "两条线的“展平秩向量”", "lbl-sm", fill="#2f3d52", size="13.5"))
     b.append(T(502, 128, "线", "small", size="11.5")); b.append(T(600, 128, "竖直切", "small", size="11.5")); b.append(T(690, 128, "水平切", "small", size="11.5"))
     b.append(line(452, 140, 712, 140, "grid"))
     b.append(T(502, 174, "U（横）", "math", size="17", fill="#0b5954")); b.append(T(600, 174, "2", "math", size="19")); b.append(T(690, 174, "1", "math", size="19"))
@@ -852,7 +852,7 @@ def fig_cut_ranks_square():
     b.append(T(502, 226, "V（竖）", "math", size="17", fill="#b63d1c")); b.append(T(600, 226, "1", "math", size="19")); b.append(T(690, 226, "2", "math", size="19"))
     b.append(T(582, 274, "只看一个切，会漏掉整体结构", "small", fill="#b63d1c", size="11.5"))
     b.append(T(390, 338, "所有切割都要一起看，而且要能对“直和”相加：这正是谱点要满足的规则", "small", size="11.5", fill="#2f3d52"))
-    return wrap(780, 360, "正方形上横竖两条线的切秩", "".join(b))
+    return wrap(780, 360, "正方形上横竖两条线的展平秩", "".join(b))
 
 
 # ---------------------------------------------------------------------------
@@ -1010,7 +1010,7 @@ def fig_adelic_gap():
     b.append(line(70, base, 784, base, "axis"))
     # legend
     b.append(rect(66, 62, 15, 15, 3, "", 'fill="#fffdf8" stroke="#142033" stroke-width="1.6"'))
-    b.append(T(88, 75, "H(T) + λ log F_v(T)", "small", anchor="start", size="10.5"))
+    b.append(T(88, 75, "H(T) + λ ln F_v(T)", "small", anchor="start", size="10.5"))
     b.append(rect(238, 62, 15, 15, 3, "bar-teal", ''))
     b.append(T(260, 75, "局部价格 P_v(T)", "small", anchor="start", size="10.5"))
     b.append(rect(390, 62, 15, 15, 3, "bar-accent", ''))
@@ -1159,8 +1159,9 @@ def fig_paper_architecture():
     for x, y, w, h, title, sub, cls, col in boxes:
         b.append(rect(x, y, w, h, 15, cls, f'stroke="{col}" stroke-width="1.6"'))
         b.append(T(x + w / 2, y + 28, title, "lbl-sm", fill="#142033", size="12.5"))
-        b.append(T(x + w / 2, y + 54, sub[:22], "tiny", size="10.5"))
-        b.append(T(x + w / 2, y + 73, sub[22:], "tiny", size="10.5"))
+        cut = sub.rfind("；", 0, 22) + 1 if len(sub) > 22 else len(sub)
+        b.append(T(x + w / 2, y + 54, sub[:cut], "tiny", size="10.5"))
+        b.append(T(x + w / 2, y + 73, sub[cut:], "tiny", size="10.5"))
         b.append(T(x + w / 2, y + 92, "→ 通过域迹/迹论证服务于 Part IV" if x < 100 else ("→ 输出边界压缩估计" if x < 500 else "→ 证明所需维数存在"), "tiny", size="10", fill=col))
     # arrow down to theorem
     b.append(arrow(447, 140, 447, 180, "ink", width=2.4, head=10))
@@ -1179,7 +1180,7 @@ def fig_paper_architecture():
     b.append(rect(494, 320, 360, 112, 15, "fill-accent", 'stroke="#dd552e" stroke-width="1.6"'))
     b.append(T(674, 348, "Adelic comparison · Theorem A.1", "lbl-sm", fill="#142033", size="12.5"))
     b.append(T(674, 374, "几何泛函 H + 各处的局部泛函分布 P_v", "tiny", size="10.5"))
-    b.append(T(674, 393, "P_v(T) ≤ H(T) + λ log F_v(T)", "tiny", size="10.5", weight="700"))
+    b.append(T(674, 393, "P_v(T) ≤ H(T) + λ ln F_v(T)", "tiny", size="10.5", weight="700"))
     b.append(T(674, 412, "∑ n_v (E P_v(T) − H(T)) ≥ 0  ⇒  间隙 ≤ λ h_F(T)", "tiny", size="10.5", weight="700"))
     b.append(arrow(191, 432, 191, 462, "muted", width=1.8, head=8, dash=True))
     b.append(arrow(356, 378, 490, 378, "accent", width=2.2, head=9))
@@ -1445,7 +1446,7 @@ def fig_gauss_primes_plot():
     b.append(T(cx - 3 * sc - 8, cy - 2 * sc + 14, "−3−2i", "math", anchor="end", size=11.5, fill="#0b5954"))
     # legend panel
     b.append(rect(516, 70, 348, 470, 14, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
-    b.append(T(690, 100, "颜色 = 它上方的有理素数类型", "lbl-sm", fill="#2f3d52", size=12.5))
+    b.append(T(690, 100, "颜色 = 它对应的有理素数类型", "lbl-sm", fill="#2f3d52", size=12.5))
     legend = [
         (134, "dot-gold", "#8b6414", "范数 2：1+i 及其相伴", "4 个点：对角线 (±1,±1)"),
         (206, "dot-violet", "#6650a4", "范数 q²：q ≡ 3 (mod 4) 惰性", "8 个点：坐标轴上的 3、7"),
@@ -1463,7 +1464,7 @@ def fig_gauss_primes_plot():
     b.append(T(690, 444, "• 共轭成对出现：a+bi 与 a−bi", "small", size=10.8))
     b.append(T(690, 480, "图中没有把 0 或单位算作素数", "tiny", size=10))
     b.append(T(690, 504, "所有点由分类定理逐一生成", "tiny", size=10, fill="#0b5954", weight="700"))
-    b.append(T(450, 562, "范数不超过 50 的高斯素数全部落在这些彩色点上；坐标 7 处还包含范数 53 与 61 的素点", "small", size=10.8, fill="#2f3d52"))
+    b.append(T(450, 562, "范数不超过 50 的高斯素数全部落在这些彩色点上；方框内还包含范数 53（如 2+7i）与 61（如 5+6i）的素点", "small", size=10.8, fill="#2f3d52"))
     return wrap(900, 600, "高斯素数在复平面上的分布", "".join(b))
 
 

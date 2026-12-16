@@ -255,7 +255,7 @@ def build():
         },
         {
             "q": r"预印本中的张量 \(U=\sum_{j=2}^d(e_1\otimes e_j\otimes e_j+\text{轮换})\) 与 \(Y=D_S(d)\) 的关系是什么？",
-            "options": ["两者价格相等", r"两者所有非平凡切秩都等于 \(d\)，但价格差随 \(d\) 发散", "两者切秩不同，所以价格不同", r"\(U\) 的切秩恒为 1"],
+            "options": ["两者价格相等", r"两者所有非平凡展平秩都等于 \(d\)，但价格差随 \(d\) 发散", "两者展平秩不同，所以价格不同", r"\(U\) 的展平秩恒为 1"],
             "answer": 1,
             "why": r"两者在每个非平凡切割下展平秩都是 \(d\)，但 \(\mathcal P(U)\le\log_2(d-1)+\frac32\log_2 3\) 而 \(w(Y)=\frac32\log_2 d\)，差值随 \(d\) 趋于无穷。",
             "review": "回看第 6 章 6.6。",
@@ -289,8 +289,8 @@ def build():
             "title": "进入第 7 章前：第 6 章小检查",
             "intro": "4 题检查双误差参数、Corollary 1.2 条件、Theorem 2.1 计算与 U 反例；全部答对解锁下一页。",
             "questions": gate_qs,
-            "pass_text": "先修检查通过：双误差、秩界与切秩反例都已就绪，可以进入第 7 章。",
-            "review_html": "<p>回看位置：<a href='06-two-errors.html#two-errors'>6.1 双误差</a>、<a href='06-two-errors.html#rank-bound'>6.4 秩界</a>、<a href='06-two-errors.html#cut-ranks-miss'>6.6 切秩反例</a>。</p>",
+            "pass_text": "先修检查通过：双误差、秩界与展平秩反例都已就绪，可以进入第 7 章。",
+            "review_html": "<p>回看位置：<a href='06-two-errors.html#two-errors'>6.1 双误差</a>、<a href='06-two-errors.html#rank-bound'>6.4 秩界</a>、<a href='06-two-errors.html#cut-ranks-miss'>6.6 展平秩反例</a>。</p>",
         },
     }
     return ch

@@ -110,7 +110,7 @@ def gate(gate_id, title, intro, questions, pass_text, review_html=""):
     review = f'<details class="gate-review"><summary>没通过？回到这些先修位置</summary>{review_html}</details>' if review_html else ''
     return (
         f'<section class="gate" data-gate-id="{esc(gate_id)}" data-pass-text="{esc(pass_text)}" aria-label="先修门禁">'
-        f'<div class="gate-head"><span class="gate-kicker">先修门禁 · 不允许跳步</span>'
+        f'<div class="gate-head"><span class="gate-kicker">先修门禁 · 通过后解锁下一页</span>'
         f'<h2 class="gate-title" style="margin:0;padding:0;display:block;border:0;">{title}</h2>'
         f'<span class="gate-status">待检查</span></div>'
         f'<p class="gate-intro">{intro}</p>'
@@ -401,7 +401,7 @@ def index_page(chapters, groups, body, hero_svg):
     <section class="home-section" id="roadmap">
       <div class="home-section-head">
         <h2><span class="h2-num">路</span><span>十个门禁，一条不跳步的路线</span></h2>
-        <p>每个学习阶段（第 1–8 章、4A 高斯素数专题与第 9 章验收）顶部都有一道“先修门禁”，共 10 道，测试的是进入该阶段所需的上一阶段知识。通过后才能解锁下一章；答错会立刻标出原因与回补位置。</p>
+        <p>每个学习阶段（第 1–8 章、4A 高斯素数专题与第 9 章验收）顶部都有一道“先修门禁”，共 10 道，测试的是进入该阶段所需的上一阶段知识。通过后才解锁页尾的“下一页”按钮（只锁主线翻页；正文与侧栏始终可读）；答错会立刻标出原因与回补位置。</p>
       </div>
       <div class="roadmap">
         __ROADMAP__
@@ -414,7 +414,7 @@ def index_page(chapters, groups, body, hero_svg):
         <p>不是一句口号，而是四条可以检查的结构约束。</p>
       </div>
       <div class="method-grid">
-        <div class="method-card"><span class="m-num">1</span><h3>门禁先于正文</h3><p>每个学习阶段进入前先做先修检查；检查的是上一阶段的真正基础，而不是本章新知识。未通过时，下一章按钮保持锁定。</p></div>
+        <div class="method-card"><span class="m-num">1</span><h3>门禁先于翻页</h3><p>每个学习阶段进入前先做先修检查（共 10 道）；检查的是上一阶段的真正基础，而不是本章新知识。未通过时，页尾“下一页”按钮保持锁定。门禁只锁主线翻页：正文、侧栏与首页始终可以自由进入任何章节（供预习或回查）。</p></div>
         <div class="method-card"><span class="m-num">2</span><h3>每个公式紧跟符号表</h3><p>所有独立展示的公式下方都紧贴“符号解释”。下标、上标、定义域、范数、对数底数、随机变量与“在哪里取值”都逐项说明。</p></div>
         <div class="method-card"><span class="m-num">3</span><h3>图先解释，再进入形式化</h3><p>每幅图都有“读图”提示，先建立可观察的几何/算术直觉，再写定义与定理，避免用术语堆砌掩盖跳跃。</p></div>
         <div class="method-card"><span class="m-num">4</span><h3>例题带步骤，自评有记录</h3><p>例题只给提示与完整参考答案，不直接剧透。做完可勾选“已独立完成”，进度保存在你的浏览器中，刷新不丢。</p></div>

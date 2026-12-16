@@ -270,10 +270,10 @@ def build():
         label="积分对数秩对直和增长过快，不能用于迹论证", tag="B 级 · 预印本第 2 节例子"
     ))
     b.append(r'''
-<p>正是因为“哪个分量在某方向大”会随切割变化，积分里的逐点最大值不等于各自积分的最大值；预印本因此改用直和严格相加的谱点 \(\varphi\) 与上确界 \(\mathcal P\)，而不是切秩积分。</p>
+<p>正是因为“哪个分量在某方向大”会随切割变化，积分里的逐点最大值不等于各自积分的最大值；预印本因此改用直和严格相加的谱点 \(\varphi\) 与上确界 \(\mathcal P\)，而不是展平秩积分。</p>
 ''')
 
-    b.append(r'<h2 id="cut-ranks-miss"><span class="h2-num">6.6</span><span>所有切秩都相同、价格却差很多：\(U\) 与 \(Y\) 的例子</span></h2>')
+    b.append(r'<h2 id="cut-ranks-miss"><span class="h2-num">6.6</span><span>所有展平秩都相同、价格却差很多：\(U\) 与 \(Y\) 的例子</span></h2>')
     b.append(r'''
 <p>预印本紧接着给了一个更强的例子：两个张量在<b>每一个非平凡切割</b>下的展平秩都完全相同，但它们的谱价格随维度 \(d\) 拉开差距。在单位等边三角形三顶点上，取目标 \(Y=D_S(d)\)，并定义（\(d\ge3\)）</p>
 ''')
@@ -298,12 +298,12 @@ def build():
             (r"\log_2(d-1)", r"每一路线乘积（长度为 1 的线，标签数 \(d-1\)）的价格；三路里取最大的这一项。"),
             (r"\frac32\log_2 3", r"三路直和的多选分支代价 \(\Delta(S)\log_2 3\)，其中三角形 \(\Delta(S)=3/2\)。"),
             (r"w(Y)=\frac32\log_2 d", r"目标对角线张量 \(Y=D_S(d)\) 的价格。"),
-            (r"w(Y)-\mathcal P(U)", r"价格差：\(\frac32\log_2 d-\log_2(d-1)-\frac32\log_2 3\sim\frac12\log_2 d\to\infty\)，虽然所有切秩一样。"),
+            (r"w(Y)-\mathcal P(U)", r"价格差：\(\frac32\log_2 d-\log_2(d-1)-\frac32\log_2 3\sim\frac12\log_2 d\to\infty\)，虽然所有展平秩一样。"),
         ],
-        label=r"切秩看不到的差别：\(U\) 的价格比 \(Y\) 低一个发散的量", tag="B 级 · 预印本第 1 节"
+        label=r"展平秩看不到的差别：\(U\) 的价格比 \(Y\) 低一个发散的量", tag="B 级 · 预印本第 1 节"
     ))
     b.append(r'''
-<p>这个例子回答了一个常见疑问：“为什么不直接算各切割的秩？”因为跨切的总价格需要满足<b>直和可加性</b>，而切秩的任意组合都不满足（第 5 章的正方形例子与本节的直线例子分别展示了“几何平均”和“积分”两种失败方式）。谱点 \(\varphi\) 的全部公理正是为了把这个加法结构完整保留下来。</p>
+<p>这个例子回答了一个常见疑问：“为什么不直接算各切割的秩？”因为跨切的总价格需要满足<b>直和可加性</b>，而展平秩的任意组合都不满足（第 5 章的正方形例子与本节的直线例子分别展示了“几何平均”和“积分”两种失败方式）。谱点 \(\varphi\) 的全部公理正是为了把这个加法结构完整保留下来。</p>
 ''')
 
     b.append('<h2 id="summary"><span class="h2-num">6.7</span><span>本章小结与下一章</span></h2>')
@@ -316,7 +316,7 @@ def build():
             r"写出候选分支的直和界 \(\mathcal P(Z_n)\le\max_a C_a^{(n)}+\Delta(S)\log_2 m_n\)。",
             r"写出 Theorem 2.1 的秩下界；对 \(\epsilon=0\) 化为 \(R\ge rq/(q+b)\)。",
             r"复述 Theorem 2.1 证明的四步：找块、秩 \(s\ge(1-\epsilon^2)r\)、子式下界、奇异值上界。",
-            r"解释为什么 \(U\) 与 \(D_S(d)\) 所有切秩相同，价格却相差 \(\Theta(\log d)\)。",
+            r"解释为什么 \(U\) 与 \(D_S(d)\) 所有展平秩相同，价格却相差 \(\Theta(\log d)\)。",
         ]
     ))
     b.append(r'''
@@ -384,10 +384,10 @@ def build():
             "review": "回看第 5 章 5.1 的谱点公式卡。",
         },
         {
-            "q": r"正方形横线与竖线 \(U,V\) 的切秩几何平均 \(g(T)=\sqrt{r_{\text{竖}}r_{\text{横}}}\)，为什么不能当价格用？",
+            "q": r"正方形横线与竖线 \(U,V\) 的展平秩几何平均 \(g(T)=\sqrt{r_{\text{竖}}r_{\text{横}}}\)，为什么不能当价格用？",
             "options": [r"因为 \(g\) 对线取值不为 1", r"因为 \(g(U\oplus V)=3\ne2\sqrt2=g(U)+g(V)\)", r"因为 \(g\) 不是实数", r"因为 \(U\oplus V\) 没有定义"],
             "answer": 1,
-            "why": r"\(g(U)=g(V)=\sqrt2\)，但 \(U\oplus V\) 的切秩为 (3,3)，\(g=3\)，不满足直和相加（应得 \(2\sqrt2\)）。",
+            "why": r"\(g(U)=g(V)=\sqrt2\)，但 \(U\oplus V\) 的展平秩为 (3,3)，\(g=3\)，不满足直和相加（应得 \(2\sqrt2\)）。",
             "review": "回看第 5 章 5.5 与图 23。",
         },
     ]
@@ -400,27 +400,27 @@ def build():
         "short": "两种误差与秩界",
         "title": "双误差主定理、秩下界与张量幂下界",
         "kicker": "第 6 章 · 前沿精读 I",
-        "subtitle": "细格 Z、粗格 G、小残差 L；Theorem 1.1 的平面双误差界；Corollary 1.2 与分支求和；Theorem 2.1 的秩下界及四步证明；切秩积分为何不够。",
+        "subtitle": "细格 Z、粗格 G、小残差 L；Theorem 1.1 的平面双误差界；Corollary 1.2 与分支求和；Theorem 2.1 的秩下界及四步证明；展平秩积分为何不够。",
         "stage": "研究生 / 前沿精读",
         "duration": "150 分钟",
         "prereq": ["第 5 章的谱点、共享标签与 Δ(S)", "第 2 章的矩阵秩与 Frobenius 范数", "第 4 章的位与乘积公式（下一章直接用）"],
-        "desc": "双误差分解、Theorem 1.1 与 Corollary 1.2、候选分支直和界、Theorem 2.1 秩界及四步证明、切秩反例；附 5 道例题与误差预算图。",
+        "desc": "双误差分解、Theorem 1.1 与 Corollary 1.2、候选分支直和界、Theorem 2.1 秩界及四步证明、展平秩反例；附 5 道例题与误差预算图。",
         "goals": [
             r"写出双误差分解并解释 \(\alpha,\beta,D_Y,\operatorname{diam}(S),\Delta(S)\)",
             r"叙述 Theorem 1.1 并说明为何误差项分为直径项与 \(\Delta(S)\log_2 3\) 常数项",
             "由张量幂推出 Corollary 1.2 与候选线乘积的每副本下界",
             "完整复述 Theorem 2.1 的秩下界证明四步，并能代入数值",
-            r"用 \(U\) 与 \(D_S(d)\) 的例子说明所有切秩相同也不决定价格",
+            r"用 \(U\) 与 \(D_S(d)\) 的例子说明所有展平秩相同也不决定价格",
         ],
         "body": "".join(b),
         "examples": examples,
         "gate": {
             "id": "gate-06",
             "title": "进入第 6 章前：第 5 章小检查",
-            "intro": "4 题检查半周长、共享标签价格、谱点公理与切秩反例；全部答对解锁下一页。",
+            "intro": "4 题检查半周长、共享标签价格、谱点公理与展平秩反例；全部答对解锁下一页。",
             "questions": gate_qs,
             "pass_text": "先修检查通过：谱点、共享标签价格与半周长都已就绪，可以进入第 6 章。",
-            "review_html": "<p>回看位置：<a href='05-spectral-geometry.html#spectral-points'>5.1 谱点</a>、<a href='05-spectral-geometry.html#shared-label'>5.2 共享标签</a>、<a href='05-spectral-geometry.html#mean-width'>5.3 均宽</a>、<a href='05-spectral-geometry.html#why-cuts-fail'>5.5 切秩反例</a>。</p>",
+            "review_html": "<p>回看位置：<a href='05-spectral-geometry.html#spectral-points'>5.1 谱点</a>、<a href='05-spectral-geometry.html#shared-label'>5.2 共享标签</a>、<a href='05-spectral-geometry.html#mean-width'>5.3 均宽</a>、<a href='05-spectral-geometry.html#why-cuts-fail'>5.5 展平秩反例</a>。</p>",
         },
     }
     return ch
