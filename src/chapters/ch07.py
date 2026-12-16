@@ -155,7 +155,7 @@ def build():
         r"V_{\mathbb C}=F^0\supset F^1\supset\cdots\supset F^w\supset F^{w+1}=0,\qquad \nabla(F^p)\subset F^{p-1}\otimes\Omega^1.",
         [
             (r"V_{\mathbb C}", r"复系数化的上同调（或向量丛）向量空间；\(F^\bullet\) 是它上面的递减过滤。"),
-            (r"F^p", r"第 \(p\) 步 Hodge 子空间，满足 \(F^0=V_{\mathbb C}\)、\(F^{w+1}=0\)，且逐层包含；在椭圆曲线的 \(H^1\) 中，\(F^1=H^{1,0}\) 是 全纯 微分形式那一行。"),
+            (r"F^p", r"第 \(p\) 步 Hodge 子空间，满足 \(F^0=V_{\mathbb C}\)、\(F^{w+1}=0\)，且逐层包含；在椭圆曲线的 \(H^1\) 中，\(F^1=H^{1,0}\) 是全纯微分形式那一行。"),
             (r"w", r"Hodge 结构的权重；过滤从 \(p=0\) 降到 \(p=w\)。"),
             (r"\nabla", r"Gauss–Manin 联络（对族上的上同调做微分）；\(\Omega^1\) 是底流形的微分形式层。"),
             (r"\nabla(F^p)\subset F^{p-1}\otimes\Omega^1", r"Griffiths 横截性：对第 \(p\) 步过滤求导，最多只能下降一步，落到 \(F^{p-1}\) 里。"),
@@ -226,9 +226,9 @@ def build():
         {
             "title": "椭圆曲线 Hodge 过滤与 Griffiths 横截性",
             "level": "进阶 · Hodge 背景",
-            "q": r"<p>设 \(E\) 是一条椭圆曲线，\(V=H^1(E,\mathbb C)\) 是二维复向量空间，权重 \(w=1\)。它的 Hodge 过滤为 \(F^0=V\)，\(F^1=H^{1,0}(E)\)（一维），\(F^2=0\)。</p><ol><li>验证这满足递减链 \(F^0\supset F^1\supset F^2=0\)；</li><li>Griffiths 横截性对 \(p=1\) 和 \(p=2\) 分别说了什么？</li><li>若 \(\omega\in F^1\) 是 全纯 微分形式，\(\nabla\omega\) 的“非 \(F^1\)”部分落在哪个商空间里？</li></ol>",
+            "q": r"<p>设 \(E\) 是一条椭圆曲线，\(V=H^1(E,\mathbb C)\) 是二维复向量空间，权重 \(w=1\)。它的 Hodge 过滤为 \(F^0=V\)，\(F^1=H^{1,0}(E)\)（一维），\(F^2=0\)。</p><ol><li>验证这满足递减链 \(F^0\supset F^1\supset F^2=0\)；</li><li>Griffiths 横截性对 \(p=1\) 和 \(p=2\) 分别说了什么？</li><li>若 \(\omega\in F^1\) 是全纯微分形式，\(\nabla\omega\) 的“非 \(F^1\)”部分落在哪个商空间里？</li></ol>",
             "hint": r"Griffiths 横截性：\(\nabla(F^p)\subset F^{p-1}\otimes\Omega^1\)。\(F^2=0\) 时没有约束；\(p=1\) 时右边是 \(F^0\otimes\Omega^1=V\otimes\Omega^1\)。",
-            "a": r"<p><b>参考答案：</b></p><ol><li>\(\dim V=2\)，\(\dim F^1=1\)，所以 \(V=F^0\supset F^1\supset F^2=0\) 是合法递减链。</li><li>\(p=1\)：\(\nabla(F^1)\subset F^0\otimes\Omega^1=V\otimes\Omega^1\)，这是自动成立的（\(F^0\) 是整个空间），所以它允许 \(\nabla\omega\) 含有不在 \(F^1\) 中的分量；\(p=2\)：\(\nabla(F^2)=\nabla(0)=0\subset F^1\otimes\Omega^1\)，空条件。</li><li>把 \(\nabla\omega\) 模掉 \(F^1\)：落在商空间 \(F^0/F^1=V/H^{1,0}\cong H^{0,1}\) 中（张量 \(\Omega^1\)）。这个映射由横截性诱导为 Higgs 场 \(F^1\to(F^0/F^1)\otimes\Omega^1\)；对椭圆曲线它是同构，所以 全纯 微分形式求导后确实会产生反全纯方向的分量。</li></ol>",
+            "a": r"<p><b>参考答案：</b></p><ol><li>\(\dim V=2\)，\(\dim F^1=1\)，所以 \(V=F^0\supset F^1\supset F^2=0\) 是合法递减链。</li><li>\(p=1\)：\(\nabla(F^1)\subset F^0\otimes\Omega^1=V\otimes\Omega^1\)，这是自动成立的（\(F^0\) 是整个空间），所以它允许 \(\nabla\omega\) 含有不在 \(F^1\) 中的分量；\(p=2\)：\(\nabla(F^2)=\nabla(0)=0\subset F^1\otimes\Omega^1\)，空条件。</li><li>把 \(\nabla\omega\) 模掉 \(F^1\)：落在商空间 \(F^0/F^1=V/H^{1,0}\cong H^{0,1}\) 中（张量 \(\Omega^1\)）。这个映射由横截性诱导为 Higgs 场 \(F^1\to(F^0/F^1)\otimes\Omega^1\)；对椭圆曲线它是同构，所以全纯微分形式求导后确实会产生反全纯方向的分量。</li></ol>",
         },
     ]
 
