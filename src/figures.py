@@ -768,7 +768,7 @@ def fig_cut_integral():
     for (px, py, col) in [(C[0], C[1], "accent"), (B[0] - 6, B[1] + 14, "accent")]:
         b.append(f'<line x1="{px - tx * 120:.1f}" y1="{py - ty * 120:.1f}" x2="{px + tx * 120:.1f}" y2="{py + ty * 120:.1f}" class="wire-{col}" stroke-width="2" stroke-dasharray="7 5" opacity=".8"/>')
     b.append(arrow(54, 150, 116, 42, "gold", width=2.2, head=10))
-    b.append(T(126, 44, "n(θ)", "math", size="17", fill="#8b6414"))
+    b.append(T(126, 44, "u(θ)", "math", size="17", fill="#8b6414"))
     b.append(T(196, 322, "方向 θ 的平行切割", "lbl-sm", fill="#2f3d52", size="13"))
     b.append(T(196, 344, "支撑线间距 = 投影宽度 w(θ)", "small"))
     # right graph
@@ -926,7 +926,7 @@ def fig_rank_proof():
     b.append(T(582, 174, "（若 Z 的部分秩为 R）", "tiny", size="10.5"))
     b.append(rect(390, 200, 384, 112, 14, "fill-soft", 'stroke="#0f766e" stroke-width="1.5"'))
     b.append(T(582, 224, "上界：奇异值乘积", "lbl-sm", fill="#0b5954", size="12.5"))
-    b.append(T(582, 254, "第 s 个均方根 × s 次方", "small", size="11.5"))
+    b.append(T(582, 254, "s 个奇异值的均方根，再取 s 次方", "small", size="11.5"))
     b.append(T(582, 283, "|D| ≤ (1 + ε√(r/s))^{s}", "math", size="19", fill="#142033"))
     # comparison
     b.append(T(388, 193, "≤", "math", size="26", fill="#dd552e"))
