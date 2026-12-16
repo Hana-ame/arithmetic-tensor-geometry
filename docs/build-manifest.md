@@ -8,7 +8,7 @@
 
 ## Pages
 
-- chapters/00-orientation.html (43113 bytes)
+- chapters/00-orientation.html (43023 bytes)
 - chapters/01-elementary.html (62950 bytes)
 - chapters/02-highschool.html (62011 bytes)
 - chapters/03-undergrad.html (64894 bytes)
