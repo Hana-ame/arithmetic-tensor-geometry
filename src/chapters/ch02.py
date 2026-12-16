@@ -260,7 +260,7 @@ def build():
         {
             "title": r"二进制、同余与 \(2^q\mathbb Z\)",
             "level": "基础 · 同余",
-            "q": r"<p>设 \(x=101\)，\(q=3\)。</p><ol><li>写出 \(2^q\) 的值；求 \(x\bmod 2^q\)；</li><li>把 \(x\) 与余数写成 7 位二进制，指出哪些位被“模掉”；</li><li>验证 \(x-（x\bmod 2^q）\in 2^q\mathbb Z\)；</li><li>举一个比 101 大得多的 \(2^q\mathbb Z\) 中的数，说明“可被 \(2^q\) 整除”不控制大小。</li></ol>",
+            "q": r"<p>设 \(x=101\)，\(q=3\)。</p><ol><li>写出 \(2^q\) 的值；求 \(x\bmod 2^q\)；</li><li>把 \(x\) 与余数写成 7 位二进制，指出哪些位被“模掉”；</li><li>验证 \(x-(x\bmod 2^q)\in 2^q\mathbb Z\)；</li><li>举一个比 101 大得多的 \(2^q\mathbb Z\) 中的数，说明“可被 \(2^q\) 整除”不控制大小。</li></ol>",
             "hint": r"\(2^3=8\)；101 除以 8 商 12 余 5；二进制 101=64+32+4+1=1100101₂。注意本题“模 2^q”即模 8，不是模 q。",
             "a": r"<p><b>参考答案：</b></p><ol><li>\(2^q=2^3=8\)；\(101=12\times8+5\)，所以 \(x\bmod8=5\)。</li><li>\(101=64+32+4+1=1100101_2\)（7 位），\(5=0000101_2\)。低 3 位为 \(101_2=5\)，保留；高 4 位 \(1100_2=12\) 对应的 \(96=12\times8\) 被模掉。</li><li>\(101-5=96=12\times8\in8\mathbb Z=2^3\mathbb Z\)。</li><li>例如 \(2^3\times10^9=8\,000\,000\,000\) 也是 \(8\) 的倍数，它的低 3 位全是 0，但数值是 80 亿。所以 \(G\in2^q\mathbb Z\) 只保证低 \(q\) 位为零，不保证 \(\|G\|\) 小。</li></ol>",
         },
@@ -269,7 +269,7 @@ def build():
             "level": "进阶 · 对数",
             "q": r"<p>设 \(p=(1/2,1/4,1/4)\) 是三个结果的概率分布。</p><ol><li>使用 \(\log_2\) 计算熵 \(S(p)=-\sum_i p_i\log_2 p_i\)；</li><li>若用自然对数计算 \(-\sum_i p_i\ln p_i\)，结果与第 1 问差多少倍？</li><li>解释为什么 \(\log_2 1=0\) 且概率的熵非负。</li></ol>",
             "hint": r"\(\log_2(1/2)=-1\)，\(\log_2(1/4)=-2\)；换底差常数 \(\ln2\)。",
-            "a": r"<p><b>参考答案：</b></p><ol><li>\(-\big[\tfrac12\log_2\tfrac12+\tfrac14\log_2\tfrac14+\tfrac14\log_2\tfrac14\big]=-\big[\tfrac12(-1)+\tfrac14(-2)+\tfrac14(-2)\big]=\tfrac12+\tfrac12+\tfrac12=\tfrac32\) 比特。</li><li>用自然对数得 \(\tfrac12\ln2+\tfrac14\ln4+\tfrac14\ln4=\tfrac12\ln2+\tfrac12\ln2=\ln2\)。因为换底公式 \(\ln x=(\ln2)\log_2 x\)，自然对数熵 \(=(\ln2)\times(3/2)\)，即差一个常数因子 \(\ln2\approx0.693\)。</li><li>\(\log_2 1=0\) 因为 \(2^0=1\)；对任意概率 \(0\le p_i\le1\)，有 \(\log_2 p_i\le0\)，所以 \(-p_i\log_2 p_i\ge0\)，求和后熵非负。等号在某个 \(p_i=1\)、其余为 0 时成立（约定 \(0\log0=0\)）。</li></ol>",
+            "a": r"<p><b>参考答案：</b></p><ol><li>\(-\big[\tfrac12\log_2\tfrac12+\tfrac14\log_2\tfrac14+\tfrac14\log_2\tfrac14\big]=-\big[\tfrac12(-1)+\tfrac14(-2)+\tfrac14(-2)\big]=\tfrac12+\tfrac12+\tfrac12=\tfrac32\) 比特。</li><li>用自然对数得 \(\tfrac12\ln2+\tfrac14\ln4+\tfrac14\ln4=\tfrac12\ln2+\tfrac12\ln2+\tfrac12\ln2=\tfrac32\ln2\)。因为换底公式 \(\ln x=(\ln2)\log_2 x\)，自然对数熵 \(=(\ln2)\times(3/2)\)，即差一个常数因子 \(\ln2\approx0.693\)。</li><li>\(\log_2 1=0\) 因为 \(2^0=1\)；对任意概率 \(0\le p_i\le1\)，有 \(\log_2 p_i\le0\)，所以 \(-p_i\log_2 p_i\ge0\)，求和后熵非负。等号在某个 \(p_i=1\)、其余为 0 时成立（约定 \(0\log0=0\)）。</li></ol>",
         },
     ]
 
