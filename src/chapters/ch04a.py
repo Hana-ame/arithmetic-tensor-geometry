@@ -64,7 +64,7 @@ def build():
     ))
     b.append(r'''
 <p><b>为什么成立（逐步证明）.</b> 把复数 \(\alpha/\beta\) 写成 \(x+yi\)（\(x,y\in\mathbb R\)）。令 \(m\) 是最接近 \(x\) 的整数，\(n\) 是最接近 \(y\) 的整数；按四舍五入约定，有 \(|x-m|\le \frac12\) 且 \(|y-n|\le \frac12\)。取商 \(q=m+ni\in\mathbb Z[i]\)，余数 \(r=\alpha-\beta q=\beta(\alpha/\beta-q)\)。于是 \(\alpha=\beta q+r\)。如果 \(r\ne0\)，由范数的乘法性，
-\(N(r)=N(\beta)\,N(\alpha/\beta-q)\)。而 \(\alpha/\beta-q=(x-m)+(y-n)i\)，所以 \(N(\alpha/\beta-q)=(x-m)^2+(y-n)^2\le \frac14+\frac14=\frac12\)。乘上 \(N(\beta)\) 得 \(N(r)\le \frac12N(\beta)\lt N(\beta)\)。等号 \(r=0\) 的情形就是整除。证毕。</p>
+\(N(r)=N(\beta)\,N(\alpha/\beta-q)\)。而 \(\alpha/\beta-q=(x-m)+(y-n)i\)，所以 \(N(\alpha/\beta-q)=(x-m)^2+(y-n)^2\le \frac14+\frac14=\frac12\)。乘上 \(N(\beta)\) 得 \(N(r)\le \frac12N(\beta)\lt N(\beta)\)。余数 \(r=0\) 的情形就是整除。证毕。</p>
 ''')
     b.append(figure(
         FIGURES["gauss_division"](), 17,
