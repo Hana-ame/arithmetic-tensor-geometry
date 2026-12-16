@@ -4,6 +4,80 @@ import math
 from html import escape
 
 
+def _math_markup(s, base_size=14.0):
+    """Render SVG figure text with lightweight _{...} / ^{...} (or _x / ^x) scripts.
+
+    SVG <text> is not typeset by MathJax, so raw underscores/carets would appear
+    literally.  Convert scripts to <tspan> runs with a baseline offset instead.
+    """
+    runs = []
+    buf = []
+    i = 0
+    n = len(s)
+
+    def flush():
+        if buf:
+            runs.append(("".join(buf), "base"))
+            buf.clear()
+
+    while i < n:
+        ch = s[i]
+        if ch in "_^" and i + 1 < n:
+            flush()
+            j = i + 1
+            kind = "sub" if ch == "_" else "sup"
+            if s[j] == "{":
+                k = s.find("}", j + 1)
+                if k != -1:
+                    runs.append((s[j + 1:k], kind))
+                    i = k + 1
+                    continue
+            if s[j] == "(":
+                depth = 0
+                k = j
+                while k < n:
+                    if s[k] == "(":
+                        depth += 1
+                    elif s[k] == ")":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                    k += 1
+                if k < n:
+                    runs.append((s[j + 1:k], kind))
+                    i = k + 1
+                    continue
+            runs.append((s[j], kind))
+            i = j + 1
+            continue
+        buf.append(ch)
+        i += 1
+    flush()
+
+    out = []
+    cur = 0.0
+    for text, kind in runs:
+        if kind == "sub":
+            target = base_size * 0.28
+        elif kind == "sup":
+            target = -base_size * 0.42
+        else:
+            target = 0.0
+        delta = target - cur
+        cur = target
+        attrs = []
+        if abs(delta) > 1e-6:
+            attrs.append(f'dy="{delta:.2f}"')
+        if kind != "base":
+            attrs.append('font-size="70%"')
+        body = escape(text)
+        if attrs:
+            out.append(f'<tspan {" ".join(attrs)}>{body}</tspan>')
+        else:
+            out.append(body)
+    return "".join(out)
+
+
 def T(x, y, s, cls="lbl", anchor="middle", fill=None, size=None, weight=None, style=""):
     attrs = [f'x="{x}"', f'y="{y}"', f'class="{cls}"']
     if anchor:
@@ -19,7 +93,11 @@ def T(x, y, s, cls="lbl", anchor="middle", fill=None, size=None, weight=None, st
         attrs.append(f'font-size="{size}"')
     if weight:
         attrs.append(f'font-weight="{weight}"')
-    return f'<text {" ".join(attrs)}>{s}</text>'
+    try:
+        base_size = float(size) if size else 14.0
+    except (TypeError, ValueError):
+        base_size = 14.0
+    return f'<text {" ".join(attrs)}>{_math_markup(str(s), base_size)}</text>'
 
 
 def line(x1, y1, x2, y2, cls="thinline", extra=""):
@@ -316,20 +394,21 @@ def fig_tensor_cube():
                 highlight = (i == s and j == s)
                 b.append(rect(x, y, cell, cell, 5, "chip-teal" if highlight else "chip", ''))
                 b.append(T(x + cell / 2, y + cell / 2 + 7, "1" if highlight else "0", "math", size="23",
-                           fill="#0b5954" if highlight else "#9aa3b0", weight="700"))
+                           fill="#0b5954" if highlight else "#9aa3b0", weight="700",
+                           style="font-style:normal;font-family:'Times New Roman',serif"))
         b.append(T(ox - 18, 92 + 29, "i=0", "small", anchor="end", size="11"))
         b.append(T(ox - 18, 92 + 58 + 29, "i=1", "small", anchor="end", size="11"))
-        b.append(T(ox + 29, 175, "j=0", "small", size="11"))
-        b.append(T(ox + 58 + 29, 175, "j=1", "small", size="11"))
+        b.append(T(ox + 29, 226, "j=0", "small", size="11"))
+        b.append(T(ox + 58 + 29, 226, "j=1", "small", size="11"))
     # k arrow between slices
     b.append(arrow(340, 150, 424, 150, "accent", width=2.6, head=11))
     b.append(T(382, 136, "k", "math", size="21", fill="#b63d1c"))
     # diagonal callout
-    b.append(rect(188, 236, 386, 64, 14, "fill-warm", 'stroke="#d9cfbb"'))
-    b.append(T(381, 260, "Y_{000} = 1，Y_{111} = 1，其余 6 个格全为 0", "lbl-sm", fill="#2f3d52", size="13"))
-    b.append(T(381, 282, "Y_{ijk} = 1 当且仅当 i = j = k", "small", fill="#b63d1c", size="12.5"))
-    b.append(T(380, 334, "固定 k 的一张 2×2 切片就是一个矩阵；三张指标对应 2×2×2 = 8 个格子", "small"))
-    return wrap(760, 354, "三阶张量的 2×2×2 切片表示", "".join(b))
+    b.append(rect(188, 244, 386, 64, 14, "fill-warm", 'stroke="#d9cfbb"'))
+    b.append(T(381, 268, "Y_{000} = 1，Y_{111} = 1，其余 6 个格全为 0", "lbl-sm", fill="#2f3d52", size="13"))
+    b.append(T(381, 290, "Y_{ijk} = 1 当且仅当 i = j = k", "small", fill="#b63d1c", size="12.5"))
+    b.append(T(380, 340, "固定 k 的一张 2×2 切片就是一个矩阵；三张指标对应 2×2×2 = 8 个格子", "small"))
+    return wrap(760, 360, "三阶张量的 2×2×2 切片表示", "".join(b))
 
 
 # ---------------------------------------------------------------------------
@@ -369,7 +448,7 @@ def fig_mod_register():
         b.append(circ(68 + k * 41.5, y, 5, "dot-accent"))
     b.append(T(230, 228, "落在轴上的点只能是 0, 8, 16, …", "tiny", anchor="middle"))
     # bottom note
-    b.append(T(410, 342, "反过来，细格 2^(−b) ℤ 提供 b 位二进小数精度：两种误差必须同时允许", "small"))
+    b.append(T(410, 342, "反过来，细格 2^{−b} ℤ 提供 b 位二进小数精度：两种误差必须同时允许", "small"))
     return wrap(820, 358, "模 2^q 的寄存器与粗格/细格", "".join(b))
 
 
@@ -492,8 +571,8 @@ def fig_product_formula():
         b.append(T(x, 304, f"位 {place}", "lbl-sm", size="12.5", fill="#142033"))
         b.append(T(x, 323, f"|x| = {absv}", "math", size="15", fill="#0b5954" if col == "teal" else "#b63d1c"))
     # sum badge
-    b.append(rect(604, 54, 184, 38, 12, "fill-soft", 'stroke="#0f766e"'))
-    b.append(T(696, 78, "+0.875 −1.386 −1.099 +1.609 = 0", "tiny", fill="#0b5954", size="10.5", weight="700"))
+    b.append(rect(86, 54, 360, 34, 12, "fill-soft", 'stroke="#0f766e"'))
+    b.append(T(266, 76, "+0.875 −1.386 −1.099 +1.609 = 0", "tiny", fill="#0b5954", size=11, weight="700"))
     b.append(T(420, 345, "无穷位给出普通大小，素数 p 位给出分母中 p 的指数：|p|_p = p⁻¹", "small", size="11.5"))
     return wrap(840, 366, "有理数 12/5 的乘积公式", "".join(b))
 
@@ -640,7 +719,7 @@ def fig_norm_product_formula():
     b.append(rect(140, 232, 540, 0, 0, "", ''))
     b.append(rect(80, 56, 660, 0, 0, "", ''))
     b.append(rect(140, 12, 540, 0, 0, "", ''))
-    b.append(T(410, 68, "代入 Q 上的乘积公式：∑_{v₀} log|N(x)|_{v₀} = 0 ⇒ ∑_{w∈Ω_K} n_w log|x|_w = 0", "small", fill="#b63d1c", size="12", weight="700"))
+    b.append(T(410, 68, "代入 Q 上的乘积公式：∑_{v₀} log|N(x)|_{v₀} = 0 ⇒ ∑_{w∈Ωₖ} n_w log|x|_w = 0", "small", fill="#b63d1c", size="12", weight="700"))
     return wrap(820, 342, "数域上的乘积公式：把局部贡献打包成范数", "".join(b))
 
 
@@ -800,7 +879,7 @@ def fig_two_errors():
                 b.append(line(xx, y - 5, xx, y + 5, "axis"))
             b.append(line(x + 122, y - 34, x + 122, y + 30, "wire-teal", 'stroke-width="1.8"'))
             b.append(circ(x + 122, y - 34, 6, "dot-teal")); b.append(T(x + 137, y - 40, "Z", "math", size="16", fill="#0b5954", anchor="start"))
-            b.append(T(x + 120, 242, "细格间隔 2^(−b)", "tiny", size="10.5"))
+            b.append(T(x + 120, 242, "细格间隔 2^{−b}", "tiny", size="10.5"))
         elif kind == "coarse":
             for k, lab in enumerate(["0", "2^q", "2·2^q", "3·2^q"]):
                 xx = x + 48 + k * 48
@@ -842,13 +921,13 @@ def fig_rank_proof():
     # right upper/lower bounds
     b.append(rect(390, 72, 384, 112, 14, "fill-warm", 'stroke="#c88b16" stroke-width="1.5"'))
     b.append(T(582, 96, "下界：把 D 按行展开", "lbl-sm", fill="#8b6414", size="12.5"))
-    b.append(T(582, 126, "Z 行贡献 2^(−b)，G 行贡献 2^q", "small", size="11.5"))
-    b.append(T(582, 155, "|D| ≥ 2^(q(s−R) − bR)", "math", size=19, fill="#142033"))
+    b.append(T(582, 126, "Z 行贡献 2^{−b}，G 行贡献 2^q", "small", size="11.5"))
+    b.append(T(582, 155, "|D| ≥ 2^{q(s−R) − bR}", "math", size=19, fill="#142033"))
     b.append(T(582, 174, "（若 Z 的部分秩为 R）", "tiny", size="10.5"))
     b.append(rect(390, 200, 384, 112, 14, "fill-soft", 'stroke="#0f766e" stroke-width="1.5"'))
     b.append(T(582, 224, "上界：奇异值乘积", "lbl-sm", fill="#0b5954", size="12.5"))
     b.append(T(582, 254, "第 s 个均方根 × s 次方", "small", size="11.5"))
-    b.append(T(582, 283, "|D| ≤ (1 + ε√(r/s))^s", "math", size="19", fill="#142033"))
+    b.append(T(582, 283, "|D| ≤ (1 + ε√(r/s))^{s}", "math", size="19", fill="#142033"))
     # comparison
     b.append(T(388, 193, "≤", "math", size="26", fill="#dd552e"))
     b.append(arrow(254, 232, 384, 128, "accent", dash=True, width=1.8, head=9))
@@ -874,7 +953,7 @@ def fig_spectral_box():
             if boundary and (r + c) % 3 == 0:
                 b.append(circ(x + cw / 2, y + ch / 2, 3.2, "dot-accent"))
     # labels
-    b.append(T(385, 58, "把 Y^⊗n 复制很多份，铺成一个二维“格点盒”", "lbl-sm", fill="#2f3d52", size="14"))
+    b.append(T(385, 58, "把 Y^{⊗n} 复制很多份，铺成一个二维“格点盒”", "lbl-sm", fill="#2f3d52", size="14"))
     b.append(T(385, 324, "边界（青色）承担外部比特；内部（浅色）用比较 / 压缩消去", "small", size="11.5"))
     b.append(arrow(86, 176, 34, 176, "accent", width=2, head=9))
     b.append(T(74, 160, "外部", "small", size="11", anchor="end", fill="#b63d1c"))
@@ -1088,7 +1167,7 @@ def fig_paper_architecture():
     b.append(rect(150, 184, 600, 82, 16, "", 'fill="#142033"'))
     b.append(T(450, 214, "Theorem 1.1 · 平面谱函数与双误差界", "lbl", fill="#fff8eb", size="15"))
     b.append(T(450, 240, "Y = Z + G + L  ⇒  (1−α−β)(P(Y)−P(Z)) ≤ (α+β) diam(S) log₂ D_Y + Δ(S) log₂ 3", "small", fill="#dfe9e7", size="11"))
-    b.append(T(450, 257, "Corollary 1.2：长串幂 Y^⊗n 的某个分支成本 ≥ n·w(Y) − o(n)", "small", fill="#f6c56b", size="11"))
+    b.append(T(450, 257, "Corollary 1.2：长串幂 Y^{⊗n} 的某个分支成本 ≥ n·w(Y) − o(n)", "small", fill="#f6c56b", size="11"))
     # Part IV and Adelic
     b.append(arrow(310, 266, 250, 316, "accent", width=2.2, head=9))
     b.append(arrow(580, 266, 642, 316, "teal", width=2.2, head=9))
@@ -1142,7 +1221,7 @@ def fig_cat0():
 # ---------------------------------------------------------------------------
 def fig_trace_lifting():
     b = []
-    b.append(rect(18, 14, 804, 360, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    b.append(rect(18, 14, 804, 382, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
     b.append(T(412, 44, "域迹论证：保留一个选定位的贡献，同时压住其他共轭", "lbl-sm", fill="#2f3d52", size="14"))
     # embeddings
     b.append(rect(32, 74, 250, 260, 15, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
@@ -1164,12 +1243,12 @@ def fig_trace_lifting():
              (472, "A：选定处的局部近似", "#c88b16", "fill-warm"),
              (634, "R：其余嵌入贡献", "#dd552e", "fill-accent")]
     for x, lab, col, cls in roles:
-        b.append(rect(x, 248, 150, 86, 13, cls, f'stroke="{col}" stroke-width="1.4"'))
-        b.append(T(x + 75, 274, lab, "tiny", size="10.5", fill="#142033", weight="700"))
-    b.append(T(548, 300, "把 −A 用二进制小数 Z 逼近；差值并入小范数误差 L", "tiny", size="10.5"))
-    b.append(T(548, 320, "于是得到 Y = Z + G + L，进入双误差定理", "tiny", size="10.5", fill="#b63d1c", weight="700"))
-    b.append(T(412, 354, "实数/复数嵌入处两两共轭时乘子取 ~1/2；有限位处用多项式插值与提升控制", "small", size="11", fill="#2f3d52"))
-    return wrap(840, 388, "域迹论证与误差分解", "".join(b))
+        b.append(rect(x, 248, 150, 46, 13, cls, f'stroke="{col}" stroke-width="1.4"'))
+        b.append(T(x + 75, 276, lab, "tiny", size="10.5", fill="#142033", weight="700"))
+    b.append(T(548, 322, "把 −A 用二进制小数 Z 逼近；差值并入小范数误差 L", "tiny", size="10.5"))
+    b.append(T(548, 346, "于是得到 Y = Z + G + L，进入双误差定理", "tiny", size="10.5", fill="#b63d1c", weight="700"))
+    b.append(T(412, 374, "实数/复数嵌入处两两共轭时乘子取 ~1/2；有限位处用多项式插值与提升控制", "small", size="11", fill="#2f3d52"))
+    return wrap(840, 410, "域迹论证与误差分解", "".join(b))
 
 
 # ---------------------------------------------------------------------------
