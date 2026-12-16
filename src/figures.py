@@ -1152,7 +1152,7 @@ def fig_paper_architecture():
     b = []
     b.append(rect(16, 12, 868, 520, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
     boxes = [
-        (26, 34, 262, 104, "Part I · 秩界与谱点 (§2–4)", "两误差下的展平秩下界；", "谱点距离；复制可读标签", "fill-soft", "#0f766e"),
+        (26, 34, 262, 104, "Part I · 秩界与谱点 (§2–4)", "两误差下的切秩下界；", "谱点距离；复制可读标签", "fill-soft", "#0f766e"),
         (316, 34, 262, 104, "Part II · 模比较与格点盒 (§5–8)", "模 2^q 比较；欧氏平坦空间；", "边界数据；双误差界", "fill-warm", "#c88b16"),
         (606, 34, 262, 104, "Part III · 模谱平坦空间 (§9–15)", "对维数归纳；内部线压缩；", "标签置换路由；迭代", "fill-violet", "#6650a4"),
     ]
@@ -1445,7 +1445,7 @@ def fig_gauss_primes_plot():
     b.append(T(cx - 3 * sc - 8, cy - 2 * sc + 14, "−3−2i", "math", anchor="end", size=11.5, fill="#0b5954"))
     # legend panel
     b.append(rect(516, 70, 348, 470, 14, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
-    b.append(T(690, 100, "颜色 = 它下方的有理素数类型", "lbl-sm", fill="#2f3d52", size=12.5))
+    b.append(T(690, 100, "颜色 = 它对应的有理素数类型", "lbl-sm", fill="#2f3d52", size=12.5))
     legend = [
         (134, "dot-gold", "#8b6414", "范数 2：1+i 及其相伴", "4 个点：对角线 (±1,±1)"),
         (206, "dot-violet", "#6650a4", "范数 q²：q ≡ 3 (mod 4) 惰性", "8 个点：坐标轴上的 3、7"),
@@ -1463,7 +1463,7 @@ def fig_gauss_primes_plot():
     b.append(T(690, 444, "• 共轭成对出现：a+bi 与 a−bi", "small", size=10.8))
     b.append(T(690, 480, "图中没有把 0 或单位算作素数", "tiny", size=10))
     b.append(T(690, 504, "所有点由分类定理逐一生成", "tiny", size=10, fill="#0b5954", weight="700"))
-    b.append(T(450, 562, "方框内还包含范数 53（如 2+7i）与 61（如 5+6i）的素点；它们都满足坐标绝对值 ≤ 7", "small", size=10.8, fill="#2f3d52"))
+    b.append(T(450, 562, "范数不超过 50 的高斯素数全部落在这些彩色点上；方框内还包含范数 53（如 2+7i）与 61（如 5+6i）的素点", "small", size=10.8, fill="#2f3d52"))
     return wrap(900, 600, "高斯素数在复平面上的分布", "".join(b))
 
 
