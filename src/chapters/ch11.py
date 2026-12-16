@@ -20,7 +20,7 @@ def build():
          "本路线的主论文：Theorem 1.1 双误差界、Theorem 2.1 秩界、§3 谱点与距离、§5 模谱平坦空间、§8 一般维数双误差、§9–§15 模谱平坦空间存在性、§16–§17 域迹与矩阵乘法证书。本站第 5、6、8 章使用。",
          "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"),
         ("[P3] Adelic comparison for tensors and Hodge filtrations", "2026-12-11",
-         r"Theorem A.1：单一几何泛函 \(H\) 与各位局部泛函 \(P_v\) 的比较、间隙受高度控制；以及其在 Hodge 过滤上的应用 Theorem H.1。本站第 7、8 章使用（Theorem H.1 只述不证）。",
+         r"Theorem A.1：单一几何泛函 \(H\) 与各位局部泛函 \(P_v\) 的比较、间隙受高度控制；以及其在 Hodge 过滤上的应用 Theorem H.1。本站第 0 章术语原文核对与第 7、8 章使用（Theorem H.1 只述不证）。",
          "https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"),
         ("[P4] Simultaneous adelic comparison and arithmetic tensor geometry", "2026-12-14",
          r"Theorem 1.3：同一几何泛函与每素数一个概率律，对所有张量与所有尺度 \(\lambda>0\) 同时有效的 Adelic 比较；以及矩阵 Smith 因子不等式。本站第 7 章使用。",
@@ -49,7 +49,7 @@ def build():
 
     b.append('<h2 id="standard"><span class="h2-num">11.3</span><span>标准先修文献（A 级）</span></h2>')
     b.append(r'''
-<p>下列文献不属于本站的新结果，但为第 1–7 章提供了标准定义与定理背景；本站中的 A 级陈述都以这类标准教材或已发表期刊论文为依据。</p>
+<p>下列文献不属于本站的新结果，但为第 1–8 章（含 4A 高斯素数专题）提供了标准定义与定理背景；本站中的 A 级陈述都以这类标准教材或已发表期刊论文为依据。</p>
 ''')
     b.append(table(
         ["文献", "用途", "证据等级"],
@@ -60,6 +60,7 @@ def build():
             ['D. Bryant, P. F. Tupper, “Diversities and the geometry of hypergraphs”, <i>Discrete Math. Theor. Comput. Sci.</i> 16(2) (2014), 1–20.', "超图多样性、切割表示与均宽的关系", "A · 已发表期刊论文"],
             ['D. Bryant, P. F. Tupper, “Linear and sublinear diversities”, arXiv:2412.07092v3（2026-03-03 修订）.', "线性/次线性多样性；预印本引用的最新均宽处理", "A-/预印本 · 辅助参考"],
             ['J. Neukirch, <i>Algebraic Number Theory</i>, Grundlehren der mathematischen Wissenschaften 322, Springer, 1999.', r"数域、整数环、素理想分解 \(e,f\)、位与乘积公式", "A · 标准研究生教材"],
+            ['K. Ireland, M. Rosen, <i>A Classical Introduction to Modern Number Theory</i>, Graduate Texts in Mathematics 84, 2nd ed., Springer, 1990.', r"高斯整数 \(\mathbb Z[i]\) 的欧几里得除法与唯一分解、两平方和定理、高斯素数分类（4A 专题）", "A · 标准研究生教材"],
             ['C. Voisin, <i>Hodge Theory and Complex Algebraic Geometry I/II</i>, Cambridge Studies in Advanced Mathematics 76/77, Cambridge University Press, 2002/2003.', "Hodge 过滤、Griffiths 横截性、Gauss–Manin 联络的标准背景", "A · 标准研究生教材"],
         ],
         caption="表 11.1　标准先修文献"

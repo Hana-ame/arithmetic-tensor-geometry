@@ -13,7 +13,7 @@ def build():
 <ul>
   <li><b>逐符号公式卡：</b>正文中每一个展示公式正下方都有符号表；本页只是索引，不替代公式卡里的局部解释。</li>
   <li><b>对数底数：</b>比特价格与 \(\log_2\) 配套；Adelic 比较与 Theorem A.1、Theorem 1.3 中的 \(\ln\) 是自然对数。两者不要混用；若换成同一底数，公式中的系数要相应改动。</li>
-  <li><b>一符多义：</b>预印本与不同章节会复用字母。本页最后一节列出最易混淆的四组：\(G\)、\(D\)、\(d\)、\(\Delta\) 与 \(\delta\)。</li>
+  <li><b>一符多义：</b>预印本与不同章节会复用字母。本页最后一节列出最易混淆的六组：\(G\)、\(D\)、\(d\)、\(\Delta\) 与 \(\delta\)、\(F\)、\(r/s/R\)。</li>
 </ul>
 ''')
 
@@ -22,7 +22,7 @@ def build():
         ["符号", "首次出现", "含义 / 约定"],
         [
             [r"\(S\)", "第 1 章", r"站点集；有限个位置，站点之间没有预设坐标，后来才用几何配置把站点放进 \(\mathbb R^2\) 或谱平坦空间。"],
-            [r"\(s\in S\)", "第 1 章", "一个站点；张量每个站点对应一条腿（指标）。"],
+            [r"\(s\in S\)", "第 1 章", "一个站点（site；原文也用 point 表示平面上的位置）；同一站点上可以放置张量的多条腿，每条腿是一个赋基有限维因子空间（[P3] 附录 A1）。"],
             [r"\(I\subseteq S\)", "第 1 章", r"参与某共享标签的站点子集；\(I\) 非空。"],
             [r"\(d\)", "第 1 章", r"标签取值个数，也常表示维数；出现处看上下文（如 \(D_I(d)\) 中 \(d\) 是字母表大小）。"],
             [r"\(e_1,\dots,e_d\)", "第 1 章", r"标准基向量，用来写共享标签 \(D_I(d)\)。"],
@@ -63,7 +63,7 @@ def build():
             [r"\(P_k(X)\)", "第 8 章", r"模谱 \(k\)-平坦空间上所有普通谱泛函对 \(X\) 取值的上确界（Theorem 8.1 / 8.3）。"],
             [r"\(Y\)", "第 5 章", r"本书通常指目标张量（常为共享标签乘积），如 \(Y=D_S(d)\)。"],
             [r"\(Z\)", "第 6 章", r"细格近似张量；Theorem 1.1 中逐元素属于 \(2^{-b}\mathbb Z\)。"],
-            [r"\(G\)", "第 6 章", r"粗格/整除项；Theorem 1.1 中逐元素属于 \(2^q\mathbb Z\)；第 8 章域迹论证中也用 \(G\) 记域迹块，见 10.7。"],
+            [r"\(G\)", "第 6 章", r"粗格/整除项；Theorem 1.1 中逐元素属于 \(2^q\mathbb Z\)；第 8 章域迹论证中也用 \(G\) 记域迹块，见 10.8。"],
             [r"\(L\)", "第 6 章", r"小范数残差；Theorem 1.1 中 \(\alpha\) 由 \(\|L\|_F/\|Y\|_F\) 定义。"],
             [r"\(U\)", "第 6 章", r"小 Coppersmith–Winograd 型反例张量；所有非平凡切展平秩为 \(d\)，但平面价格低于三角形共享标签。"],
             [r"\(d_{\text{sp}}(x,y)\)", "第 8 章", r"谱距离：二值线的价格，在谱平坦空间中等于欧氏距离；\(d(x,y)\) 简写。"],
@@ -72,7 +72,26 @@ def build():
         caption="表 10.2　谱与价格符号"
     ))
 
-    b.append('<h2 id="number"><span class="h2-num">10.4</span><span>数域、位与高度</span></h2>')
+    b.append('<h2 id="gauss"><span class="h2-num">10.4</span><span>高斯整数与高斯素数（4A 专题）</span></h2>')
+    b.append(table(
+        ["符号", "首次出现", "含义 / 约定"],
+        [
+            [r"\(\mathbb Z[i]\)", "第 2 章、第 4A 章", r"高斯整数环 \(\{a+bi:a,b\in\mathbb Z\}\)，其中 \(i^2=-1\)。"],
+            [r"\(\alpha=a+bi\)", "第 4A 章", r"一般高斯整数；\(a,b\in\mathbb Z\) 是实部与虚部。"],
+            [r"\(\bar\alpha\)", "第 4A 章", r"共轭 \(a-bi\)。"],
+            [r"\(N(\alpha)\)", "第 2 章、第 4A 章", r"范数 \(N(a+bi)=a^2+b^2=\alpha\bar\alpha\)；乘法性 \(N(\alpha\beta)=N(\alpha)N(\beta)\)。"],
+            [r"\(\mathbb Z[i]^\times\)", "第 4A 章", r"单位群 \(\{\pm1,\pm i\}\)；\(u\) 是单位当且仅当 \(N(u)=1\)。"],
+            [r"\(\alpha\sim\beta\)", "第 4A 章", r"相伴：存在单位 \(u\) 使 \(\alpha=u\beta\)；唯一分解只数到相伴。"],
+            [r"\(\pi\)", "第 4A 章", r"高斯素数（素元）：非零、非单位，且整除乘积则整除某个因子。"],
+            [r"\(p\equiv1\pmod4\)", "第 2 章、第 4A 章", r"分裂型有理素数：\(p=a^2+b^2=(a+bi)(a-bi)\)，范数为 \(p\) 的高斯素数成共轭对。"],
+            [r"\(q\equiv3\pmod4\)", "第 4A 章", r"惰性型有理素数：在 \(\mathbb Z[i]\) 中仍是高斯素数，范数 \(N(q)=q^2\)。"],
+            [r"\(1+i\)", "第 4A 章", r"分歧型素因子：\(2=-i(1+i)^2\)，\(N(1+i)=2\)；\(1-i=-i(1+i)\) 与它相伴。"],
+            [r"\(\gcd(\alpha,\beta)\)", "第 4A 章", r"最大公因子：由欧几里得算法得到，差一个单位；满足 Bézout 等式 \(d=u\alpha+v\beta\)。"],
+        ],
+        caption="表 10.4　高斯整数与高斯素数符号（4A 专题）"
+    ))
+
+    b.append('<h2 id="number"><span class="h2-num">10.5</span><span>数域、位与高度</span></h2>')
     b.append(table(
         ["符号", "首次出现", "含义 / 约定"],
         [
@@ -94,10 +113,10 @@ def build():
             [r"\(\sigma:K\hookrightarrow\mathbb C\)", "第 4 章", "数域嵌入；全实数域/全复数域的嵌入数决定无穷位权重。"],
             [r"\(\operatorname{Tr}_{K/\mathbb Q}\)", "第 8 章", r"域迹 \(\sum_{\sigma}\sigma(\cdot)\)；第 8 章用它构造被 \(2^q\) 整除的块。"],
         ],
-        caption="表 10.3　数域、位与高度符号"
+        caption="表 10.5　数域、位与高度符号"
     ))
 
-    b.append('<h2 id="errors"><span class="h2-num">10.5</span><span>误差参数与主定理</span></h2>')
+    b.append('<h2 id="errors"><span class="h2-num">10.6</span><span>误差参数与主定理</span></h2>')
     b.append(table(
         ["符号", "首次出现", "含义 / 约定"],
         [
@@ -116,10 +135,10 @@ def build():
             [r"\(C_a^{(n)}\)", "第 6 章", r"第 \(a\) 个候选线乘积的加权线长；结论给出某个 \(a\) 的下界。"],
             [r"\(\operatorname{soft}_w(a_j)\)", "第 7 章", r"直和的软最大：\(\operatorname{soft}_w(a_j)=w\ln\sum_j e^{a_j/w}\)；\(w=W(S)\) 或 \(W(S)+\lambda/2\)。"],
         ],
-        caption="表 10.4　误差与主定理符号"
+        caption="表 10.6　误差与主定理符号"
     ))
 
-    b.append('<h2 id="adelic"><span class="h2-num">10.6</span><span>Adelic 比较、Hodge 与前沿</span></h2>')
+    b.append('<h2 id="adelic"><span class="h2-num">10.7</span><span>Adelic 比较、Hodge 与前沿</span></h2>')
     b.append(table(
         ["符号", "首次出现", "含义 / 约定"],
         [
@@ -138,10 +157,10 @@ def build():
             [r"\(\gamma\)", "第 8 章", r"Frobenius 余弦：\(\gamma=|\langle X,Y\rangle|/(\|X\|_F\|Y\|_F)\)；Theorem 8.3 给 \(\sup_H H(X)+\Delta(S)\log_2(\gamma^{-2})\ge w(Y)\)。"],
             [r"\(E\)", "第 8 章", r"Corollary 8.5 中二值线乘积的根数；也用于误差张量（第 6 章 Theorem 2.1 的 \(E\) 是范数误差）。"],
         ],
-        caption="表 10.5　Adelic 比较、Hodge 与前沿符号"
+        caption="表 10.7　Adelic 比较、Hodge 与前沿符号"
     ))
 
-    b.append('<h2 id="confusion"><span class="h2-num">10.7</span><span>最容易混淆的六组符号</span></h2>')
+    b.append('<h2 id="confusion"><span class="h2-num">10.8</span><span>最容易混淆的六组符号</span></h2>')
     b.append(table(
         ["易混符号", "不同用法", "如何避免读错"],
         [
@@ -152,7 +171,7 @@ def build():
             [r"\(F\)", r"① 系数域 \(F=\mathbb R\) 或 \(\mathbb C\)；② \(\|\cdot\|_F\) 中的 Frobenius；③ \(F_v\)、\(F^\bullet\) 是局部范数与 Hodge 过滤", r"看位置：域 \(F\) 单独出现；范数带下标 \(F\) 在 \(\|\cdot\|_F\)；\(F_v\) 带位下标；\(F^\bullet\) 带上标过滤编号。"],
             [r"\(r,s,R\)", r"\(r\)：\(Y\) 展平秩；\(s\)：Theorem 2.1 证明中扰动块 \(B\) 的秩下界；\(R\)：\(Z\) 展平秩", r"三者都在同一个切分下：目标秩 \(r\) 最大，\(s\le r\) 是扰动后可用块的大小，\(R\) 是要下界的细格展平秩。"],
         ],
-        caption="表 10.6　易混符号对照"
+        caption="表 10.8　易混符号对照"
     ))
     b.append(callout(
         "查不到符号时怎么办",
@@ -168,7 +187,7 @@ def build():
         "short": "符号总表",
         "title": "符号总表：每个符号的首次出现与一句话解释",
         "kicker": "第 10 章 · 工具页",
-        "subtitle": "站点与几何、谱与共享标签、数域与位、误差参数、Adelic 比较与 Hodge 的符号索引；附六组最容易混淆的符号对照。",
+        "subtitle": "站点与几何、谱与共享标签、高斯整数（4A）、数域与位、误差参数、Adelic 比较与 Hodge 的符号索引；附六组最容易混淆的符号对照。",
         "stage": "全路线工具",
         "duration": "查阅 15 分钟",
         "prereq": ["建议先完成第 0–8 章"],
