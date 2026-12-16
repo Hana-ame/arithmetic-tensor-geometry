@@ -328,6 +328,22 @@ h4 { font-size: 1.04rem; margin: 1.4rem 0 .5rem; }
 .gate details summary { cursor: pointer; font-weight: 700; color: var(--ink-2); }
 .gate details ul { margin: .45rem 0 0; padding-left: 1.2rem; }
 
+/* Gate enforcement: until the current gate is passed, hide body and examples. */
+body.gate-pending .chapter-body,
+body.gate-pending .examples { display: none; }
+.gate-lock-note {
+  display: none;
+  margin: 0 0 1.35rem;
+  padding: .85rem 1rem;
+  border: 1px dashed rgba(200, 139, 22, .55);
+  border-radius: 14px;
+  background: rgba(255, 247, 228, .78);
+  color: #6d4d12;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+body.gate-pending .gate-lock-note { display: block; }
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;

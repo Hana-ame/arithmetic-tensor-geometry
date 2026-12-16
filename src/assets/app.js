@@ -127,6 +127,7 @@
 
   function setGatePassedUI(gate, passed) {
     gate.classList.toggle('is-passed', passed);
+    document.body.classList.toggle('gate-pending', !passed);
     var status = $('.gate-status', gate);
     if (status) status.textContent = passed ? '已通过 · 本章解锁' : '待检查';
     var result = $('.gate-result', gate);
@@ -387,7 +388,7 @@
       out.textContent = deg + '°';
       readout.innerHTML =
         '<span class="readout-pill">当前投影宽度 w(θ) <b>' + w.toFixed(3) + '</b></span>' +
-        '<span class="readout-pill">采样平均宽度 W <b>' + Wsample.toFixed(3) + '</b></span>' +
+        '<span class="readout-pill">采样归一化均宽 W <b>' + Wsample.toFixed(3) + '</b></span>' +
         '<span class="readout-pill">半周长（精确）<b>' + halfPer.toFixed(3) + '</b></span>';
     }
     on(input, 'input', update);

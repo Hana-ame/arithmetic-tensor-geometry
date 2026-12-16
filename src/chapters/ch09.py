@@ -53,7 +53,7 @@ def build():
             "a": r"<p><b>参考答案：</b></p><ol><li>\(w_Q(\theta)=|\cos\theta|+|\sin\theta|\)（正方形沿方向的最大值减最小值，等于两个坐标方向贡献之和）。</li><li>\(\int_0^\pi|\cos\theta|\,d\theta=\int_0^\pi|\sin\theta|\,d\theta=2\)，所以 \(\int_0^\pi w_Q(\theta)d\theta=4\)，\(W(Q)=\frac12\times4=2\)。</li><li>正方形周长 4，半周长 \(\Delta(Q)=\frac12\times4=2\)，与积分结果一致。\(H(D_Q(8))=\Delta(Q)\log_2 8=2\times3=6\)。</li></ol>",
         },
         {
-            "title": r"A3 · \(\mathbb Q(i)\) 中的乘积公式与超度量距离（第 3、4、4A 章）",
+            "title": r"A3 · \(\mathbb Q(i)\) 中的乘积公式与超度量距离（第 3、4 章与 4A 专题）",
             "level": "中等 · 数论计算",
             "q": r"<p>取高斯整数 \(x=3+4i\in\mathbb Q(i)\)，其中 \(i^2=-1\)。</p><ol><li>写出 \(\mathbb Q(i)\) 的两个无穷位及权重，并计算 \(x\) 在两个无穷位的局部绝对值；</li><li>分解 \(x=(2+i)^2\) 与 \(5=(2+i)(2-i)\)，说明素数 5 在 \(\mathbb Z[i]\) 中的两个素理想因子及 \(e,f\)；</li><li>验证乘积公式：两个无穷位与 \(v\mid5\) 的有限位贡献之和为 0；</li><li>计算 \(x\) 在素理想 \(v=(2+i)\) 处的 \(p\)-adic 距离 \(d_v(x,0)=|x|_v\) 与赋值。注意与第 4 章符号统一：有限位归一化 \(|5|_v=5^{-1}\)。</li></ol>",
             "hint": r"\(\mathbb Q(i)\) 是全虚二次域，两个复嵌入互为共轭，位权重 \(n_v=\frac12\)（无穷位与有限位都用 \(f/[K:\mathbb Q]\) 归一化，有限位在分裂素数处 \(f=1\)）；\(|3+4i|^2=25\)。",

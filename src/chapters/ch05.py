@@ -6,13 +6,13 @@ from figures import FIGURES
 def build():
     b = []
     b.append(r'''
-<p class="lead">前四章把工具准备好了：张量、限制、局部映射、\(p\)-adic 绝对值、数域上的乘积公式。这一章进入算术张量几何的几何核心：<b>谱点</b> \(\varphi\)、<b>谱泛函</b> \(H\)、<b>共享标签</b> \(D_I(d)\) 与平面的<b>平均宽度</b>（半周长）\(W=\Delta\)。最重要的结论只有一句话：<b>在平面上，一个共享标签的几何价格等于它所在点集的半周长乘以 \(\log_2 d\)。</b></p>
+<p class="lead">前四章把工具准备好了：张量、限制、局部映射、\(p\)-adic 绝对值、数域上的乘积公式。这一章进入算术张量几何的几何核心：<b>谱点</b> \(\varphi\)、<b>谱泛函</b> \(H\)、<b>共享标签</b> \(D_I(d)\) 与平面的<b>归一化均宽</b>（半周长）\(W=\Delta\)。最重要的结论只有一句话：<b>在平面上，一个共享标签的几何价格等于它所在点集的半周长乘以 \(\log_2 d\)。</b></p>
 ''')
 
     b.append('<h2 id="spectral-points"><span class="h2-num">5.1</span><span>谱点：给张量打分的乘法尺度</span></h2>')
     b.append(r'''
 <p>回忆第 3 章：对固定的一组站点 \(S\)，一个张量在每一点有一组向量空间；站点上的线性映射可以作用在落到该点的全部指标因子上。若 \(X\) 能由 \(Y\) 在每个站点分别施加一个线性映射得到，记 \(X\le Y\)，读作“\(X\) 是 \(Y\) 的张量限制”。限制是“从大表里抽小块”，所以任何合理的价格都不应因限制而变大。</p>
-<p>我们还需要两种组合：<b>直和</b> \(T\oplus U\) 把两块独立方案并排放置（每站点用互不相交的坐标块）；<b>张量积</b> \(T\otimes U\) 把两套指标同时使用。于是“价格”自然应当满足三条：限制不增价、直和相加、张量积相乘。满足这三条的正值函数就是<b>谱点</b>：</p>
+<p>我们还需要两种组合：<b>直和</b> \(T\oplus U\) 把两块独立方案并排放置（每站点用互不相交的坐标块）；<b>张量积</b> \(T\otimes U\) 把两套指标同时使用。于是先定义一种乘法型尺度，满足三条：限制不增、直和相加、张量积相乘。满足这三条的非负函数就是<b>谱点</b>；到 5.4 节再取对数并乘尺度因子，才得到加法型的“价格” \(H\)。</p>
 ''')
     b.append(formula(
         r"\varphi(T\oplus U)=\varphi(T)+\varphi(U),\qquad \varphi(T\otimes U)=\varphi(T)\varphi(U),\qquad X\le T\Rightarrow\varphi(X)\le\varphi(T),\qquad \varphi(T)=1\ \text{（非零简单张量）}.",
@@ -32,7 +32,7 @@ def build():
     b.append(formula(
         r"H(T)=\delta(S)\log_2\varphi(T)\qquad(\text{约定 }\log_2 0=-\infty).",
         [
-            (r"H(T)", r"谱泛函（价格）：把张量 \(T\) 送到一个实数或 \(-\infty\)；乘法性变成价格的加法性。"),
+            (r"H(T)", r"谱泛函（价格）：把张量 \(T\) 送到一个实数或 \(-\infty\)；对张量积相加、对限制不增、对正缩放一次齐次；对直和是 soft-max（取对数后不再简单相加）。"),
             (r"\delta(S)", r"站点集 \(S\) 的尺度因子，正数；后面会取成点集的半周长 \(\Delta(S)\)。若 \(S\) 只有一个点，则张量价格恒为 0。"),
             (r"\varphi(T)", r"谱点在 \(T\) 上的值，非负实数；\(T=0\) 时 \(\varphi(T)=0\)。"),
             (r"\log_2", "以 2 为底的对数；“比特”就是从底数 2 来的；换底只改变整体常数。"),
@@ -110,22 +110,25 @@ def build():
         "key"
     ))
 
-    b.append(r'<h2 id="mean-width"><span class="h2-num">5.3</span><span>平均宽度 \(W(S)\) 与平面半周长定理</span></h2>')
+    b.append(r'<h2 id="mean-width"><span class="h2-num">5.3</span><span>平均宽度与归一化均宽 \(W(S)\)：平面半周长定理</span></h2>')
     b.append(r'''
-<p>为什么共享标签的价格是“半周长”？先看二维凸体 \(S\) 的<b>平均宽度</b>。取一个方向 \(\theta\)，把所有点投影到单位向量 \(u_\theta=(\cos\theta,\sin\theta)\) 上，投影区间长度叫作方向 \(\theta\) 的宽度。把它对 \(0\le\theta\le\pi\) 求平均，再乘 \(\pi/2\)，就得到均宽 \(W(S)\)：</p>
+<p>为什么共享标签的价格是“半周长”？先区分两个量。取一个方向 \(\theta\)，把所有点投影到单位向量 \(u_\theta=(\cos\theta,\sin\theta)\) 上，投影区间长度叫作方向 \(\theta\) 的宽度 \(w_S(\theta)\)。把它对方向角在 \(0\le\theta\le\pi\) 上求普通平均，得到<b>平均宽度</b> \(\bar w(S)=\frac1\pi\int_0^\pi w_S(\theta)d\theta\)。原文 [P1] §5.2 采用的是<b>归一化均宽</b> \(W(S)=\frac\pi2\bar w(S)\)，归一化常数专门选成让长度为 \(L\) 的线段满足 \(W=L\)。下面统一使用原文的 \(W\)；在平面凸多边形上它恰好等于半周长。</p>
 ''')
     b.append(formula(
-        r"w_S(\theta)=\max_{x\in S}\langle u_\theta,x\rangle-\min_{x\in S}\langle u_\theta,x\rangle,\qquad W(S)=\frac{1}{2}\int_0^\pi w_S(\theta)\,d\theta.",
+        r"w_S(\theta)=\max_{x\in S}\langle u_\theta,x\rangle-\min_{x\in S}\langle u_\theta,x\rangle,\quad \bar w(S)=\frac{1}{\pi}\int_0^\pi w_S(\theta)\,d\theta,\quad W(S)=\frac{\pi}{2}\bar w(S)=\frac{1}{2}\int_0^\pi w_S(\theta)\,d\theta.",
         [
+            (r"S", r"平面上的非空有限站点集；宽度只依赖它的凸包。"),
             (r"w_S(\theta)", r"点集 \(S\) 在方向 \(\theta\) 上的投影宽度：两条垂直于 \(u_\theta\) 的支撑线之间的距离。"),
             (r"\theta", r"投影方向角，从 \(0\) 到 \(\pi\)；方向角加 \(\pi\) 是反面，宽度相同，所以只需半圈。"),
             (r"u_\theta", r"单位向量 \((\cos\theta,\sin\theta)\)。"),
             (r"\langle u_\theta,x\rangle", r"标准内积 \(x_1\cos\theta+x_2\sin\theta\)：点 \(x\) 投影到方向 \(\theta\) 上的坐标。"),
             (r"\max,\min", r"遍历 \(x\in S\) 取投影坐标的最大值与最小值。"),
-            (r"W(S)", "均宽（归一化平均宽度）；对平面凸多边形恰好等于周长的一半。"),
-            (r"\int_0^\pi\cdots d\theta", r"把宽度对方向角积分；前面的 \(1/2\) 等价于“平均宽度乘 \(\pi/2\)”。"),
+            (r"\bar w(S)", r"普通平均宽度：方向宽度在 \([0,\pi]\) 上的均匀平均。"),
+            (r"\frac{1}{\pi}\int_0^\pi\cdots d\theta", r"把宽度 \(w_S(\theta)\) 对方向角积起来再除以半圈长度 \(\pi\)，就是方向平均。"),
+            (r"\frac{\pi}{2}", r"归一化因子：把普通平均宽度 \(\bar w\) 换算成原文的均宽 \(W\)，使长度为 \(L\) 的线段得到 \(W=L\)。"),
+            (r"W(S)", r"归一化均宽（原文 [P1] §5.2 的 mean width，即 Bryant–Tupper 均宽多样性）；对平面凸多边形恰好等于周长的一半。"),
         ],
-        label="平面均宽：把各个方向的投影宽度积分起来", tag="A 级 · 标准凸几何（Bryant–Tupper 归一化）"
+        label="平均宽度、归一化均宽与半周长：三个量别混用", tag="A 级 · 标准凸几何（Bryant–Tupper 归一化）"
     ))
     b.append(r'''
 <p>等价地，用标准二维高斯向量 \(g=(g_1,g_2)\sim N(0,I_2)\)（两个分量独立、服从均值为 0、方差为 1 的正态分布），有</p>
@@ -356,7 +359,7 @@ def build():
         "nav_num": "05",
         "nav_title": "研究生：谱点与平面几何价格",
         "short": "谱点与平面几何价格",
-        "title": "谱点、共享标签与平面平均宽度",
+        "title": "谱点、共享标签与平面均宽",
         "kicker": "第 5 章 · 研究生入门",
         "subtitle": "谱点 φ 与价格 H=δ log₂φ；共享标签 D_I(d) 的价格 Δ(I)log₂d；平面均宽 W 与半周长；平面欧氏价格定理与上确界价格 P；正方形切秩反例。",
         "stage": "研究生入门",

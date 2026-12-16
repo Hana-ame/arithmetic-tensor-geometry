@@ -113,7 +113,7 @@ def gate(gate_id, title, intro, questions, pass_text, review_html=""):
         f'<div class="gate-head"><span class="gate-kicker">先修门禁 · 不允许跳步</span>'
         f'<h2 class="gate-title" style="margin:0;padding:0;display:block;border:0;">{title}</h2>'
         f'<span class="gate-status">待检查</span></div>'
-        f'<p class="gate-intro">{intro}</p>'
+        f'<p class="gate-intro">{intro} <b>未通过时本章正文与例题保持锁定；4 题全对后一并解锁正文、例题与下一页。</b></p>'
         f'{"".join(qs)}'
         f'<div class="gate-actions"><button type="button" class="btn btn-accent gate-check">检查先修并解锁</button>'
         f'<span class="gate-result" role="status" aria-live="polite"></span></div>'
@@ -302,9 +302,19 @@ def chapter_page(ch, chapters, groups, prev_ch, next_ch):
     crumbs = f'<nav class="crumbs" aria-label="面包屑"><a href="../index.html">学习地图</a><span>/</span><span aria-current="page">{ch["nav_num"]} · {ch["short"]}</span></nav>'
     article_id = "gate" if g else "top"
 
+    body_class = ' class="gate-pending"' if g else ''
+    gate_lock_note = (
+        '<div class="gate-lock-note" role="status"><b>正文与例题已锁定。</b>'
+        ' 请先完成上方先修门禁；4 道全部答对后正文与例题会自动展开。'
+        '没通过时可打开门禁卡片里的回补链接复习，或用左侧目录返回已学章节。</div>'
+    ) if g else ''
+    noscript_fix = (
+        '<noscript><style>body.gate-pending .chapter-body,body.gate-pending .examples{display:block!important}</style></noscript>'
+    ) if g else ''
     html = head(f'{ch["nav_num"]} · {ch["title"]} | 算术张量几何学习地图', ch.get("desc", ch["subtitle"]), root)
     html += f"""
-<body data-page="{ch["id"]}" data-root="{root}" data-chapter="{ch.get("num_label", ch["num"])}">
+<body data-page="{ch["id"]}" data-root="{root}" data-chapter="{ch.get("num_label", ch["num"])}"{body_class}>
+{noscript_fix}
 {topbar(root)}
 <div class="layout">
 {sidebar_html(chapters, groups, ch["id"], root)}
@@ -320,6 +330,7 @@ def chapter_page(ch, chapters, groups, prev_ch, next_ch):
       {goals_html}
     </header>
     {gate_html}
+    {gate_lock_note}
     <div class="chapter-body tex2jax_process">
       {ch["body"]}
     </div>
@@ -382,7 +393,7 @@ def index_page(chapters, groups, body, hero_svg):
         <div class="truth-card ok">
           <div class="t-kicker">定位</div>
           <h3>它研究什么？</h3>
-          <p>把张量的各个指标放到平面或 Hilbert 空间的“站点”上；局部线性映射不能增加某种“价格”，而一个被多个站点共享的标签，其价格被 Euclidean 几何强制为凸包的<strong>平均宽度</strong>（平面上即半周长）乘以标签比特数。再把同一张量放到数域的各个位（无穷位与素数位）上比较。</p>
+          <p>把张量的各个指标放到平面或 Hilbert 空间的“站点”上；局部线性映射不能增加某种“价格”，而一个被多个站点共享的标签，其价格被 Euclidean 几何强制为凸包的<strong>归一化均宽</strong>（平面上即半周长）乘以标签比特数。再把同一张量放到数域的各个位（无穷位与素数位）上比较。</p>
         </div>
         <div class="truth-card warn">
           <div class="t-kicker">证据状态</div>
@@ -401,7 +412,7 @@ def index_page(chapters, groups, body, hero_svg):
     <section class="home-section" id="roadmap">
       <div class="home-section-head">
         <h2><span class="h2-num">路</span><span>十个门禁，一条不跳步的路线</span></h2>
-        <p>每个学习阶段（第 1–8 章、4A 高斯素数专题与第 9 章验收）顶部都有一道“先修门禁”，共 10 道，测试的是进入该阶段所需的上一阶段知识。通过后才能解锁下一章；答错会立刻标出原因与回补位置。</p>
+        <p>每个学习阶段（第 1–8 章、4A 高斯素数专题与第 9 章验收）顶部都有一道“先修门禁”，共 10 道，测试的是进入该阶段所需的上一阶段知识。未通过时本章正文与例题保持锁定，只显示门禁、回补链接和上一页；通过后才解锁正文、例题与下一章。答错会立刻标出原因与回补位置。</p>
       </div>
       <div class="roadmap">
         __ROADMAP__
@@ -414,7 +425,7 @@ def index_page(chapters, groups, body, hero_svg):
         <p>不是一句口号，而是四条可以检查的结构约束。</p>
       </div>
       <div class="method-grid">
-        <div class="method-card"><span class="m-num">1</span><h3>门禁先于正文</h3><p>每个学习阶段进入前先做先修检查；检查的是上一阶段的真正基础，而不是本章新知识。未通过时，下一章按钮保持锁定。</p></div>
+        <div class="method-card"><span class="m-num">1</span><h3>门禁先于正文</h3><p>每个学习阶段进入前先做先修检查；检查的是上一阶段的真正基础，而不是本章新知识。未通过时正文、例题与下一章按钮全部锁定，只显示门禁卡片和回补链接；通过后立即展开。</p></div>
         <div class="method-card"><span class="m-num">2</span><h3>每个公式紧跟符号表</h3><p>所有独立展示的公式下方都紧贴“符号解释”。下标、上标、定义域、范数、对数底数、随机变量与“在哪里取值”都逐项说明。</p></div>
         <div class="method-card"><span class="m-num">3</span><h3>图先解释，再进入形式化</h3><p>每幅图都有“读图”提示，先建立可观察的几何/算术直觉，再写定义与定理，避免用术语堆砌掩盖跳跃。</p></div>
         <div class="method-card"><span class="m-num">4</span><h3>例题带步骤，自评有记录</h3><p>例题只给提示与完整参考答案，不直接剧透。做完可勾选“已独立完成”，进度保存在你的浏览器中，刷新不丢。</p></div>

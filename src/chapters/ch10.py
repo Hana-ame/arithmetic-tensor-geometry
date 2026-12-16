@@ -34,7 +34,7 @@ def build():
             [r"\(\operatorname{conv}(S)\)", "第 1 章", r"站点集 \(S\) 的凸包；由 \(S\) 中点的任意凸组合组成的闭凸多边形。"],
             [r"\(\operatorname{Per}(V)\)", "第 1 章", r"凸多边形 \(V\) 的周长；线段按 \(2\) 倍长度计（保证半周长 \(=\) 长度）。"],
             [r"\(w_S(\theta)\)", "第 2 章", r"集合 \(S\) 在方向 \(\theta\) 上的投影宽度，即 \(S\) 在单位向量 \((\cos\theta,\sin\theta)\) 上投影区间的长度。"],
-            [r"\(W(S)\)", "第 2 章", r"均宽：\(W(S)=\sqrt{2\pi}\,\mathbb E_g\max_{x\in S}\langle g,x\rangle\)（\(g\sim N(0,I_2)\)），也等于 \(\frac12\int_0^\pi w_S(\theta)d\theta\)；凸集时 \(W(S)=\frac12\operatorname{Per}(S)\)。"],
+            [r"\(W(S)\)", "第 2 章、第 5 章", r"归一化均宽：\(W(S)=\sqrt{2\pi}\,\mathbb E_g\max_{x\in S}\langle g,x\rangle\)（\(g\sim N(0,I_2)\)），也等于 \(\frac12\int_0^\pi w_S(\theta)d\theta\)；普通平均宽度是 \(\bar w(S)=\frac1\pi\int_0^\pi w_S(\theta)d\theta\)，满足 \(W=\frac\pi2\bar w\)；凸集时 \(W(S)=\frac12\operatorname{Per}(S)\)。"],
             [r"\(\Delta(S)\)", "第 1 章", r"站点集凸包的半周长；对凸集等于 \(W(S)\)。共享标签价格 \(H(D_S(d))=\Delta(S)\log_2 d\)（当该谱泛函取半周长尺度）。"],
             [r"\(\operatorname{diam}(S)\)", "第 5 章", r"站点集直径 \(\max_{x,y\in S}\|x-y\|\)。"],
             [r"\(\delta(S)\)", "第 5 章", r"价格公式 \(H=\delta(S)\log_2\varphi\) 中的一般尺度因子；具体问题中可能取 \(\Delta(S)\)、\(\operatorname{diam}(S)\) 或别的正数，由所选谱系统决定。"],
@@ -88,7 +88,7 @@ def build():
             [r"\(1+i\)", "第 4A 章", r"分歧型素因子：\(2=-i(1+i)^2\)，\(N(1+i)=2\)；\(1-i=-i(1+i)\) 与它相伴。"],
             [r"\(\gcd(\alpha,\beta)\)", "第 4A 章", r"最大公因子：由欧几里得算法得到，差一个单位；满足 Bézout 等式 \(d=u\alpha+v\beta\)。"],
         ],
-        caption="表 10.4　高斯整数与高斯素数符号（4A 专题）"
+        caption="表 10.3　高斯整数与高斯素数符号（4A 专题）"
     ))
 
     b.append('<h2 id="number"><span class="h2-num">10.5</span><span>数域、位与高度</span></h2>')
@@ -113,7 +113,7 @@ def build():
             [r"\(\sigma:K\hookrightarrow\mathbb C\)", "第 4 章", "数域嵌入；全实数域/全复数域的嵌入数决定无穷位权重。"],
             [r"\(\operatorname{Tr}_{K/\mathbb Q}\)", "第 8 章", r"域迹 \(\sum_{\sigma}\sigma(\cdot)\)；第 8 章用它构造被 \(2^q\) 整除的块。"],
         ],
-        caption="表 10.5　数域、位与高度符号"
+        caption="表 10.4　数域、位与高度符号"
     ))
 
     b.append('<h2 id="errors"><span class="h2-num">10.6</span><span>误差参数与主定理</span></h2>')
@@ -135,7 +135,7 @@ def build():
             [r"\(C_a^{(n)}\)", "第 6 章", r"第 \(a\) 个候选线乘积的加权线长；结论给出某个 \(a\) 的下界。"],
             [r"\(\operatorname{soft}_w(a_j)\)", "第 7 章", r"直和的软最大：\(\operatorname{soft}_w(a_j)=w\ln\sum_j e^{a_j/w}\)；\(w=W(S)\) 或 \(W(S)+\lambda/2\)。"],
         ],
-        caption="表 10.6　误差与主定理符号"
+        caption="表 10.5　误差与主定理符号"
     ))
 
     b.append('<h2 id="adelic"><span class="h2-num">10.7</span><span>Adelic 比较、Hodge 与前沿</span></h2>')
@@ -143,7 +143,7 @@ def build():
         ["符号", "首次出现", "含义 / 约定"],
         [
             [r"\(\lambda\)", "第 7 章", r"Adelic 比较中的权重参数（任意 \(\lambda>0\)）；Theorem 1.3 中局部分布 \(P_\lambda(T;x)=\lambda P_1(T;x/\lambda)\)。"],
-            [r"\(P_v(T)\)", "第 7 章", r"位 \(v\) 处的局部张量泛函；逐项定义，随机性来自 \(P_v\) 的概率分布，价格记 \(\mathbb E P_v(T)\)。"],
+            [r"\(P_v(T)\)", "第 7 章", r"位 \(v\) 处的局部张量泛函；主要定义在一般张量上，矩阵示例中写成显式公式。随机性来自 \(P_v\) 的概率分布，价格记 \(\mathbb E P_v(T)\)。"],
             [r"\(\mathbb E P_v(T)\)", "第 7 章", r"局部期望价格；出现求和时指对同一非零张量所有位的局部价格同时随机。"],
             [r"\(P_\lambda(T)\)", "第 7 章", r"Theorem 1.3 中每素数概率律诱导的 \(\lambda\)-尺度局部价格。"],
             [r"\(g_v\)", "第 7 章", r"间隙：\(g_v=H+\lambda\ln F_v-P_v\ge0\)（事件/随机变量）；加权和受 \(\lambda h_F(T)\) 控制。"],
@@ -157,7 +157,7 @@ def build():
             [r"\(\gamma\)", "第 8 章", r"Frobenius 余弦：\(\gamma=|\langle X,Y\rangle|/(\|X\|_F\|Y\|_F)\)；Theorem 8.3 给 \(\sup_H H(X)+\Delta(S)\log_2(\gamma^{-2})\ge w(Y)\)。"],
             [r"\(E\)", "第 8 章", r"Corollary 8.5 中二值线乘积的根数；也用于误差张量（第 6 章 Theorem 2.1 的 \(E\) 是范数误差）。"],
         ],
-        caption="表 10.7　Adelic 比较、Hodge 与前沿符号"
+        caption="表 10.6　Adelic 比较、Hodge 与前沿符号"
     ))
 
     b.append('<h2 id="confusion"><span class="h2-num">10.8</span><span>最容易混淆的六组符号</span></h2>')
@@ -171,7 +171,7 @@ def build():
             [r"\(F\)", r"① 系数域 \(F=\mathbb R\) 或 \(\mathbb C\)；② \(\|\cdot\|_F\) 中的 Frobenius；③ \(F_v\)、\(F^\bullet\) 是局部范数与 Hodge 过滤", r"看位置：域 \(F\) 单独出现；范数带下标 \(F\) 在 \(\|\cdot\|_F\)；\(F_v\) 带位下标；\(F^\bullet\) 带上标过滤编号。"],
             [r"\(r,s,R\)", r"\(r\)：\(Y\) 展平秩；\(s\)：Theorem 2.1 证明中扰动块 \(B\) 的秩下界；\(R\)：\(Z\) 展平秩", r"三者都在同一个切分下：目标秩 \(r\) 最大，\(s\le r\) 是扰动后可用块的大小，\(R\) 是要下界的细格展平秩。"],
         ],
-        caption="表 10.8　易混符号对照"
+        caption="表 10.7　易混符号对照"
     ))
     b.append(callout(
         "查不到符号时怎么办",
