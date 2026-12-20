@@ -40,6 +40,11 @@ def build():
         ],
         label="从谱点到价格", tag="A 级 · 标准定义"
     ))
+    b.append(callout(
+        r"为什么必须看渐近谱点而非精确秩：\(W\)-张量退化一瞥",
+        r'取 \(F(t)=(e_0+t e_1)^{\otimes 3}-e_0^{\otimes 3}=tW+t^2W_2+t^3e_1^{\otimes 3}\)，每个 \(F(t)\) 的秩都不超过 \(2\)；对 \(F(t)^{\otimes k}\) 做多项式插值提取 \(W^{\otimes k}\) 再开 \(k\) 次方，可得任意谱点满足 \(\varphi(W)\le 2\)，尽管 \(W\) 的精确张量秩严格等于 \(3\)。完整证明以及半周长定标、三角形选点与绕行增益分析见<a href="13-appendix-part1b.html#bk-ch05">附录 A2（Ch 05–07）</a>。',
+        "note"
+    ))
     b.append(r'''
 <p>直和可加在取对数后变成 \(H(T\oplus U)=\delta(S)\log_2(\varphi(T)+\varphi(U))\)，它<b>不是</b> \(\max\{H(T),H(U)\}\)，而是略高于两者的大者。若把 \(m\) 个方案直和，因为 \(\varphi\) 可加，\(\varphi(\bigoplus_{j=1}^m T_j)=\sum_j\varphi(T_j)\)，于是</p>
 ''')
@@ -110,6 +115,11 @@ def build():
         "key"
     ))
 
+    b.append(callout(
+        "D 级直觉澄清：平面不是物理空间",
+        "一张代数数表本身并没有二维坐标，为什么要硬把站点摆到欧氏平面上？按 [R2]（p. 8）的直观理解：平面不是站点居住的物理空间，而是我们为给代数张量“量尺寸”而自由挑选的测试标尺。只要每个摆放都能产生一条合法下界，我们就可以反过来挑选最苛刻的摆放形状去压紧上界。",
+        "note"
+    ))
     b.append(r'<h2 id="mean-width"><span class="h2-num">5.3</span><span>平均宽度与归一化均宽 \(W(S)\)：平面半周长定理</span></h2>')
     b.append(r'''
 <p>为什么共享标签的价格是“半周长”？先区分两个量。取一个方向 \(\theta\)，把所有点投影到单位向量 \(u_\theta=(\cos\theta,\sin\theta)\) 上，投影区间长度叫作方向 \(\theta\) 的宽度 \(w_S(\theta)\)。把它对方向角在 \(0\le\theta\le\pi\) 上求普通平均，得到<b>平均宽度</b> \(\bar w(S)=\frac1\pi\int_0^\pi w_S(\theta)d\theta\)。原文 [P1] §5.2 采用的是<b>归一化均宽</b> \(W(S)=\frac\pi2\bar w(S)\)，归一化常数专门选成让长度为 \(L\) 的线段满足 \(W=L\)。下面统一使用原文的 \(W\)；在平面凸多边形上它恰好等于半周长。</p>
@@ -213,6 +223,11 @@ def build():
         caption=r"表 5.1　常见平面点集的半周长与共享标签价格（\(d=2^q\) 时 \(\log_2 d=q\)）"
     ))
 
+    b.append(callout(
+        "A 级直观证明：为什么绕凸多边形走一圈正好覆盖影子两遍？",
+        r"用平行光从方向 \(u_\theta\) 照射凸多边形，沿边界逆时针走一圈：投影坐标先从唯一最低点一路单调爬升到唯一最高点（覆盖影子一遍），再沿另一侧边界一路单调下降回最低点（再覆盖影子一遍）。因此各边投影绝对值之和恒等于两倍影子宽：\(\sum_j |v_j\cdot u_\theta|=2 b_I(\theta)\)。对 \(\theta\in[0,\pi]\) 积分，每条边贡献 \(2\|v_j\|\)，除以 4 立即得到半周长（[R2] p. 28–29）。",
+        "note"
+    ))
     b.append(r'<h2 id="euclidean-prices"><span class="h2-num">5.4</span><span>平面欧氏价格定理与 \(P=P_2\)</span></h2>')
     b.append(r'''
 <p>2026-11-24 的论文《Euclidean geometry in the asymptotic spectrum of tensors》证明了下面这个结构性定理。它不是“某个特殊张量算出来的值”，而是保证存在一整族互相兼容的谱泛函，把每一根线的价格强制成它的欧氏长度：</p>

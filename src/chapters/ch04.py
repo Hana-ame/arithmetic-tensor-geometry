@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from components import formula, callout, figure, table, source_box, checklist, pill_row
+from components import formula, callout, figure, widget, table, source_box, checklist, pill_row
 from figures import FIGURES
 
 
@@ -144,6 +144,18 @@ def build():
         r"零线以上是正贡献（\(|x|_v>1\)），以下是负贡献（\(|x|_v<1\)）。每根柱子下方写着局部绝对值：\(\infty\) 位是 \(12/5\)，2 位是 \(1/4\)，3 位是 \(1/3\)，5 位是 \(5\)。注意 \(v_5=-1\) 使 \(|x|_5=5>1\)，所以分母里的素因子在 5 位给出正对数，而不是负。",
         fid="fig-prodformula"
     ))
+    b.append(widget(
+        "互动：输入任意有理数验证乘积公式",
+        "自动质因数分解并计算各位的对数贡献之和",
+        """<div class="widget-controls">
+          <label>分子 <input id="pf-num" type="number" min="1" max="1000000000000" value="12"></label>
+          <label>分母 <input id="pf-den" type="number" min="1" max="1000000000000" value="5"></label>
+          <button id="pf-run" class="btn btn-primary" type="button">计算各位贡献</button>
+        </div>
+        <div id="pf-bars" class="pf-bars"></div>
+        <div id="pf-result" class="pf-result"></div>""",
+        wid="productFormulaWidget"
+    ))
 
     b.append('<h2 id="height"><span class="h2-num">4.5</span><span>张量的高度：把各处的系数范数加权相加</span></h2>')
     b.append(r'''
@@ -166,6 +178,11 @@ def build():
         r"重要区分：这里的 \(h_F\) 不是标量的通常高度",
         r"在大多数数论教材里，对数高度写成 \(\sum_v n_v\ln\max(1,|x|_v)\)，对有理数 \(x=2\) 给出 \(\ln2>0\)。但 Adelic 预印本中的 \(h_F\) 是把每处的<b>系数范数</b>直接加权相加；对非零标量 \(c\)，<b>所有 \(F_v(c)=|c|_v\)，乘积公式使 \(h_F(c)=0\)</b>。对一般的系数数组，无穷位用欧氏范数、有限位用最大范数；本站把它作为加权对数高度使用，不把“非负”当作定理或证明依据。第 7 章引用 Theorem A.1 时，\(\lambda h_F(T)\) 指的就是这里的 \(h_F\)，不要与教材里的标量高度混用。",
         "warning"
+    ))
+    b.append(callout(
+        "本原整数数组的捷径公式",
+        r"当 \(K=\mathbb Q\) 且 \(T\) 的全部系数都是整数、最大公因数为 \(1\)（即<b>本原整数数组</b>）时，对每个素数 \(p\) 都至少有一个系数不被 \(p\) 整除，因此所有有限位都满足 \(F_p(T)=\max_{\mathbf i}|T_{\mathbf i}|_p=1\)，有限位对数项全部归零，张量高度立即化简为 \(h_F(T)=\ln\|T\|_F\)。",
+        "note"
     ))
     b.append(r'''
 <p><b>手算两个例子。</b>在 \(K=\mathbb Q(i)\) 中取 \(c=2\)：</p>

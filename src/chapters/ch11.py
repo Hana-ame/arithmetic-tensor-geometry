@@ -46,6 +46,12 @@ def build():
         '<a href="https://arxiv.org/pdf/2612.21913v1" target="_blank" rel="noopener">PDF</a> · '
         '<a href="https://arxiv.org/html/2612.21913v1" target="_blank" rel="noopener">HTML 版</a></p>'
     ))
+    b.append(source_box(
+        '<p><b>[R2] @perelman020306, “Arithmetic Tensor Geometry Done Right”</b>　<span class="muted">2026-12 · 公开在线讲义与 126 页 PDF</span></p>'
+        '<p>以极小反例、初等证明与有限 \(n\) 数值算例见长的英文二手教材，覆盖两比特加法表、半周长定标与选点、冒名顶替矩阵、Smith 因子 8 行初等证明以及四大数论应用的四步反证模板。注意原书全篇统一使用 \(\log=\log_2\)，本站附录 A 在引入其 Adelic 章节公式时已统一换算为自然对数 \(\ln\) 以对齐第 4、7、10 章；书中第 14–17 章的数论大猜想应用均按本站标准归为 C 级。</p>'
+        '<p><a href="https://perelmanai.github.io/atg/" target="_blank" rel="noopener">课程主页与交互示例</a> · '
+        '<a href="https://perelmanai.github.io/atg/book.pdf" target="_blank" rel="noopener">book.pdf（126 页）</a></p>'
+    ))
 
     b.append('<h2 id="standard"><span class="h2-num">11.3</span><span>标准先修文献（A 级）</span></h2>')
     b.append(r'''
@@ -73,7 +79,7 @@ def build():
             "版本基准：站点内容编写于 2026-12-16，对应 [P1] 2026-11-24、[P2] 2026-12-11、[P3] 2026-12-11、[P4] 2026-12-14 四个版本的预印本；若原文更新，定理编号或常数可能改变。",
             "引用策略：前沿部分标为 B（预印本定理）或 C（预印本声称的应用）；标准先修标为 A；教学类比标为 D，绝不把 D 当作定理。",
             "术语策略：只把预印本或标准文献中明确定义的词作为数学术语；“算术张量几何”作为研究框架名称使用，不虚构“算术张量流形”“张量黎曼曲率”等对象。",
-            "形式化说明：预印本相关工作中存在部分 Lean 形式化陈述，但形式化范围只覆盖特定形式表述，不等同于整篇论文被独立同行评议；截至编写时也未检索到上述四篇预印本的期刊同行评议记录。",
+            "形式化与后续更新说明：2026-12-14 预印本系列另有 Family 385（含 Beal 猜想）等后续更新，均按 C 级处理；相关 Lean 形式化代码只覆盖部分特定形式陈述，并未覆盖全部中间引理（参见 [R2] p. 124–125），不等同于整篇论文通过独立期刊同行评议。",
             "错误责任：本站是学习路线与导读，不是同行评议来源；引用定理陈述以原文 PDF 为准。如发现本站转述与原文冲突，以原文版本和已发表标准文献为准。",
         ]
     ))

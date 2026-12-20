@@ -144,7 +144,7 @@ def build():
         label=r"Smith 因子不等式：模 \(p\) 掉秩越深，局部损失越大", tag="B 级 · 预印本 Theorem 1.3 的矩阵特例"
     ))
     b.append(r'''
-<p>三个检查：<b>①</b> 当 \(q=1\)、\(d_1=c\) 是正整数时，左边是对 \(p\mid c\) 的 \(-\lambda\ln|c|_p\) 求和，等于 \(\lambda\ln c=\lambda\ln\|T\|_F\)，正是乘积公式的等号。<b>②</b> 对 \(\mathrm{diag}(1,p^m)\)，只有素数 \(p\) 有非零贡献，左边是 \(\ln\frac{2}{1+p^{-m\lambda}}\)，与 7.3 节算出的有限位间隙一致。<b>③</b> 当 \(\lambda\to\infty\) 时，分母 \(\sum_j|d_j|_p^\lambda\) 趋于 \(T\) 模 \(p\) 的秩（单位 Smith 因子的个数），所以 \(\ln(q/\text{分母})\) 趋于“模 \(p\) 掉秩数”的对数。</p>
+<p>三个检查：<b>①</b> 当 \(q=1\)、\(d_1=c\) 是正整数时，左边是对 \(p\mid c\) 的 \(-\lambda\ln|c|_p\) 求和，等于 \(\lambda\ln c=\lambda\ln\|T\|_F\)，正是乘积公式的等号。<b>②</b> 对 \(\mathrm{diag}(1,p^m)\)，只有素数 \(p\) 有非零贡献，左边是 \(\ln\frac{2}{1+p^{-m\lambda}}\)，与 7.3 节算出的有限位间隙一致。<b>③</b> 当 \(\lambda\to\infty\) 时，分母 \(\sum_j|d_j|_p^\lambda\) 趋于 \(T\) 模 \(p\) 的秩（单位 Smith 因子的个数），所以 \(\ln(q/\text{分母})\) 趋于“模 \(p\) 掉秩数”的对数。该不等式的完整 8 行初等证明（仅用 AM–GM、乘积公式与 Hadamard 不等式）以及逐位选择定理（Placewise Choice）见<a href="14-appendix-part2.html#bk-ch13">附录 A3（Ch 13）</a>。</p>
 ''')
 
     b.append('<h2 id="hodge"><span class="h2-num">7.5</span><span>为什么关心 Hodge 过滤：Theorem H.1 的概览（只述不证）</span></h2>')

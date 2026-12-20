@@ -6,7 +6,7 @@
 
 ## 学什么
 
-课程共 13 个章节页（加首页共 14 页）、10 道解锁式先修门禁：
+课程共 17 个章节页（含 4 篇全书附录，加首页共 18 页）、10 道解锁式先修门禁、140 道例题与习题（主线 54 道 + 附录 86 道）：
 
 | 阶段 | 章节 | 内容 |
 | --- | --- | --- |
@@ -23,6 +23,10 @@
 | 验收 | 09 综合验收 | 十阶段不跳步自检表（含 4A 专题）+ 8 道跨章综合例题（含提示与参考答案） |
 | 工具 | 10 符号总表 | 所有符号的首次出现、含义与易混符号对照 |
 | 工具 | 11 文献与声明 | 一手来源、版本日期、证据分级与引用范围 |
+| 附录 | A1 张量几何基础（Ch 00–03） | 完整收录 book.pdf Ch 00–03 与全部 18 道习题（0.1–3.4）详解 |
+| 附录 | A2 均宽、谱点与选点（Ch 04–07） | 完整收录 book.pdf Ch 04–07 与全部 19 道习题（4.1–7.4）详解 |
+| 附录 | A3 双误差、域迹与 Adelic（Ch 08–13） | 完整收录 book.pdf Ch 08–13（含域迹迁移）与全部 29 道习题（8.1–13.5）详解 |
+| 附录 | A4 四大数论应用与边界（Ch 14–17） | 完整收录 book.pdf Ch 14–17（C 级）与全部 20 道习题（14.1–17.5）详解 |
 
 ## 站点特点
 
@@ -43,7 +47,9 @@
 - [Arithmetic tensor geometry (2026-12-11)](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)
 - [Adelic comparison for tensors and Hodge filtrations (2026-12-11)](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)
 - [Simultaneous adelic comparison and arithmetic tensor geometry (2026-12-14)](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)
-- 教学综述（二手材料）：Pengbin Feng, *Arithmetic Tensor Geometry and the Cost of Sharing Information*, arXiv:2612.21913v1, <https://arxiv.org/abs/2612.21913v1>
+- 教学综述与讲义（二手材料）：
+  - Pengbin Feng, *Arithmetic Tensor Geometry and the Cost of Sharing Information*, arXiv:2612.21913v1, <https://arxiv.org/abs/2612.21913v1>
+  - @perelman020306, *Arithmetic Tensor Geometry Done Right*, <https://perelmanai.github.io/atg/>
 
 ## 本地构建
 
