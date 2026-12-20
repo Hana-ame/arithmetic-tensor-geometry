@@ -46,7 +46,7 @@ def build():
         r"\alpha=\log_2\!\left(1+\frac{3\|L\|_F}{\|Y\|_F}\right),\qquad \beta=\frac{b}{b+q},\qquad (1-\alpha-\beta)\,\big(\mathcal P(Y)-\mathcal P(Z)\big)\le(\alpha+\beta)\operatorname{diam}(S)\log_2 D_Y+\Delta(S)\log_2 3.",
         [
             (r"\alpha", r"范数误差参数：\(\alpha=\log_2(1+3\|L\|_F/\|Y\|_F)=\log_2(1+3\epsilon)\)；\(L\) 越小，\(\alpha\) 越小，\(\alpha\ge0\)。"),
-            (r"\beta", r"整除—分母折中参数：\(\beta=b/(b+q)\in(0,1)\)；分母位数越多、粗格越小，\(\beta\) 越大。"),
+            (r"\beta", r"整除—分母折中参数：\(\beta=b/(b+q)\in[0,1)\)；当 \(b=0\) 时 \(\beta=0\)，分母位数越多、粗格越小，\(\beta\) 越大。"),
             (r"\mathcal P", r"上确界价格：\(\mathcal P(T)=\sup_{\mathcal H}H(T)\)，对固定站点配置取遍所有复平面兼容系统。"),
             (r"Y,Z", r"目标乘积共享标签与它的细格近似；\(\mathcal P(Y)=w(Y)\)，但 \(\mathcal P(Z)\) 没有先验公式。"),
             (r"\operatorname{diam}(S)", r"站点集直径：\(\max_{x,y\in S}\|x-y\|\)；衡量误差项随张量规模增长时能有多坏。"),
@@ -212,14 +212,14 @@ def build():
         label="整除下界：子式不能太小", tag="B 级 · 证明细节"
     ))
     b.append(r'''
-<p><b>证明第 3 步：奇异值上界。</b>另一方面，作为 \(s\times s\) 矩阵，这个子式是“单位阵的对应子块 \(I_S\)”减去“误差子块 \(E_{0,S}\)”。单位阵子块的 Frobenius 范数是 \(\sqrt{s}\)，误差子块的 Frobenius 范数至多 \(\epsilon\sqrt r\)，所以两者之差的 Frobenius 范数至多 \(\sqrt s+\epsilon\sqrt r\)。设其奇异值为 \(\sigma_1,\dots,\sigma_s\)，则均方根不超过 \(\frac{\sqrt s+\epsilon\sqrt r}{\sqrt s}=1+\epsilon\sqrt{r/s}\)；而行列式绝对值等于奇异值之积，由 AM–GM（几何平均 ≤ 均方根，取 \(s\) 次方）：</p>
+<p><b>证明第 3 步：奇异值上界。</b>另一方面，作为 \(s\times s\) 矩阵，这个子式是“单位阵的对应子块 \(I_S\)”减去“误差子块 \(E_{0,S}\)”。单位阵子块每行每列至多一个 1，其 Frobenius 范数至多为 \(\sqrt{s}\)，误差子块的 Frobenius 范数至多 \(\epsilon\sqrt r\)，所以两者之差的 Frobenius 范数至多 \(\sqrt s+\epsilon\sqrt r\)。设其奇异值为 \(\sigma_1,\dots,\sigma_s\)，则均方根不超过 \(\frac{\sqrt s+\epsilon\sqrt r}{\sqrt s}=1+\epsilon\sqrt{r/s}\)；而行列式绝对值等于奇异值之积，由 AM–GM（几何平均 ≤ 均方根，取 \(s\) 次方）：</p>
 ''')
     b.append(formula(
         r"|D|\le\left(1+\epsilon\sqrt{\frac{r}{s}}\right)^s.",
         [
             (r"|D|", r"子式绝对值，等于 \(s\) 个奇异值的乘积（因为 \(D\) 是 \(s\times s\) 方阵）。"),
             (r"\sigma_i", r"子矩阵的奇异值（非负实数）；\(\prod_i\sigma_i=|D|\)。"),
-            (r"\sqrt s", r"单位阵子块的 Frobenius 范数：\(I_S\) 有 \(s\) 个 1，平方和为 \(s\)。"),
+            (r"\sqrt s", r"单位阵子块 Frobenius 范数的上界：\(I_S\) 共有 \(s\) 行，每行至多一个 1，平方和至多为 \(s\)。"),
             (r"\epsilon\sqrt r", "误差子块 Frobenius 范数的上界；对子块取限制不会增大 Frobenius 范数。"),
             (r"1+\epsilon\sqrt{r/s}", r"均方根上界 \((\sqrt s+\epsilon\sqrt r)/\sqrt s\)；再取 \(s\) 次方得到奇异值乘积的上界。"),
         ],
@@ -290,12 +290,12 @@ def build():
         label=r"预印本的反例张量 \(U\)（\(d\ge3\) 时即小 Coppersmith–Winograd 张量）", tag="B 级 · 预印本第 1 节"
     ))
     b.append(r'''
-<p>对任意非平凡切割（三个站点分成 \(1+2\) 两组），\(Y\) 和 \(U\) 的切秩都等于 \(d\)。但对 \(U\)，每个站点上的非零行支集互不相交，\(U\) 是三个“固定一个站点向量、另两站点一根线”的和，每根线的价格至多 \(\log_2(d-1)\)，三路直和至多多付 \(\frac32\log_2 3\)，所以</p>
+<p>对任意非平凡切割（三个站点分成 \(1+2\) 两组），\(Y\) 和 \(U\) 的切秩都等于 \(d\)。但对 \(U\)，它是三个“固定一个站点向量、另两站点一根线”的张量之和（可看作三路直和的局部限制），每根线的价格至多 \(\log_2(d-1)\)，由直和可加性与限制单调性，至多多付 \(\frac32\log_2 3\)，所以</p>
 ''')
     b.append(formula(
         r"\mathcal P(U)\le\log_2(d-1)+\frac32\log_2 3,\qquad w(Y)=\frac32\log_2 d,\qquad w(Y)-\mathcal P(U)\longrightarrow+\infty\ (d\to\infty).",
         [
-            (r"\mathcal P(U)", r"张量 \(U\) 的上确界价格：由于 \(U\) 是三路线乘积的直和，谱点的直和可加性给出这个上界。"),
+            (r"\mathcal P(U)", r"张量 \(U\) 的上确界价格：由于 \(U\) 是三路线乘积之和（三路直和的限制），直和可加性与限制单调性给出这个上界。"),
             (r"\log_2(d-1)", r"每一路线乘积（长度为 1 的线，标签数 \(d-1\)）的价格；三路里取最大的这一项。"),
             (r"\frac32\log_2 3", r"三路直和的多选分支代价 \(\Delta(S)\log_2 3\)，其中三角形 \(\Delta(S)=3/2\)。"),
             (r"w(Y)=\frac32\log_2 d", r"目标对角线张量 \(Y=D_S(d)\) 的价格。"),
@@ -337,7 +337,7 @@ def build():
             "level": "核心 · 秩界",
             "q": r"<p>取 \(r=4\)、\(b=1\)、\(q=3\)、\(\epsilon=0.2\)。求 Theorem 2.1 的下界，并判断整数切秩 \(R\) 至少是多少。</p>",
             "hint": r"先算 \(1-\epsilon^2=0.96\)，\(\epsilon/\sqrt{1-\epsilon^2}=0.2/\sqrt{0.96}\approx0.2041\)；再算 \(\log_2(1.2041)\approx0.268\)。",
-            "a": r"<p><b>参考答案：</b></p><ol><li>\(1-\epsilon^2=1-0.04=0.96\)，\(\sqrt{0.96}\approx0.9799\)，\(\epsilon/\sqrt{1-\epsilon^2}=0.2/0.9799\approx0.2041\)。</li><li>\(1+0.2041=1.2041\)，\(\log_2(1.2041)=\ln(1.2041)/\ln2\approx0.1857/0.6931\approx0.2680\)。</li><li>分子 \(q-\log_2(\cdots)=3-0.2680=2.7320\)，分母 \(q+b=4\)，比例 \(=0.6830\)。</li><li>下界 \(=(1-\epsilon^2)r\times0.6830=0.96\times4\times0.6830=3.84\times0.6830\approx2.623\)。因此整数秩 \(R\ge3\)。</li></ol>",
+            "a": r"<p><b>参考答案：</b></p><ol><li>\(1-\epsilon^2=1-0.04=0.96\)，\(\sqrt{0.96}\approx0.9798\)，\(\epsilon/\sqrt{1-\epsilon^2}=0.2/0.9798\approx0.2041\)。</li><li>\(1+0.2041=1.2041\)，\(\log_2(1.2041)=\ln(1.2041)/\ln2\approx0.1857/0.6931\approx0.2680\)。</li><li>分子 \(q-\log_2(\cdots)=3-0.2680=2.7320\)，分母 \(q+b=4\)，比例 \(=0.6830\)。</li><li>下界 \(=(1-\epsilon^2)r\times0.6830=0.96\times4\times0.6830=3.84\times0.6830\approx2.623\)。因此整数秩 \(R\ge3\)。</li></ol>",
         },
         {
             "title": r"Corollary 1.2：单位正方形 \(D_S(8)\) 的每副本下界",

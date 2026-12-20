@@ -330,7 +330,8 @@ h4 { font-size: 1.04rem; margin: 1.4rem 0 .5rem; }
 
 /* Gate enforcement: until the current gate is passed, hide body and examples. */
 body.gate-pending .chapter-body,
-body.gate-pending .examples { display: none; }
+body.gate-pending .examples,
+body.gate-pending .toc { display: none; }
 .gate-lock-note {
   display: none;
   margin: 0 0 1.35rem;
@@ -386,6 +387,15 @@ body.gate-pending .gate-lock-note { display: block; }
 .callout.insight { background: linear-gradient(135deg, #f5f1fc, #fffdf8); border-color: rgba(102,80,164,.22); }
 .callout.insight::before { background: var(--violet); }
 .callout.insight .callout-title { color: var(--violet); }
+.callout.key { background: linear-gradient(135deg, #fdf1ec, #fffdf8); border-color: rgba(221,85,46,.28); }
+.callout.key::before { background: var(--accent); }
+.callout.key .callout-title { color: var(--accent-deep); }
+.callout.info { background: linear-gradient(135deg, #f1f5fb, #fffdf8); border-color: rgba(49,91,154,.22); }
+.callout.info::before { background: var(--blue); }
+.callout.info .callout-title { color: var(--blue); }
+.callout.theorem { background: linear-gradient(135deg, #f5f1fc, #fffdf8); border-color: rgba(102,80,164,.26); }
+.callout.theorem::before { background: var(--violet); }
+.callout.theorem .callout-title { color: var(--violet); }
 
 /* ---------- Formula cards ---------- */
 .formula-card {
@@ -446,7 +456,7 @@ mjx-container[jax="SVG"] > svg { vertical-align: middle; }
 }
 .fig-canvas { padding: 1rem 1rem .55rem; background: radial-gradient(circle at 50% 15%, rgba(255,255,255,.95), transparent 70%); }
 .fig-canvas svg { width: 100%; height: auto; display: block; }
-.figcaption { padding: .7rem 1.05rem .85rem; border-top: 1px solid var(--line-soft); font-size: .88rem; color: var(--ink-2); line-height: 1.68; }
+.figure figcaption { padding: .7rem 1.05rem .85rem; border-top: 1px solid var(--line-soft); font-size: .88rem; color: var(--ink-2); line-height: 1.68; }
 .fig-num { display: inline-block; font-weight: 800; color: var(--accent-deep); margin-right: .4rem; white-space: nowrap; }
 .fig-read { display: block; margin-top: .32rem; color: var(--muted); font-size: .84rem; }
 .fig-read b { color: var(--ink-2); }
@@ -715,8 +725,10 @@ details.solution[open] summary { border-bottom: 1px solid var(--line-soft); back
 
 /* ---------- Responsive ---------- */
 @media (min-width: 1320px) {
-  .has-toc .chapter-layout { grid-template-columns: minmax(0, 1fr) var(--toc-w); gap: 1.8rem; }
-  .has-toc .toc { display: block; }
+  .chapter-layout.has-toc { grid-template-columns: minmax(0, 1fr) var(--toc-w); gap: 1.8rem; }
+  .chapter-layout.has-toc .toc { display: block; }
+  body.gate-pending .chapter-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+  body.gate-pending .chapter-layout.has-toc .toc { display: none; }
 }
 @media (max-width: 1120px) {
   .layout { grid-template-columns: 248px minmax(0, 1fr); }
@@ -758,7 +770,7 @@ details.solution[open] summary { border-bottom: 1px solid var(--line-soft); back
   .formula-head { flex-direction: column; align-items: flex-start; gap: .1rem; }
   .math { padding-left: .95rem; padding-right: .9rem; font-size: .96rem; }
   .fig-canvas { padding: .55rem .4rem .35rem; }
-  .figcaption { padding: .62rem .8rem .75rem; }
+  .figure figcaption { padding: .62rem .8rem .75rem; }
   .truth-grid, .method-grid, .two-col { grid-template-columns: 1fr; }
   .stage-card { grid-template-columns: 48px minmax(0, 1fr); gap: .75rem; }
   .stage-num { width: 44px; height: 44px; border-radius: 13px; font-size: 1rem; }

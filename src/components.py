@@ -197,9 +197,10 @@ def sidebar_html(chapters, groups, current_id, root):
                 gid = ch["gate"]["id"]
                 gate_attr = f' data-gate="{esc(gid)}"'
                 status = '<span class="nav-status" aria-hidden="true">○</span>'
+            aria_cur = ' aria-current="page"' if cid == current_id else ""
             out.append(
                 f'<a class="{cls}" href="{root}chapters/{cid}.html"{gate_attr} '
-                f'data-title="{esc(ch["nav_title"])}"{" aria-current=\"page\"" if cid == current_id else ""}>'
+                f'data-title="{esc(ch["nav_title"])}"{aria_cur}>'
                 f'<span class="nav-num">{ch["nav_num"]}</span><span class="nav-label">{ch["nav_title"]}</span>{status}</a>'
             )
         out.append('</div>')

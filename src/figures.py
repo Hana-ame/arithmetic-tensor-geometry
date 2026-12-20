@@ -757,11 +757,11 @@ def fig_cut_integral():
     nx, ny = math.cos(ang), -math.sin(ang)  # in SVG coords
     tx, ty = -ny, nx  # along line
     cx, cy = 200, 196
+    b.append(f'<defs><clipPath id="triClip"><polygon points="{A[0]},{A[1]} {B[0]},{B[1]} {C[0]},{C[1]}"/></clipPath></defs>')
     for off in (-112, -76, -40, -4, 32, 68, 104):
         px, py = cx + nx * off, cy + ny * off
         x1, y1 = px - tx * 170, py - ty * 170
         x2, y2 = px + tx * 170, py + ty * 170
-        b.append(f'<clipPath id="triClip"><polygon points="{A[0]},{A[1]} {B[0]},{B[1]} {C[0]},{C[1]}"/></clipPath>')
         b.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="thinline" clip-path="url(#triClip)" stroke-dasharray="4 5"/>')
     # support lines approximate
     # min at A or B, max at C; draw through C and B

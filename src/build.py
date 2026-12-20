@@ -80,6 +80,7 @@ def validate(chapters):
     total_formulas = 0
     total_figures = 0
     fig_nums = []
+    figure_ids = set()
     for c in chapters:
         body = c.get("body", "")
         if not body.strip():
@@ -93,8 +94,13 @@ def validate(chapters):
         nums = [int(x) for x in figs]
         fig_nums.extend(nums)
         total_figures += len(nums)
-        for n in nums:
-            m = re.search(r'<figure class="figure" id="([^"]+)"', body)
+        fig_ids = re.findall(r'<figure class="figure" id="([^"]+)"', body)
+        if len(fig_ids) != len(nums):
+            warnings.append(f"{c['id']}: {len(fig_ids)} figure ids vs {len(nums)} figure captions")
+        for fid in fig_ids:
+            if fid in figure_ids:
+                errors.append(f"{c['id']}: duplicate figure id {fid}")
+            figure_ids.add(fid)
         examples = c.get("examples") or []
         total_examples += len(examples) + len(re.findall(r'class="example-card"', body))
         if c["num"] <= 8 and not examples:

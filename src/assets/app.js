@@ -73,8 +73,8 @@
     }
     var next = links.filter(function (a) { return !store.gates[a.getAttribute('data-gate')]; })[0];
     if (next) {
-      btn.textContent = '继续学习：' + picked.getAttribute('data-title');
-      btn.setAttribute('href', picked.getAttribute('href'));
+      btn.textContent = '继续学习：' + next.getAttribute('data-title');
+      btn.setAttribute('href', next.getAttribute('href'));
     } else {
       btn.textContent = '全部门禁已通过 · 去综合验收';
       btn.setAttribute('href', btn.getAttribute('data-finish-href') || 'chapters/09-exam.html');
@@ -161,14 +161,13 @@
     $all('.gate').forEach(function (gate) {
       var id = gate.getAttribute('data-gate-id');
       var checkBtn = $('.gate-check', gate);
-      var resetBtn = $('.gate-reset', gate);
 
       if (store.gates[id]) {
         // Restore a passed gate: check the stored selected options if any, otherwise show correct options.
         setGatePassedUI(gate, true);
         markGateOptions(gate, true);
         $all('.gate-opt input', gate).forEach(function (inp) { inp.disabled = true; });
-        if (checkBtn) checkBtn.textContent = '门禁已通过';
+        if (checkBtn) { checkBtn.textContent = '门禁已通过'; checkBtn.disabled = true; }
         updateNextCard(gate, true);
       } else {
         setGatePassedUI(gate, false);
@@ -181,7 +180,6 @@
         var questions = $all('.gate-q', gate);
         var wrong = 0;
         var unanswered = 0;
-        var reviewIds = [];
         questions.forEach(function (q) {
           var correct = parseInt(q.getAttribute('data-answer'), 10);
           var selected = null;
@@ -204,7 +202,6 @@
             opts[selected].classList.add('is-wrong');
             opts[correct].classList.add('is-correct');
             q.classList.add('show-why');
-            if (q.dataset.review) reviewIds.push(q.dataset.review);
           }
         });
         var result = $('.gate-result', gate);
@@ -213,9 +210,9 @@
           saveStore();
           setGatePassedUI(gate, true);
           $all('.gate-opt input', gate).forEach(function (inp) { inp.disabled = true; });
-          if (checkBtn) checkBtn.textContent = '门禁已通过';
+          if (checkBtn) { checkBtn.textContent = '门禁已通过'; checkBtn.disabled = true; }
           updateNextCard(gate, true);
-          applyNavStatus(); applyHomeStatus(); initContinueButton();
+          applyNavStatus(); applyHomeStatus(); initContinueButton(); initTOC();
           var next = $('#nextCard');
           if (next && !next.classList.contains('is-locked')) next.classList.add('just-unlocked');
         } else {
@@ -230,12 +227,6 @@
         }
       });
 
-      on(resetBtn, function () { return; });
-      if (resetBtn) {
-        on(resetBtn, 'click', function () {
-          if (gate.classList.contains('is-passed') && checkBtn) checkBtn.disabled = true;
-        });
-      }
     });
   }
 
@@ -260,10 +251,17 @@
   }
 
   /* ---------- TOC ---------- */
+  var tocScrollBound = false;
+  var tocUpdateFn = null;
   function initTOC() {
     var tocNav = $('#tocNav');
     var toc = $('#toc');
     if (!tocNav || !toc) return;
+    if (document.body.classList.contains('gate-pending')) {
+      tocNav.innerHTML = '';
+      $('.chapter-layout') && $('.chapter-layout').classList.remove('has-toc');
+      return;
+    }
     var body = $('.chapter-body') || $('.home-body');
     if (!body) return;
     var heads = $all('h2, h3', body).filter(function (h) {
@@ -275,20 +273,37 @@
     heads.forEach(function (h) {
       var a = document.createElement('a');
       a.href = '#' + h.id;
-      a.textContent = h.getAttribute('data-toc') || h.textContent.replace(/^\s*[\d.]+\s*/, '').trim();
+      var custom = h.getAttribute('data-toc');
+      if (custom) {
+        a.textContent = custom;
+      } else {
+        var clone = h.cloneNode(true);
+        $all('.h2-num, .h3-num', clone).forEach(function (el) { el.remove(); });
+        if (clone.querySelector('mjx-container') || /\\\(|\\\[/.test(clone.innerHTML)) {
+          a.innerHTML = clone.innerHTML.trim();
+        } else {
+          a.textContent = clone.textContent.replace(/^\s*\d+[A-Za-z]?(?:\.\d+)*\s*/, '').trim();
+        }
+      }
       if (h.tagName === 'H3') a.className = 'toc-h3';
       tocNav.appendChild(a);
     });
+    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+      window.MathJax.typesetPromise([tocNav]).catch(function () {});
+    }
     var links = $all('a', tocNav);
     var targets = heads;
-    function update() {
+    tocUpdateFn = function () {
       var pos = window.scrollY + 110;
       var current = 0;
       targets.forEach(function (h, i) { if (h.offsetTop <= pos) current = i; });
       links.forEach(function (a, i) { a.classList.toggle('is-current', i === current); });
+    };
+    tocUpdateFn();
+    if (!tocScrollBound) {
+      tocScrollBound = true;
+      window.addEventListener('scroll', function () { if (tocUpdateFn) tocUpdateFn(); }, { passive: true });
     }
-    update();
-    window.addEventListener('scroll', update, { passive: true });
   }
 
   /* ---------- Widget: mean width ---------- */
@@ -400,13 +415,17 @@
     var root = $('#productFormulaWidget');
     if (!root) return;
     var numEl = $('#pf-num'), denEl = $('#pf-den'), runBtn = $('#pf-run'), barsEl = $('#pf-bars'), resEl = $('#pf-result');
+    function gcd(a, b) {
+      while (b) { var t = a % b; a = b; b = t; }
+      return a;
+    }
     function factorize(n) {
       var f = {};
-      var d = 2;
+      while (n % 2 === 0) { f[2] = (f[2] || 0) + 1; n /= 2; }
+      var d = 3;
       while (d * d <= n) {
         while (n % d === 0) { f[d] = (f[d] || 0) + 1; n /= d; }
-        d = (d === 2) ? 3 : d + 2;
-        if (d > 50000 && n > 1) { f[n] = (f[n] || 0) + 1; n = 1; break; }
+        d += 2;
       }
       if (n > 1) f[n] = (f[n] || 0) + 1;
       return f;
@@ -417,6 +436,8 @@
         resEl.innerHTML = '<span class="pf-error">请输入两个正整数（建议不超过 10¹²），分母不能为 0。</span>';
         barsEl.innerHTML = ''; return;
       }
+      var g = gcd(num, den);
+      num /= g; den /= g;
       var fn = factorize(num), fd = factorize(den);
       var primes = {};
       Object.keys(fn).forEach(function (p) { primes[p] = (primes[p] || 0) + fn[p]; });
@@ -477,7 +498,7 @@
       outEl.innerHTML =
         '<span class="readout-pill">log₂(1 + ε/√(1−ε²)) <b>' + logTerm.toFixed(3) + '</b></span>' +
         '<span class="readout-pill">β = b/(b+q) <b>' + beta.toFixed(3) + '</b></span>' +
-        '<span class="readout-pill">排名下界 R ≥ <b>' + bound.toFixed(3) + '</b></span>' +
+        '<span class="readout-pill">秩下界 R ≥ <b>' + bound.toFixed(3) + '</b></span>' +
         '<span class="readout-pill">R 为整数 ⇒ R ≥ <b>' + ceilR + '</b></span>';
       $all('.rb-r-out', root).forEach(function (el) { el.textContent = r; });
       $all('.rb-b-out', root).forEach(function (el) { el.textContent = b; });
@@ -486,6 +507,20 @@
     }
     [rEl, bEl, qEl, eEl].forEach(function (el) { on(el, 'input', run); });
     run();
+  }
+
+  function initPrintDetails() {
+    var openedForPrint = [];
+    window.addEventListener('beforeprint', function () {
+      openedForPrint = [];
+      $all('details.solution').forEach(function (d) {
+        if (!d.open) { d.open = true; openedForPrint.push(d); }
+      });
+    });
+    window.addEventListener('afterprint', function () {
+      openedForPrint.forEach(function (d) { d.open = false; });
+      openedForPrint = [];
+    });
   }
 
   function init() {
@@ -500,6 +535,7 @@
     initMeanWidth();
     initProductFormula();
     initRankBound();
+    initPrintDetails();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
