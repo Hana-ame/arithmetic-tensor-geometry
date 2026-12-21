@@ -86,6 +86,15 @@ def build():
         r"</ol>"
     )
 
+    body.append(callout(
+        "两条深层结构直觉：为何张量在域迹与乘积公式中具备标量所缺乏的代数保护",
+        r"<ol>"
+        r"<li><strong>域迹操作中的共轭稳定性（本地可逆标量缩放不变性）：</strong>在经典单标量域迹 \(\operatorname{Tr}_{K/\mathbb{Q}}(\xi x)\) 中，只要乘子 \(\xi\) 在某一个阿基米德嵌入 \(\sigma\) 处的共轭模长剧烈放大，该单个共轭项就会主导整体上界并破坏估计。然而对三阶及更高阶张量 \(T \in V_1 \otimes V_2 \otimes V_3\)，沿不同张量腿施加互为倒数的本地可逆标量缩放（在一条腿上乘以 \(c \neq 0\)、在另一条腿上乘以 \(c^{-1}\)）属于本地可逆线性变换 \(\mathrm{GL}(V_1)\times \mathrm{GL}(V_2)\times \mathrm{GL}(V_3)\)，在 Strassen 限制序下完全等价（\(T \le T' \le T\)），对谱泛函不产生任何额外开销（\(\Phi_S(T') = \Phi_S(T)\)）。这种本地规范自由度允许跨腿重新均衡各嵌入处的缩放尺度，使张量在域迹回粘中天然抵御个别共轭模长发散。</li>"
+        r"<li><strong>缺乏乘法逆元使乘积公式自然转化为单边高度守恒律：</strong>对任意非零标量 \(x \in K^\times\)，由于 \(x\) 与 \(x^{-1}\) 同时存在，对两者分别施加高度不等式会强制 Artin–Whaples 乘积公式收缩为严格双边等式 \(\sum_v \log |x|_v = 0\)。相比之下，三腿张量在张量半环中不存在乘法逆元 \(T^{-1}\)，Strassen 限制单调性仅沿单向传递；因此跨所有位的乘积公式推广到张量后，自然呈现为<strong>单边高度守恒不等式</strong>（以对数代数高度控制阿基米德位与无穷多个非阿基米德位之间的单向间隙，正是 Theorem A.1 与 Theorem 1.3 的结构根源）。</li>"
+        r"</ol>",
+        "note",
+    ))
+
     # ------------------------------------------------------------------
     # 8A.3
     # ------------------------------------------------------------------
@@ -106,7 +115,7 @@ def build():
     ))
 
     body.append(
-        r"<p>下表把预印本系列中涉及的五类代表性方向放到同一张模板里对照，特别标出“哪一部分复用了公共引擎、哪一部分依赖各领域专属的重型归约”，以及各自的证据等级（沿用第 0 章的 A/B/C/D 分级）：</p>"
+        r"<p>下表把预印本系列中涉及的六类代表性方向放到同一张模板里对照，特别标出“哪一部分复用了公共引擎、哪一部分依赖各领域专属的重型归约”，以及各自的证据等级（沿用第 0 章的 A/B/C/D 分级）：</p>"
     )
 
     body.append(table(
@@ -147,8 +156,15 @@ def build():
                 "验证不同比较同构（Betti / de Rham / \\(p\\)-adic）下过滤权重与张量放置的相容性",
                 "B/C（框架性比较定理属 B，具体猜想推论属 C）",
             ],
+            [
+                "算术几何：弱 BSD 秩猜想与 \\(\\Sha\\) 有限性（Family 386，2026-12-19）",
+                "椭圆曲线 \\(E/\\mathbb{Q}\\) 的算术相交与各素数位点计数张量",
+                "椭圆曲线 \\(L\\)-函数黎曼猜想（解析侧）+ Adelic 比较与谱平坦空间 \\(\\mathrm{CAT}(0)\\) 凸性",
+                "拆成双向不等式：\\(m\\) 个独立有理点迫使前 \\(m\\) 个 Taylor 系数为零；反之从算术相交恢复零点重数并构造 \\(m\\) 个有理点（注：主论文未确定一般首项系数，不等价于完整精细 BSD 公式）",
+                "C（2026-12-19 发布，12-20 通过 Lean 内核重放，待第二、三层审计）",
+            ],
         ],
-        caption="表 8A.1 · ATG 统一双边估计框架在五个数学分支中的对应结构",
+        caption="表 8A.1 · ATG 统一双边估计框架在六个数学分支中的对应结构",
     ))
 
     # ------------------------------------------------------------------
@@ -183,7 +199,7 @@ def build():
     body.append(
         r"<p>评价 ATG 究竟“已经做出了多少经得起检验的贡献”，必须严格区分第 0 章与第 11 章建立的三层验证边界：</p>"
         r"<ul>"
-        r"<li><strong>第一层（Lean 形式化内核重放）：</strong>截至 2026-12-19，公开仓库的总体形式化覆盖率约为 42%；MIT 的 Andrew Sutherland 与滑铁卢大学的 Michael Rubinstein 等学者成功在本地重放了部分核心文件的 Lean 检验，但也明确指出：内核通过只说明该文件在形式系统内无逻辑跳步，且部分前沿族（如 Family 379/382/385）仍存在未覆盖或弱化的范围边界。</li>"
+        r"<li><strong>第一层（Lean 形式化内核重放）：</strong>截至 2026-12-19，公开仓库的总体形式化覆盖率约为 42%；MIT 的 Andrew Sutherland 与滑铁卢大学的 Michael Rubinstein 等学者成功在本地重放了部分核心文件的 Lean 检验，但也明确指出：内核通过只说明该文件在形式系统内无逻辑跳步，且部分前沿族（如 Family 379/382/385）仍存在未覆盖或弱化的范围边界。2026-12-19 OpenAI 发布 <strong>Family 386</strong>（共 4 篇预印本，含 896 页 \(E/\mathbb{Q}\) 弱 BSD 秩猜想主论文、985 页椭圆曲线 \(L\)-函数及其对称幂黎曼猜想、602 页数域阿贝尔簇 \(\Sha\) 有限性与 79 页正特征除子 Tate 猜想/函数域完整 BSD）；2026-12-20 MIT 的 Andrew Sutherland 独立重放了其 Lean 导出（含 <code>WeierstrassCurve.Affine.Rat.weakBSD</code>、<code>finite_tateShafarevich</code>、提取出的 <code>EllipticRH.lean</code> 及函数域完整 BSD，含 Mathlib 共约 14,694 模块 / 160 万行代码），全部 48 项检验通过，同时明确说明主论文未确定一般首项 Taylor 系数且不替代人工语义与同行评议。</li>"
         r"<li><strong>第二层（规范等价性审计）：</strong>形式化陈述里的定义是否与数学界公认的 ERH、abc、Schanuel 等经典陈述严格等价，有没有在翻译成 Lean 代码时悄悄引入额外假设或退化边界，仍需要逐行人工核对。</li>"
         r"<li><strong>第三层（完整人工同行评议）：</strong>整套预印本系列（2026-11-24 至 2026-12-14）尚未完成期刊同行评议。因此，目前最稳妥的判断是：ATG 展示了一种<strong>极具启发性的跨领域统一方法论</strong>（特别是把张量谱几何与 Adelic 乘积公式结合的思路），但其最高调的 C 级猜想应用仍处于公开检验阶段，不应提前当成既成定理引用。</li>"
         r"</ul>"
@@ -193,7 +209,7 @@ def build():
         "<b>本章参考与核查来源：</b>"
         "MathOverflow Q518206 公开讨论（<a href='https://mathoverflow.net/questions/518206/what-is-the-main-new-idea-in-euclidean-geometry-in-the-asymptotic-spectrum-of-t' target='_blank' rel='noopener'>What is the main new idea in Euclidean geometry in the asymptotic spectrum of tensors?</a>）；"
         "Michael Rubinstein (Waterloo), <a href='https://www.math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf' target='_blank' rel='noopener'>ERH 预印本导读</a>；"
-        "以及第 0 章与第 11 章记录的 2026-12-12 至 2026-12-19 独立复核记录。"
+        "Andrew Sutherland (MIT), <a href='https://math.mit.edu/~drew/openai-bsd/' target='_blank' rel='noopener'>Lean exports of OpenAI's proofs of weak BSD and related results (2026-12-20)</a>；以及第 0 章与第 11 章记录的 2026-12-12 至 2026-12-20 独立复核记录。"
     ))
 
     examples = [
@@ -257,7 +273,7 @@ def build():
         "goals": [
             "说清二阶矩阵秩的唯一性与高阶张量几何参数化谱泛函族的本质差异",
             "理解带位置张量与双误差刚性为何能突破经典 Chebyshev 单整数框架的瓶颈",
-            "能把矩阵乘法、向日葵、abc/Schanuel、ERH、Hodge 五类应用纳入统一的双边估计框架中对照",
+            "能把矩阵乘法、向日葵、abc/Schanuel、ERH、Hodge 六类应用纳入统一的双边估计框架中对照",
             "区分“公共下界引擎”与“问题专属归约”，并准确表述 2026-12-20 的三层验证边界",
         ],
         "gate": None,

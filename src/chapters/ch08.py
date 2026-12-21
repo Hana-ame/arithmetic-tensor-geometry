@@ -48,7 +48,17 @@ def build():
 
     b.append(r'<h2 id="cat0"><span class="h2-num">8.3</span><span>\(\mathrm{CAT}(0)\)：为什么谱空间比欧氏空间“更瘦”</span></h2>')
     b.append(r'''
-<p>2026-11-24 论文证明：谱平坦空间在 Alexandrov 意义下具有非正曲率，即满足 \(\mathrm{CAT}(0)\) 中点不等式。这里不需要曲面几何的完整定义，只需记住它的比较含义：把任意三个点 \(x,y,z\) 连成测地三角形，取 \(x,y\) 的中点 \(m\)，那么 \(z\) 到 \(m\) 的距离不超过欧氏比较三角形中对应中点的距离。</p>
+<p>2026-11-24 论文证明：谱平坦空间在 Alexandrov 意义下具有全局非正曲率，即构成一个 \(\mathrm{CAT}(0)\) 度量空间。记号 \(\mathrm{CAT}(0)\) 由 Gromov 命名，取自 Élie <b>C</b>artan、Aleksandr <b>A</b>lexandrov 与 Viktor <b>T</b>oponogov 的首字母，括号中的 \(0\) 表示以常曲率 \(\kappa=0\) 的二维欧氏平面 \(\mathbb{E}^2\) 作为比较模型空间（标准教材见 Bridson–Haefliger，《<i>Metric Spaces of Non-Positive Curvature</i>》）。</p>
+<div class="callout definition"><div class="callout-title">正式定义 · \(\mathrm{CAT}(0)\) 度量空间与 Bruhat–Tits 中点不等式等价性（A 级标准数学）</div>
+<ol>
+<li><strong>测地度量空间（Geodesic Metric Space）：</strong>设 \((X, d)\) 为度量空间。若对任意两点 \(x,y\in X\)，均存在等距嵌入 \(\gamma:[0,d(x,y)]\to X\) 满足 \(\gamma(0)=x\)、\(\gamma(d(x,y))=y\) 且对一切 \(s,t\) 有 \(d(\gamma(s),\gamma(t))=|s-t|\)（称其像为连接 \(x,y\) 的<strong>测地线段</strong> \([x,y]\)），则称 \((X,d)\) 为测地度量空间。</li>
+<li><strong>测地三角形与欧氏比较三角形：</strong>任取三点 \(p,q,r\in X\) 及三段测地线构成测地三角形 \(\Delta(p,q,r)\)。在二维欧氏平面 \(\mathbb{E}^2\) 中存在（在刚体运动下唯一的）<strong>欧氏比较三角形</strong> \(\bar\Delta(\bar p,\bar q,\bar r)\)，满足三边等长：\(d_{\mathbb{E}^2}(\bar p,\bar q)=d(p,q)\)、\(d_{\mathbb{E}^2}(\bar q,\bar r)=d(q,r)\)、\(d_{\mathbb{E}^2}(\bar r,\bar p)=d(r,p)\)。若点 \(u\in [p,q]\) 与 \(\bar u\in[\bar p,\bar q]\) 满足 \(d_{\mathbb{E}^2}(\bar p,\bar u)=d(p,u)\)，称 \(\bar u\) 为 \(u\) 的<strong>比较点</strong>（其余两边同理）。</li>
+<li><strong>\(\mathrm{CAT}(0)\) 条件：</strong>若对 \((X,d)\) 中<strong>任意</strong>测地三角形 \(\Delta(p,q,r)\) 以及三角形边界上<strong>任意</strong>两点 \(u,v\in\Delta(p,q,r)\) 及其比较点 \(\bar u,\bar v\in\bar\Delta(\bar p,\bar q,\bar r)\)，恒有
+\[d(u,v)\;\le\; d_{\mathbb{E}^2}(\bar u,\bar v),\]
+则称 \((X,d)\) 为 <strong>\(\mathrm{CAT}(0)\) 空间</strong>（即所有测地三角形均不比等边长的欧氏三角形更“胖”）。</li>
+<li><strong>与 Bruhat–Tits（CN）中点不等式的等价性：</strong>对完备测地度量空间，上述三角形比较定义与下方公式中的 <strong>Bruhat–Tits（CN）中点不等式</strong>完全等价。该不等式最初源于 Bruhat 与 Tits 对 \(p\)-adic 代数群仿射 Bruhat–Tits 建筑的研究；在完备 \(\mathrm{CAT}(0)\) 空间中，它直接推出任意两点间测地线唯一，且距离函数沿测地线具有凸性。</li>
+</ol>
+</div>
 ''')
     b.append(formula(
         r"d(z,m)^2\le\frac12 d(z,x)^2+\frac12 d(z,y)^2-\frac14 d(x,y)^2,\qquad m=\text{\(x,y\) 的测地中点}.",

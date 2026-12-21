@@ -15,15 +15,15 @@ sys.path.insert(0, str(SRC / "chapters"))
 from components import chapter_page, index_page  # noqa: E402
 from figures import FIGURES  # noqa: E402
 
-import ch00, ch00a, ch01, ch02, ch03, ch04, ch04a, ch05, ch06, ch07, ch08, ch08a, ch09, ch10, ch11, ch12a, ch12b, ch12c, ch12d, ch16, ch17  # noqa: E402
+import ch00, ch00a, ch01, ch02, ch03, ch04, ch04a, ch05, ch05a, ch06, ch07, ch08, ch08a, ch08b, ch08c, ch09, ch10, ch11, ch12a, ch12b, ch12c, ch12d, ch16, ch17  # noqa: E402
 
-MODULES = [ch00, ch00a, ch01, ch02, ch03, ch04, ch04a, ch05, ch06, ch07, ch08, ch08a, ch09, ch10, ch11, ch12a, ch12b, ch12c, ch12d, ch16, ch17]
+MODULES = [ch00, ch00a, ch01, ch02, ch03, ch04, ch04a, ch05, ch05a, ch06, ch07, ch08, ch08a, ch08b, ch08c, ch09, ch10, ch11, ch12a, ch12b, ch12c, ch12d, ch16, ch17]
 
 GROUPS = [
     ("起点", ["00-orientation", "00a-intuition-qa"]),
     ("小学 → 高中 → 本科", ["01-elementary", "02-highschool", "03-undergrad"]),
-    ("代数数论与谱几何", ["04-algebra-numbertheory", "04a-gaussian-primes", "05-spectral-geometry"]),
-    ("前沿：算术张量几何", ["06-two-errors", "07-adelic-comparison", "08-frontier", "08a-why-atg-works"]),
+    ("代数数论与谱几何", ["04-algebra-numbertheory", "04a-gaussian-primes", "05-spectral-geometry", "05a-euclidean-tensor-geometry"]),
+    ("前沿：算术张量几何", ["06-two-errors", "07-adelic-comparison", "08-frontier", "08a-why-atg-works", "08b-hodge-bsd-atg", "08c-atg-proof-catalog"]),
     ("验收与工具", ["09-exam", "10-symbols", "11-references"]),
     ("附录：全书精解、AI 延伸与正式数学桥接", ["12-appendix-part1a", "13-appendix-part1b", "14-appendix-part2", "15-appendix-part3", "16-appendix-ai-systems", "17-appendix-formal-bridge"]),
 ]
@@ -71,8 +71,8 @@ def validate(chapters):
         errors.append("duplicate chapter ids")
     expected = [
         "00-orientation", "00a-intuition-qa", "01-elementary", "02-highschool", "03-undergrad",
-        "04-algebra-numbertheory", "04a-gaussian-primes", "05-spectral-geometry", "06-two-errors",
-        "07-adelic-comparison", "08-frontier", "08a-why-atg-works", "09-exam", "10-symbols", "11-references",
+        "04-algebra-numbertheory", "04a-gaussian-primes", "05-spectral-geometry", "05a-euclidean-tensor-geometry", "06-two-errors",
+        "07-adelic-comparison", "08-frontier", "08a-why-atg-works", "08b-hodge-bsd-atg", "08c-atg-proof-catalog", "09-exam", "10-symbols", "11-references",
         "12-appendix-part1a", "13-appendix-part1b", "14-appendix-part2", "15-appendix-part3", "16-appendix-ai-systems", "17-appendix-formal-bridge",
     ]
     if ids != expected:
