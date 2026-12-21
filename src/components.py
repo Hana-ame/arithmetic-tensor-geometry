@@ -55,6 +55,61 @@ def widget(title, sub, body, wid=None):
     )
 
 
+
+def extract_toc_items(body_html, has_examples=False):
+    """Extract (tag, id, num, title_html) from chapter body outside <details>."""
+    cleaned = re.sub(r"<details\b[^>]*>.*?</details>", "", body_html, flags=re.S | re.I)
+    pattern = re.compile(r"<(h2|h3)\b([^>]*)>(.*?)</\1>", re.S | re.I)
+    items = []
+    for m in pattern.finditer(cleaned):
+        tag = m.group(1).lower()
+        attrs = m.group(2)
+        inner = m.group(3)
+        id_m = re.search(r'id=["\']([^"\']+)["\']', attrs)
+        if not id_m:
+            continue
+        hid = id_m.group(1)
+        num_m = re.search(r'<span\s+class=["\']h[23]-num["\']>(.*?)</span>', inner, re.S)
+        num = re.sub(r"<[^>]+>", "", num_m.group(1)).strip() if num_m else ""
+        title_raw = re.sub(r'<span\s+class=["\']h[23]-num["\']>.*?</span>', "", inner, flags=re.S)
+        title_clean = re.sub(r"</?span[^>]*>", "", title_raw).strip()
+        items.append((tag, hid, num, title_clean))
+    if has_examples:
+        items.append(("h2", "examples", "练", "例题与参考答案"))
+    return items
+
+
+def render_inline_toc(items):
+    """Render an always-visible in-page chapter Table of Contents card."""
+    if not items:
+        return ""
+    lis = []
+    for tag, hid, num, title in items:
+        cls = "chapter-toc-item is-h3" if tag == "h3" else "chapter-toc-item"
+        num_html = f'<span class="chapter-toc-num">{num}</span>' if num else '<span class="chapter-toc-dot" aria-hidden="true">·</span>'
+        lis.append(
+            f'<li class="{cls}"><a href="#{esc(hid)}">{num_html}<span class="chapter-toc-text">{title}</span></a></li>'
+        )
+    return (
+        '<nav class="chapter-toc" aria-label="本章目录">'
+        '<div class="chapter-toc-head"><span class="chapter-toc-title">本章目录</span>'
+        f'<span class="chapter-toc-count">共 {len(items)} 节</span></div>'
+        f'<ol class="chapter-toc-list">{"".join(lis)}</ol>'
+        '</nav>'
+    )
+
+
+def render_aside_toc(items):
+    """Pre-populate right-hand sticky TOC links at build time."""
+    if not items:
+        return ""
+    links = []
+    for tag, hid, num, title in items:
+        cls = ' class="toc-h3"' if tag == "h3" else ""
+        prefix = f"{num} " if (num and tag == "h2") else ""
+        links.append(f'<a href="#{esc(hid)}"{cls}>{prefix}{title}</a>')
+    return "".join(links)
+
 def h2(hid, num, title):
     return f'<h2 id="{esc(hid)}"><span class="h2-num">{num}</span><span>{title}</span></h2>'
 
@@ -110,12 +165,12 @@ def gate(gate_id, title, intro, questions, pass_text, review_html=""):
     review = f'<details class="gate-review"><summary>没通过？回到这些先修位置</summary>{review_html}</details>' if review_html else ''
     return (
         f'<section class="gate" data-gate-id="{esc(gate_id)}" data-pass-text="{esc(pass_text)}" aria-label="先修门禁">'
-        f'<div class="gate-head"><span class="gate-kicker">先修门禁 · 不允许跳步</span>'
+        f'<div class="gate-head"><span class="gate-kicker">先修门禁 · 支持跳过直读</span>'
         f'<h2 class="gate-title" style="margin:0;padding:0;display:block;border:0;">{title}</h2>'
         f'<span class="gate-status">待检查</span></div>'
-        f'<p class="gate-intro">{intro} <b>未通过时本章正文与例题保持锁定；4 题全对后一并解锁正文、例题与下一页。</b></p>'
+        f'<p class="gate-intro">{intro} <b>未通过时本章正文与例题默认折叠；全对后自动解锁，或随时点击“跳过门禁 · 直接看正文”自由阅读。</b></p>'
         f'{"".join(qs)}'
-        f'<div class="gate-actions"><button type="button" class="btn btn-accent gate-check">检查先修并解锁</button>'
+        f'<div class="gate-actions"><button type="button" class="btn btn-accent gate-check">检查先修并解锁</button><button type="button" class="btn gate-bypass" data-gate-bypass>跳过门禁 · 直接看正文</button>'
         f'<span class="gate-result" role="status" aria-live="polite"></span></div>'
         f'{review}'
         f'</section>'
@@ -223,6 +278,7 @@ def topbar(root):
     <a class="top-link hide-mobile" href="{root}index.html">学习地图</a>
     <a class="top-link hide-mobile" href="{root}chapters/09-exam.html">综合验收</a>
     <a class="top-link" href="{root}chapters/10-symbols.html">符号表</a>
+    <button type="button" class="free-read-btn" id="freeReadBtn" data-free-read-toggle aria-pressed="false" title="开启后无需答题即可直接阅读全部章节正文">免门禁阅读：关</button>
     <span class="progress-pill" data-progress-pill>门禁 0 / 10</span>
   </nav>
 </header>
@@ -232,10 +288,114 @@ def topbar(root):
 def footer(root, year="2026"):
     return f"""
 <footer class="footer">
-  <span>算术张量几何 · 学习地图 · 内容版本 {year}-12-16</span>
+  <span>算术张量几何 · 学习地图 · 内容版本 {year}-12-20</span>
   <span>前沿部分基于 2026-12 预印本；学习定位与证据状态见 <a href="{root}chapters/00-orientation.html">第 0 章</a> 与 <a href="{root}chapters/11-references.html">文献页</a>。</span>
 </footer>
 """
+
+
+
+# ---------------------------------------------------------------------------
+# Build-time cross-reference auto-linker (reduces memory load across chapters)
+# ---------------------------------------------------------------------------
+XREF_TERMS = [
+    # Theorems & Corollaries (exact word boundaries)
+    ("Theorem 1.1", "06-two-errors", "theorem-1-1", "第 6 章 · 双误差主定理：Y = Z + G + L 下的共享标签刚性界"),
+    ("Corollary 1.2", "06-two-errors", "corollary", "第 6 章 · 双误差主定理的直接推论"),
+    ("Theorem 2.1", "06-two-errors", "rank-bound", "第 6 章 · 单切分秩界定理"),
+    ("Theorem A.1", "07-adelic-comparison", "theorem-a1", "第 7 章 · Adelic 比较定理"),
+    ("Theorem 1.3", "07-adelic-comparison", "simultaneous", "第 7 章 · 同时 Adelic 比较与 Smith 因子不等式"),
+    ("Theorem H.1", "07-adelic-comparison", "hodge", "第 7 章 · Hodge 过滤比较定理"),
+    ("Theorem 5.8", "08-frontier", "spectral-flat", "第 8 章 · 模谱平坦空间主定理"),
+    ("Theorem 16.4", "08-frontier", "field-trace", "第 8 章 · 域迹乘子存在性阈值 ρQ ≥ H/g⁴"),
+    ("Theorem 16.7", "08-frontier", "field-trace", "第 8 章 · 多项式证书与全局回粘定理"),
+    # Core named concepts & theorems (longer phrases before shorter prefixes)
+    ("小 Coppersmith–Winograd", "06-two-errors", "cut-ranks-miss", "第 6 章 · 单切分秩失效的三阶张量反例"),
+    ("平面欧氏价格定理", "05-spectral-geometry", "euclidean-prices", "第 5 章 · 平面上共享标签的价格等于凸包半周长乘以 log₂ d"),
+    ("Smith 因子不等式", "07-adelic-comparison", "simultaneous", "第 7 章 · 同时 Adelic 比较中的 Smith 因子上界"),
+    ("Minkowski 凸体定理", "17-appendix-formal-bridge", "bridge-trace", "附录 A6 · 存在非零格点乘子 ξ 的几何证明"),
+    ("Cauchy 投影公式", "17-appendix-formal-bridge", "bridge-spectrum", "附录 A6 · 用支持函数证明归一化均宽 W(S) 等于凸包半周长"),
+    ("双误差主定理", "06-two-errors", "theorem-1-1", "第 6 章 · Theorem 1.1：Y = Z + G + L 下的定量稳定性"),
+    ("模谱平坦空间", "08-frontier", "spectral-flat", "第 8 章 · 正特征（模 p）下的谱平坦空间结构"),
+    ("谱平坦空间", "08-frontier", "spectral-flat", "第 8 章 · 谱平坦空间与 CAT(0) 几何基础"),
+    ("二维格点盒", "08-frontier", "lattice-box", "第 8 章 · 格点盒张量与 N×N 缩放结构"),
+    ("Adelic 比较", "07-adelic-comparison", "theorem-a1", "第 7 章 · 跨阿基米德位与非阿基米德位的张量比较"),
+    ("Hodge 过滤", "07-adelic-comparison", "hodge", "第 7 章 · Theorem H.1：上同调过滤与张量放置比较"),
+    ("单切分秩界", "06-two-errors", "rank-bound", "第 6 章 · Theorem 2.1：二部切分给出的秩下界"),
+    ("归一化均宽", "05-spectral-geometry", "mean-width", "第 5 章 · W(S)：平面上恰为点集凸包的半周长"),
+    ("多项式证书", "08-frontier", "field-trace", "第 8 章 · 域迹与多项式证书构造方法"),
+    ("张量高度", "04-algebra-numbertheory", "height", "第 4 章 · 数域上张量的高度定义"),
+    ("乘积公式", "04-algebra-numbertheory", "abs", "第 4 章 · 所有位绝对值的乘积恒等于 1"),
+    ("共享标签", "05-spectral-geometry", "shared-label", "第 5 章 · D_I(d)：多站点共同持有的 d 选 1 标签张量"),
+    ("符号总表", "10-symbols", "basic", "第 10 章 · 全书符号总表"),
+]
+
+_XREF_SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "code", "pre", "script", "style", "figcaption", "summary", "dt", "th", "svg", "button"}
+_XREF_TOKEN_RE = re.compile(r"(<[^>]+>|\\\(.*?\\\)|\\\[.*?\\\]|\$\$.*?\$\$)", re.S)
+_XREF_TAG_RE = re.compile(r"^<(/?)([a-zA-Z0-9]+)\b([^>]*?)(/?)>$", re.S)
+
+def _build_xref_regex(current_id):
+    active = {}
+    parts = []
+    for term, page, anchor, tip in XREF_TERMS:
+        if page == current_id:
+            continue
+        active[term] = (page, anchor, tip)
+        if re.match(r"^[A-Za-z]", term):
+            parts.append(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9.])")
+        else:
+            parts.append(re.escape(term))
+    if not parts:
+        return None, active
+    return re.compile("|".join(parts)), active
+
+
+def add_xrefs(html, current_id):
+    """Auto-link first occurrence per <h2> section of prior theorems/symbols to their definition anchors."""
+    if not html or current_id == "10-symbols":
+        return html
+    pat, active = _build_xref_regex(current_id)
+    if pat is None:
+        return html
+
+    tokens = _XREF_TOKEN_RE.split(html)
+    stack = []
+    seen_in_section = set()
+    out = []
+
+    for tok in tokens:
+        if not tok:
+            continue
+        if tok.startswith("<") and tok.endswith(">"):
+            m = _XREF_TAG_RE.match(tok)
+            if m:
+                closing, tag, _, self_closing = m.group(1), m.group(2).lower(), m.group(3), m.group(4)
+                if tag == "h2" and not closing:
+                    seen_in_section.clear()
+                if tag in _XREF_SKIP_TAGS and not self_closing:
+                    if closing:
+                        if stack and stack[-1] == tag:
+                            stack.pop()
+                        elif tag in stack:
+                            stack.remove(tag)
+                    else:
+                        stack.append(tag)
+            out.append(tok)
+        elif tok.startswith((r"\(", r"\[", "$$")):
+            out.append(tok)
+        else:
+            if stack:
+                out.append(tok)
+            else:
+                def _repl(match):
+                    term = match.group(0)
+                    if term in seen_in_section:
+                        return term
+                    seen_in_section.add(term)
+                    page, anchor, tip = active[term]
+                    return f'<a class="xref" href="{page}.html#{anchor}" title="{esc(tip)}">{term}</a>'
+                out.append(pat.sub(_repl, tok))
+    return "".join(out)
 
 
 def chapter_page(ch, chapters, groups, prev_ch, next_ch):
@@ -302,6 +462,9 @@ def chapter_page(ch, chapters, groups, prev_ch, next_ch):
 
     crumbs = f'<nav class="crumbs" aria-label="面包屑"><a href="../index.html">学习地图</a><span>/</span><span aria-current="page">{ch["nav_num"]} · {ch["short"]}</span></nav>'
     article_id = "gate" if g else "top"
+    toc_items = extract_toc_items(ch["body"], has_examples=bool(ch.get("examples")))
+    inline_toc_html = render_inline_toc(toc_items)
+    aside_toc_html = "" if g else render_aside_toc(toc_items)
 
     body_class = ' class="gate-pending"' if g else ''
     gate_lock_note = (
@@ -333,15 +496,16 @@ def chapter_page(ch, chapters, groups, prev_ch, next_ch):
     {gate_html}
     {gate_lock_note}
     <div class="chapter-body tex2jax_process">
-      {ch["body"]}
+      {inline_toc_html}
+      {add_xrefs(ch["body"], ch["id"])}
     </div>
-    {ex_html}
+    {add_xrefs(ex_html, ch["id"])}
     <nav class="chapter-nav" aria-label="章节翻页">
       {prev_html}
       {next_html}
     </nav>
   </article>
-  <aside class="toc" id="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><nav id="tocNav"></nav></aside>
+  <aside class="toc" id="toc" aria-label="本页目录"><div class="toc-title">本页目录</div><nav id="tocNav">{aside_toc_html}</nav></aside>
   </div>
 </main>
 </div>

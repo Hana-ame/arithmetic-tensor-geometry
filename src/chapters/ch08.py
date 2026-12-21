@@ -157,6 +157,15 @@ def build():
   <li>Feng 的 arXiv:2612.21913v1 是教学综述，属二手材料，本站只在需要直观解释时参考其说法，证明来源仍以一手的四篇预印本与 Strassen、Bryant–Tupper、Neukirch、Voisin 等标准文献为准。</li>
 </ul>
 ''')
+    b.append(callout(
+        "2026-12-12 至 12-19 外部独立核查与文献呼应批注",
+        "<ul>"
+        "<li><b>独立 Lean 内核审计（Layer 1）：</b>MIT 的 Andrew Sutherland（<code>math.mit.edu/~drew/erh/</code>、<code>beal/</code>、<code>schanuel/</code>）在无网络沙箱中使用多套独立 Lean 内核重放器与声明比对工具（<code>leanchecker</code>、<code>lean4lean</code>、<code>nanoda</code>、<code>con-leche</code>、<code>con-ron</code> 与 <code>comparator</code>）复核了 Family 384（ERH，1,081 模块 / 199,784 行，挑战陈述与 Google DeepMind <code>formal-conjectures</code> 文本一致）以及 abc、Beal、Schanuel 挑战文件；滑铁卢大学 Michael Rubinstein（<code>math.uwaterloo.ca/~mrubinst/openai_erh/</code>）亦于 12 月 12 日完成 ERH 独立复核并发布阅读指南（v1.1，12 月 14 日）。</li>"
+        "<li><b>形式化覆盖缺口（Layer 2 边界）：</b>OpenAI 官方 README 指出仓库中仅约 42% 的顶层结果完成形式化，未形式化部分可能存在问题；具体到本站核心四篇：Family 379（<code>[P1]</code>）尚无人完成形式陈述与论文语义的逐项对齐核对；Family 382（<code>[P2]</code>）的 Lean 文件不覆盖论文的一般张量界、单值性定理与 Mumford–Tate 猜想；Family 385（<code>[P4]</code>）的 Lean 证明仅覆盖 Beal 猜想与 Fermat 大定理（且采用与第一篇论文不同的证明路线），未覆盖其余三篇配套预印本（包括 <code>[P4]</code> 的一般同时 Adelic 比较构造）。</li>"
+        "<li><b>独立学术论文与社区讨论印证：</b><code>arXiv:2611.38525v3</code>（2026-12-07）在独立复杂性综述中综合了 <code>[P1]</code> 的欧氏/CAT(0) 谱实现与 \(\omega=9/4\) 框架；Tokuhiro Eto（<code>hexagon:2612.01637v1</code>，2026-12-13）与 <code>hexagon:2612.01899v3</code>（2026-12-15）分别对算术张量几何与 <code>[P3]</code> Theorem A.1 进行了独立拆解与组合延伸；MathOverflow Q518206 与 2026-12-10 社区修订版（<code>oai-math-revised</code>，Issue #99）确认了本路线对 Strassen 谱点、半周长/均宽及 Bryant–Tupper 多样性理论渊源的刻画准确无误。</li>"
+        "</ul>",
+        "note"
+    ))
 
     b.append('<h2 id="summary"><span class="h2-num">8.8</span><span>本章小结：一张完整的路线图</span></h2>')
     b.append(checklist(

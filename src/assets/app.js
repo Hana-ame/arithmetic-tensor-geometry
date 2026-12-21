@@ -11,9 +11,11 @@
       var data = raw ? JSON.parse(raw) : {};
       if (!data.gates) data.gates = {};
       if (!data.selfChecks) data.selfChecks = {};
+      if (!data.bypassed) data.bypassed = {};
+      if (typeof data.freeRead !== 'boolean') data.freeRead = false;
       return data;
     } catch (e) {
-      return { gates: {}, selfChecks: {} };
+      return { gates: {}, selfChecks: {}, bypassed: {}, freeRead: false };
     }
   }
   function saveStore() {
@@ -125,15 +127,40 @@
     });
   }
 
-  function setGatePassedUI(gate, passed) {
-    gate.classList.toggle('is-passed', passed);
-    document.body.classList.toggle('gate-pending', !passed);
+  function isGateUnlocked(id) {
+    return !!(store.gates[id] || store.freeRead || (store.bypassed && store.bypassed[id]));
+  }
+
+  function setGatePassedUI(gate, passed, bypassed) {
+    var unlocked = !!(passed || bypassed);
+    gate.classList.toggle('is-passed', !!passed);
+    gate.classList.toggle('is-bypassed', !passed && !!bypassed);
+    document.body.classList.toggle('gate-pending', !unlocked);
     var status = $('.gate-status', gate);
-    if (status) status.textContent = passed ? '已通过 · 本章解锁' : '待检查';
+    if (status) {
+      status.textContent = passed ? '已通过 · 本章解锁' : (bypassed ? '已跳过 · 自由阅读中' : '待检查');
+    }
+    var bypassBtn = $('.gate-bypass', gate);
+    if (bypassBtn) {
+      if (passed) {
+        bypassBtn.classList.add('hidden');
+      } else {
+        bypassBtn.classList.remove('hidden');
+        bypassBtn.textContent = bypassed ? '恢复门禁锁定' : '跳过门禁 · 直接看正文';
+      }
+    }
     var result = $('.gate-result', gate);
-    if (passed) {
-      result.className = 'gate-result ok';
-      result.textContent = gate.getAttribute('data-pass-text') || '先修检查通过。';
+    if (result) {
+      if (passed) {
+        result.className = 'gate-result ok';
+        result.textContent = gate.getAttribute('data-pass-text') || '先修检查通过。';
+      } else if (bypassed) {
+        result.className = 'gate-result ok';
+        result.textContent = '已开启自由阅读：下方正文、例题与下一页已解锁，仍可随时作答上方自测。';
+      } else {
+        result.className = 'gate-result';
+        result.textContent = '';
+      }
     }
   }
 
@@ -162,18 +189,40 @@
       var id = gate.getAttribute('data-gate-id');
       var checkBtn = $('.gate-check', gate);
 
-      if (store.gates[id]) {
-        // Restore a passed gate: check the stored selected options if any, otherwise show correct options.
-        setGatePassedUI(gate, true);
-        markGateOptions(gate, true);
-        $all('.gate-opt input', gate).forEach(function (inp) { inp.disabled = true; });
-        if (checkBtn) { checkBtn.textContent = '门禁已通过'; checkBtn.disabled = true; }
-        updateNextCard(gate, true);
-      } else {
-        setGatePassedUI(gate, false);
-        updateNextCard(gate, false);
-        $all('.gate-opt input', gate).forEach(function (inp) { inp.disabled = false; });
+      var bypassBtn = $('.gate-bypass', gate);
+      function refreshGateState() {
+        var passed = !!store.gates[id];
+        var bypassed = !passed && isGateUnlocked(id);
+        if (passed) {
+          setGatePassedUI(gate, true, false);
+          markGateOptions(gate, true);
+          $all('.gate-opt input', gate).forEach(function (inp) { inp.disabled = true; });
+          if (checkBtn) { checkBtn.textContent = '门禁已通过'; checkBtn.disabled = true; }
+          updateNextCard(gate, true);
+        } else {
+          setGatePassedUI(gate, false, bypassed);
+          updateNextCard(gate, bypassed);
+          $all('.gate-opt input', gate).forEach(function (inp) { inp.disabled = false; });
+        }
       }
+      gate._refreshGateState = refreshGateState;
+      refreshGateState();
+
+      on(bypassBtn, 'click', function () {
+        if (store.gates[id]) return;
+        if (store.freeRead) {
+          store.freeRead = false;
+          delete store.bypassed[id];
+          updateFreeReadButton();
+        } else if (store.bypassed[id]) {
+          delete store.bypassed[id];
+        } else {
+          store.bypassed[id] = true;
+        }
+        saveStore();
+        refreshGateState();
+        initTOC();
+      });
 
       on(checkBtn, 'click', function () {
         if (gate.classList.contains('is-passed')) return;
@@ -208,7 +257,7 @@
         if (wrong === 0 && unanswered === 0) {
           store.gates[id] = { at: new Date().toISOString() };
           saveStore();
-          setGatePassedUI(gate, true);
+          setGatePassedUI(gate, true, false);
           $all('.gate-opt input', gate).forEach(function (inp) { inp.disabled = true; });
           if (checkBtn) { checkBtn.textContent = '门禁已通过'; checkBtn.disabled = true; }
           updateNextCard(gate, true);
@@ -267,6 +316,10 @@
     var heads = $all('h2, h3', body).filter(function (h) {
       return !h.closest('details') && h.id;
     });
+    var exSec = $('#examples');
+    if (exSec && !document.body.classList.contains('gate-pending')) {
+      heads.push(exSec);
+    }
     if (heads.length < 2) return;
     $('.chapter-layout') && $('.chapter-layout').classList.add('has-toc');
     tocNav.innerHTML = '';
@@ -274,7 +327,9 @@
       var a = document.createElement('a');
       a.href = '#' + h.id;
       var custom = h.getAttribute('data-toc');
-      if (custom) {
+      if (h.id === 'examples') {
+        a.textContent = '例题与参考答案';
+      } else if (custom) {
         a.textContent = custom;
       } else {
         var clone = h.cloneNode(true);
@@ -526,7 +581,30 @@
   function init() {
     initSidebar();
     initReadingProgress();
-    initGates();
+    function updateFreeReadButton() {
+    var btn = $('#freeReadBtn');
+    if (!btn) return;
+    var active = !!store.freeRead;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    btn.textContent = active ? '免门禁阅读：开' : '免门禁阅读：关';
+  }
+  function initFreeReadToggle() {
+    updateFreeReadButton();
+    var btn = $('#freeReadBtn');
+    if (!btn) return;
+    on(btn, 'click', function () {
+      store.freeRead = !store.freeRead;
+      saveStore();
+      updateFreeReadButton();
+      $all('.gate').forEach(function (g) {
+        if (typeof g._refreshGateState === 'function') g._refreshGateState();
+      });
+      initTOC();
+    });
+  }
+  initGates();
+  initFreeReadToggle();
     initSelfChecks();
     applyNavStatus();
     applyHomeStatus();
