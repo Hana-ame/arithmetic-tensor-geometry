@@ -207,6 +207,9 @@ window.MathJax = {
   tex: {
     inlineMath: [['\\(', '\\)']],
     displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    macros: {
+      Sha: '\\text{Ш}'
+    },
     processEscapes: true,
     tags: 'none'
   },

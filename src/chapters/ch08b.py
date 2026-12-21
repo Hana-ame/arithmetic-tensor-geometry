@@ -32,7 +32,7 @@ def build():
         r"\Phi_S^{\mathrm{dR}}\!\big(Y_{\mathrm{coh}},\, F^\bullet\big) \;\longleftrightarrow\; \Phi_S^{\mathrm{B},\,\ell}\!\big(Y_{\mathrm{coh}}\big) \qquad (\text{Theorem H.1 · Hodge 过滤与 Adelic 比较})",
         [
             (r"Y_{\mathrm{coh}}", "由光滑射影簇上同调群的杯积（cup product）或张量结构诱导的多线性张量。"),
-            (r"F^\bullet", "de Rham 上同调上的 Hodge 过滤（\(F^p H^k_{\mathrm{dR}}(X) = \bigoplus_{r \ge p} H^{r,k-r}\)），记录复结构下的全纯微分阶数。"),
+            (r"F^\bullet", r"de Rham 上同调上的 Hodge 过滤（\(F^p H^k_{\mathrm{dR}}(X) = \bigoplus_{r \ge p} H^{r,k-r}\)），记录复结构下的全纯微分阶数。"),
             (r"\Phi_S^{\mathrm{dR}},\, \Phi_S^{\mathrm{B},\,\ell}", "分别在阿基米德位（Betti/de Rham 周期比较）与非阿基米德位（\(\ell\)-adic / \(p\)-adic 比较）下，对应几何配置 \(S\) 的谱价格泛函。"),
             (r"\text{目标作用}", "约束周期之间的代数关系并推进阿贝尔簇的 Mumford–Tate 猜想（桥接 Hodge 群与 \(\ell\)-adic 伽罗瓦群的李代数），而不是直接对一般簇构造代数闭链。"),
         ],
@@ -107,7 +107,7 @@ def build():
         [
             [
                 "核心数学对象",
-                "复射影簇 \(X\) 的有理 Hodge 类与上同调 Hodge 过滤 \(F^\bullet\)",
+                r"复射影簇 \(X\) 的有理 Hodge 类与上同调 Hodge 过滤 \(F^\bullet\)",
                 "椭圆曲线 \(E/\mathbb{Q}\) 的有理点群 \(E(\mathbb{Q})\) 与 \(L(E,s)\)",
                 "由代数/上同调/算术相交诱导的多线性张量 \(Y\)",
             ],

@@ -14,6 +14,9 @@ window.MathJax = {
   tex: {
     inlineMath: [['\\(', '\\)']],
     displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    macros: {
+      Sha: '\\text{Ш}'
+    },
     processEscapes: true,
     tags: 'none'
   },
@@ -88,7 +91,7 @@ window.MathJax = {
   <li><strong>单跳满分 vs 多跳性能显著退化：</strong>NVIDIA 的 <b>RULER</b> 基准（Hsieh et al., 2024）系统证实，几乎所有模型在 S-NIAH 上接近满分，但在多跳变量追踪（Variable Tracking）与聚合任务上有效上下文急剧萎缩，且 Mamba/RWKV 大幅落后于 Transformer。</li>
   <li><strong>混合架构与低秩碰撞：</strong>Stanford 的 <b>Zoology / Based</b>（Arora et al., 2023–2024）发现穿插少量注意力层即可消除 97.4% 的召回差距；<b>Mamba-3</b>（ICLR 2026）实测纯模型在 4k 检索仅约 34%，加入注意力层组成 5:1 混合架构后跃升至 100%；<b>LoLA</b>（2026）亦指出纯低秩线性注意力在关联召回中会出现记忆碰撞，必须配合稀疏缓存。</li>
 </ul>
-<div class="table-wrap"><table class=""><caption class="table-caption">表 A5.2　算术张量几何与 LLM 长上下文多跳推理的算法映射</caption><thead><tr><th>算术张量几何对象</th><th>LLM 长上下文推理里的算法实体</th><th>算法含义</th></tr></thead><tbody><tr><td>观察点（站点）</td><td>长上下文中相隔很远的 \(k\) 个关键 token 位置（如条件 A、规则 B、问题 C）</td><td>需要跨距离协同对齐的多个语义位置。</td></tr><tr><td>两两变量（导线）</td><td>标准点积注意力 \(QK^T\) 或压缩后的低秩 KV / 隐状态通道</td><td>标准注意力每一层本质上只做两两配对交互，压缩后通道比特数受限。</td></tr><tr><td>目标共享张量 \(Y\)</td><td>多跳联合对齐任务（如 \(Y_{ijk}=\mathbf{1}\{	ext{实体}_i=	ext{实体}_j=	ext{实体}_k\}\)）</td><td>要求三处或更多处信息锁进同一个共享状态。</td></tr><tr><td>切秩（cut rank）</td><td>单跳检索（把输入切一刀分成“上下文”与“当前问题”两半）</td><td>单跳检索只测了单边切秩，极低秩捷径也能拿高分，却测不出多跳瓶颈。</td></tr></tbody></table></div><h3 id="llm-diagnose">动作一：区分优化不足与表达容量下界（压缩下界诊断）</h3>
+<div class="table-wrap"><table class=""><caption class="table-caption">表 A5.2　算术张量几何与 LLM 长上下文多跳推理的算法映射</caption><thead><tr><th>算术张量几何对象</th><th>LLM 长上下文推理里的算法实体</th><th>算法含义</th></tr></thead><tbody><tr><td>观察点（站点）</td><td>长上下文中相隔很远的 \(k\) 个关键 token 位置（如条件 A、规则 B、问题 C）</td><td>需要跨距离协同对齐的多个语义位置。</td></tr><tr><td>两两变量（导线）</td><td>标准点积注意力 \(QK^T\) 或压缩后的低秩 KV / 隐状态通道</td><td>标准注意力每一层本质上只做两两配对交互，压缩后通道比特数受限。</td></tr><tr><td>目标共享张量 \(Y\)</td><td>多跳联合对齐任务（如 \(Y_{ijk}=\mathbf{1}\{\text{实体}_i=\text{实体}_j=\text{实体}_k\}\)）</td><td>要求三处或更多处信息锁进同一个共享状态。</td></tr><tr><td>切秩（cut rank）</td><td>单跳检索（把输入切一刀分成“上下文”与“当前问题”两半）</td><td>单跳检索只测了单边切秩，极低秩捷径也能拿高分，却测不出多跳瓶颈。</td></tr></tbody></table></div><h3 id="llm-diagnose">动作一：区分优化不足与表达容量下界（压缩下界诊断）</h3>
 <p>在做低秩 KV 压缩（如 DeepSeek 提出的多头潜在注意力 MLA, Multi-Head Latent Attention）与低比特 KV 量化时，压缩后的注意力同样对应三项分解：</p>
 <div class="formula-card" data-formula><div class="formula-head"><span class="formula-tag">D 级 · 算法映射</span><span class="formula-label">LLM 状态压缩与多跳推理的表达下界诊断接口（D 级算法映射）</span></div><div class="math">\[Y_{\text{multi-hop}} = Z_{\text{low-rank}} + G_{\text{sparse/route}} + L_{\text{kv-quant}}\]</div><div class="symbols"><div class="symbols-title">符号解释 · 紧贴公式下方</div><dl class="symbol-list"><div class="symbol-row"><dt>\(Y_{\text{multi-hop}}\)</dt><dd>目标多跳推理对应的精确多方关联张量。</dd></div><div class="symbol-row"><dt>\(Z_{\text{low-rank}}\)</dt><dd>低秩 KV 投影或固定维度隐状态所能承载的低自由度两两交互。</dd></div><div class="symbol-row"><dt>\(G_{\text{sparse/route}}\)</dt><dd>稀疏注意力剪枝（丢弃小权重 token）或混合专家模型（MoE, Mixture-of-Experts）Top-k 离散路由引入的结构化截断误差。</dd></div><div class="symbol-row"><dt>\(L_{\text{kv-quant}}\)</dt><dd>INT4 / FP4 KV 量化或 softmax 核近似引入的数值舍入误差。</dd></div></dl></div></div>
 <div class="callout definition"><div class="callout-title">关键架构区分：序列长度压缩 vs 单 token 特征低秩压缩</div><p>在套用压缩下界时，必须严格区分两类完全不同的压缩轴，不能混为一谈：</p><ul><li><b>序列长度方向压缩（\(O(L)\to O(1)\)）：</b>线性注意力、Mamba、S4 等状态空间模型（SSM, State Space Model）把整段历史上下文压进固定大小隐状态，直接撞上 Jelassi 等人的序列长度比特下界；当序列长度 \(L\) 与多跳共享状态超过状态容量时必然溢出。</li><li><b>单 token 特征维度低秩压缩（\(O(L\cdot d_c)\)）：</b>以 DeepSeek <b>MLA</b> 为代表，它把每个 token 的多头 K/V 联合压缩为低维潜向量（例如 512 维潜向量 + 64 维解耦旋转位置编码 RoPE 键，使 KV 显存减少约 93%），但<b>依然随序列长度 \(L\) 逐 token 保留独立潜向量缓存</b>。因此 MLA 不会像固定状态模型那样因序列变长而必然发生长度溢出，它的容量瓶颈位于<b>单步多头特征秩与解耦 RoPE 维度</b>。</li></ul></div>

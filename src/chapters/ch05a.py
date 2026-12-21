@@ -35,7 +35,7 @@ def build():
         r"d_\varphi(x, y) \;:=\; H\!\big(\Delta_{\{x,y\},2}\big) \;=\; \log_2 \varphi\!\big(D_{\{x,y\}}(2)\big), \qquad d_\varphi(x,z) \;\le\; d_\varphi(x,y) + d_\varphi(y,z)",
         [
             (r"\Delta_{\{x,y\},2} = D_{\{x,y\}}(2)", "仅在模式 \(x\) 与 \(y\) 之间共享 1 比特（二阶单位矩阵 \(I_2\)）、其余模式均为一维平凡空间的共享标签张量。"),
-            (r"d_\varphi(x,y)", "由谱点 \(\varphi\) 在模式集合 \(I\) 上诱导的对称距离函数。"),
+            (r"d_\varphi(x,y)", r"由谱点 \(\varphi\) 在模式集合 \(I\) 上诱导的对称距离函数。"),
             (r"d_\varphi(x,z) \le d_\varphi(x,y) + d_\varphi(y,z)", "三角不等式的代数证明：在模式 \(y\) 处施加本地双线性收缩 \(A_y(e_a\otimes e_b)=\delta_{ab}\)，可将 \(D_{\{x,y\}}(2) \otimes D_{\{y,z\}}(2)\) 限制到 \(D_{\{x,z\}}(2)\)；由限制单调性与张量积可加性立即得 \(H(D_{\{x,z\}}(2)) \le H(D_{\{x,y\}}(2)) + H(D_{\{y,z\}}(2))\)。"),
         ],
         label="式 (5A.1) · 谱点诱导的度量空间与三角不等式的代数推导",
@@ -49,7 +49,7 @@ def build():
         r"H\!\big(\Delta_{S,q}\big) \;=\; \delta(S)\,\log_2 q, \qquad \text{在平坦欧氏实现中 } \delta(S) \;=\; W(S) \;=\; \frac{1}{2}\int_{\mathbb{S}^{k-1}} \Big(\max_{x\in S}\langle x, u\rangle - \min_{x\in S}\langle x, u\rangle\Big)\,d\sigma(u)",
         [
             (r"\Delta_{S,q} = D_S(q)", "集合 \(S\) 中全部模式共同持有同一个 \(q\) 选 1 标签的单位对角张量。"),
-            (r"\delta(S)", "由谱点诱导的多样性泛函（Bryant–Tupper diversity），对二元集合退化为谱距离 \(\delta(\{x,y\})=d_\varphi(x,y)\)。"),
+            (r"\delta(S)", r"由谱点诱导的多样性泛函（Bryant–Tupper diversity），对二元集合退化为谱距离 \(\delta(\{x,y\})=d_\varphi(x,y)\)。"),
             (r"W(S)", "当谱点实现为欧氏空间 \(\mathbb{R}^k\) 中的平坦配置 \(S=\{x_i : i\in I\}\) 时，\(\delta(S)\) 精确等于凸包的归一化均宽；当 \(k=2\) 时，由 Cauchy 投影公式严格等于凸包半周长 \(\Delta(S)\)。"),
             (r"d\sigma(u)", "单位球面 \(\mathbb{S}^{k-1}\) 上的归一化旋转不变测度（使单位线段 \([0,1]\) 的归一化均宽恰好等于 \(1\)）。"),
         ],
@@ -93,8 +93,8 @@ def build():
     body.append(formula(
         r"\operatorname{diam}(S) \;\le\; \delta(S) \;\le\; \sum_{e \in E(T)} d_\varphi(e), \qquad \delta(A \cup C) \;\le\; \delta(A \cup B) + \delta(B \cup C) \;\;(B \neq \emptyset)",
         [
-            (r"\operatorname{diam}(S) = \max_{x,y\in S} d_\varphi(x,y)", "点集 \(S\) 在谱度量 \(d_\varphi\) 下的直径。"),
-            (r"T = (S, E(T))", "顶点集为 \(S\) 的任意一棵生成树，\(d_\varphi(e) = d_\varphi(u,v)\) 为树边 \(e=\{u,v\}\) 的谱长度。"),
+            (r"\operatorname{diam}(S) = \max_{x,y\in S} d_\varphi(x,y)", r"点集 \(S\) 在谱度量 \(d_\varphi\) 下的直径。"),
+            (r"T = (S, E(T))", r"顶点集为 \(S\) 的任意一棵生成树，\(d_\varphi(e) = d_\varphi(u,v)\) 为树边 \(e=\{u,v\}\) 的谱长度。"),
             (r"B \neq \emptyset", "Bryant–Tupper 多样性三角不等式的粘合条件：只要两个子集通过至少一个公共模式 \(b \in B\) 搭接，并集的多样性就不超过两者之和。"),
         ],
         label="式 (5A.4) · 谱多样性 \(\delta(S)\) 的树上下界与多样性三角不等式",
