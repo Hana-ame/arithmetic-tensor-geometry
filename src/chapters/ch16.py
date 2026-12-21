@@ -148,11 +148,25 @@ def build():
         caption="表 A5.3　算术张量几何在 Transformer 硬件与 LLM 算法中的对照"
     ))
 
+
+    b.append('<h3 id="existing-tools-and-veto">冷静对照：与现有更紧理论工具的边界，以及硬件物理筛选律</h3>')
+    b.append(callout(
+        "不要高估 ATG 的工程替代性：现有体系结构与算法理论已有更直接的紧工具",
+        "<p>在把 ATG 用作 AI 系统分析视角时，必须诚实对照硬件与算法界已经成熟的经典工具，避免用更重、更脆的渐近多线性理论去重复包装已有结论：</p>"
+        "<ul>"
+        r"<li><b>硬件布局与通信下界已有有限尺寸紧工具：</b>VLSI 物理设计早已用 <b>HPWL（外接矩形半周长）</b>与曼哈顿斯坦纳树评估多端线网走线；体系结构界也早已用 <b>Hong–Kung 红蓝石子博弈</b>、<b>Ballard–Demmel 通信下界</b>与 <b>Roofline 模型</b>给出带精确缓存容量 \(M\) 与常数系数的有限尺寸边界。相比之下，ATG 默认本地线性变换零成本、吞掉 \(o(n)\) 余项与大常数阈值，无法直接替代芯片 DSE 或 RTL 设计工具。</li>"
+        r"<li><b>算法表达下界有更强的非多线性工具（\(\mathrm{TC}^0\) 与多方通信复杂度）：</b>Merrill &amp; Sabharwal（2023–2024）用电路复杂度证明固定层数、对数精度 Transformer 严格落在常数深度阈值电路 <b>\(\mathrm{TC}^0\)</b> 内，直接解释了为什么堆宽度无法解决深层串行状态追踪，并指明了 <b>CoT（以时间换深度跃迁至 \(\mathrm{P}\)）</b>与<b>非对角状态转移（如 DeltaNet / Mamba-3）</b>的突破方向；Sanford 等人（2023–2024）与 Jelassi 等人（2024）则用多方通信复杂度在<b>有限序列长度 \(L\) 与任意非线性激活</b>下直接证明多跳分离，适用范围严格宽于纯多线性张量限制。</li>"
+        r"<li><b>硬件物理筛选律（为什么“纯算法直觉”常死在流片前）：</b>真实 GPU/TPU 受制于四条物理铁律——HBM 带宽墙、128 字节连续合并访存（Coalesced Access）、Tensor Core 规整稠密矩阵块（GEMM Tile），以及低精度数值稳定性。因此，许多在多线性或复杂度直觉上极其优雅的改进——包括<b>早期无分块的核函数线性注意力</b>（因果扫描打碎矩阵乘）、<b>非结构化 Token 级稀疏</b>（破坏合并访存导致带宽暴跌），以及直接对应三方共享直觉的<b>高阶三元注意力</b>（\(O(L^3)\) 显存爆炸，\(L=4096\) 单头 FP16 即达 137 GB）——在真实芯片上反而慢于或不可行于稠密 FlashAttention。真正落地的架构（FlashAttention、GQA/MLA、Mamba-2 SSD、块级稀疏 NSA）无一例外是理论余量与硅片物理双向妥协的产物。</li>"
+        "</ul>",
+        "warning"
+    ))
+
     b.append('<h2 id="a5-refs"><span class="h2-num">A5.4</span><span>本附录核验参考的一手文献</span></h2>')
     b.append(r'''
 <ul class="ref-list">
   <li><b>张量下界与紧性：</b>OpenAI, <i>Arithmetic tensor geometry</i> (2026-12-09/11 preprint, Theorem 1.1, Corollary 1.2, §1.2–1.3); Kopparty, Moshkovitz &amp; Zuiddam, <i>Geometric Rank of Tensors and Subrank of Matrix Multiplication</i>, Discrete Analysis (2023:1), proving tight border subrank \(\lceil \frac{3}{4}m^2\rceil\).</li>
   <li><b>硬件能耗与通信下界：</b>M. Horowitz, <i>1.1 Computing’s energy problem (and what we can do about it)</i>, ISSCC (2014); Hong &amp; Kung, <i>I/O complexity: The red-blue pebble game</i>, STOC (1981); Ballard, Demmel, Holtz &amp; Schwartz, <i>Minimizing communication in numerical linear algebra</i>, SIAM J. Matrix Anal. Appl. (2011); Raptor 3D-DRAM Accelerator, ISCA (2026).</li>
+  <li><b>电路复杂度与多方通信下界：</b>W. Merrill &amp; A. Sabharwal, <i>The Parallelism Tradeoff: Limitations of Log-Precision Transformers</i>, TACL (2023) &amp; <i>The Expressive Power of Transformers with Chain of Thought</i>, ICLR (2024); C. Sanford, D. Hsu &amp; M. Telgarsky, <i>Representational Strengths and Limitations of Transformers</i>, NeurIPS (2023) &amp; <i>Transformers, Parallel Computation, and Logarithmic Depth</i>, ICML (2024).</li>
   <li><b>LLM 状态压缩与多跳推理：</b>Jelassi, Brandfonbrener, Kakade &amp; Malach, <i>Repeat After Me: Transformers are Better than State Space Models at Copying</i>, ICML (2024); Hsieh et al. (NVIDIA), <i>RULER: What’s the Real Context Size of Your Long-Context Language Models?</i> (2024); Arora et al., <i>Zoology</i> (2023) &amp; <i>Based</i> (2024); <i>Mamba-3</i>, ICLR (2026); DeepSeek-AI, <i>DeepSeek-V2 / V3 (MLA)</i> (2024–2025); McDermott et al., <i>LoLA: Low-Rank Linear Attention with Sparse Caching</i> (2026).</li>
 </ul>
 ''')
