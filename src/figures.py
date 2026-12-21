@@ -1517,6 +1517,105 @@ def fig_gauss_factor_65():
     return wrap(840, 400, "65 的高斯素数分解与平方和表示", "".join(b))
 
 
+
+# ---------------------------------------------------------------------------
+# 34. Corrected ETG/ATG dependency & Lean verification map (Ch 08C)
+# ---------------------------------------------------------------------------
+def fig_atg_dependency_map():
+    b = []
+    b.append(rect(12, 10, 876, 512, 18, "", 'fill="#fffdf8" stroke="#d9cfbb"'))
+    # Title & column headers
+    b.append(T(450, 38, "ETG / ATG 论文体系技术依赖与 Lean 形式化覆盖全景（截至 2026-12-20）", "lbl", fill="#142033", size="14.5"))
+    b.append(T(116, 66, "基础与主框架", "lbl-sm", fill="#5b6778", size="11.5"))
+    b.append(T(390, 66, "对应核心桥梁 / 子引擎", "lbl-sm", fill="#5b6778", size="11.5"))
+    b.append(T(718, 66, "目标猜想族与验证状态", "lbl-sm", fill="#5b6778", size="11.5"))
+
+    def badge(x, y, col):
+        b.append(f'<circle cx="{x}" cy="{y}" r="4.5" fill="{col}"/>')
+
+    # --- Left column: Foundations & Core ---
+    # Strassen
+    b.append(rect(28, 82, 176, 68, 14, "", 'fill="#f4efe4" stroke="#9aa3b2" stroke-width="1.3"'))
+    badge(44, 102, "#64748b")
+    b.append(T(120, 106, "Strassen 渐近谱", "lbl-sm", fill="#142033", size="12.5"))
+    b.append(T(116, 128, "既有代数理论基础", "tiny", size="10.2"))
+
+    # ETG
+    b.append(rect(28, 174, 176, 76, 14, "fill-soft", 'stroke="#0f766e" stroke-width="1.6"'))
+    badge(44, 195, "#c88b16")
+    b.append(T(120, 199, "欧氏张量几何 ETG", "lbl-sm", fill="#142033", size="12.5"))
+    b.append(T(116, 220, "11-24 · 单域固定基域", "tiny", size="10.2"))
+    b.append(T(116, 237, "无需算术化直接出分支", "tiny", size="9.8", fill="#0b5954"))
+
+    # ATG (focal dark card)
+    b.append(rect(28, 294, 176, 102, 15, "", 'fill="#142033" stroke="#142033" stroke-width="1.5"'))
+    badge(44, 316, "#94a3b8")
+    b.append(T(120, 320, "算术张量几何 ATG", "lbl-sm", fill="#fff8eb", size="13"))
+    b.append(T(116, 344, "12-11 · 双误差主框架", "tiny", fill="#dfe9e7", size="10.2"))
+    b.append(T(116, 363, "模谱平坦 · 格点盒 · 域迹", "tiny", fill="#f6c56b", size="10"))
+    b.append(T(116, 382, "一般张量界未做 Lean", "tiny", fill="#cbd5e1", size="9.6"))
+
+    # Vertical connectors on left
+    b.append(arrow(116, 150, 116, 172, "ink", width=1.8, head=8))
+    b.append(arrow(116, 250, 116, 292, "ink", width=2.0, head=8))
+
+    # --- Middle column: 4 distinct bridges ---
+    bridges = [
+        (82, "均宽 W(S) 与 CAT(0) 三叉星", "单域 ETG 工具箱（不走 Adelic / Hodge）", "Tensor Power Trick · 并联电阻折扣", "fill-soft", "#0f766e", "#c88b16"),
+        (182, "Hodge 滤过 + 单值群与周期", "12-11 · Adelic-Hodge 与 Monodromy", "两篇桥梁均未做 Lean 形式化", "fill-violet", "#6650a4", "#64748b"),
+        (282, "Adelic 比较与同时比较", "12-11 Thm A.1 / 12-14 Thm 1.3", "跨位高度守恒 · Smith 因子上界", "fill-warm", "#c88b16", "#64748b"),
+        (382, "模谱平坦空间与算术相交", "12-11 Thm 5.8 · 格点盒 · 12-19 相交", "ERH 与弱 BSD 主路线（不依赖 Hodge）", "fill-accent", "#dd552e", "#0f766e"),
+    ]
+    for y, title, sub1, sub2, cls, col, bcol in bridges:
+        b.append(rect(264, y, 252, 82, 14, cls, f'stroke="{col}" stroke-width="1.5"'))
+        badge(280, y + 21, bcol)
+        b.append(T(394, y + 24, title, "lbl-sm", fill="#142033", size="12"))
+        b.append(T(390, y + 47, sub1, "tiny", size="10"))
+        b.append(T(390, y + 66, sub2, "tiny", size="9.8", fill=col))
+
+    # --- Right column: 4 conjecture families ---
+    families = [
+        (82, "Family 379 · 复杂性与组合", "ω = 9/4（无除法电路 Lean）· 算术电路", "向日葵猜想 · FFT 与纸带乘法", "fill-soft", "#0f766e", "#0f766e"),
+        (182, "Family 382 · 超越与周期（同族）", "Schanuel · p-adic Schanuel · 奇 ζ 值", "Leopoldt / Gross-Kuz'min · MT（无 Lean）", "fill-violet", "#6650a4", "#c88b16"),
+        (282, "Family 383 / 385 · 丢番图几何", "abc · Beal · 费马大定理（含 Lean）", "Vojta · 强 Bombieri-Lang · 有效 Zilber-Pink", "fill-warm", "#c88b16", "#c88b16"),
+        (382, "Family 384 / 386 · 解析与算术", "ERH（145 页）· 椭圆曲线 L-函数 RH", "弱 BSD（未定首项）· Ш 有限（48/48 通过）", "fill-accent", "#dd552e", "#0f766e"),
+    ]
+    for y, title, sub1, sub2, cls, col, bcol in families:
+        b.append(rect(562, y, 310, 82, 14, cls, f'stroke="{col}" stroke-width="1.5"'))
+        badge(578, y + 21, bcol)
+        b.append(T(721, y + 24, title, "lbl-sm", fill="#142033", size="12"))
+        b.append(T(717, y + 47, sub1, "tiny", size="10.2", fill="#142033"))
+        b.append(T(717, y + 66, sub2, "tiny", size="9.8", fill="#2f3d52"))
+
+    # --- Connectors: Left -> Middle -> Right ---
+    # ETG -> Row 1 (orthogonal up-right)
+    b.append(line(204, 200, 232, 200, "", 'stroke="#0f766e" stroke-width="1.9"'))
+    b.append(line(232, 200, 232, 123, "", 'stroke="#0f766e" stroke-width="1.9"'))
+    b.append(arrow(232, 123, 262, 123, "teal", width=1.9, head=8))
+
+    # ATG -> Rows 2, 3, 4 (clean orthogonal bus at x=232)
+    b.append(line(204, 345, 232, 345, "", 'stroke="#142033" stroke-width="2"'))
+    b.append(line(232, 223, 232, 423, "", 'stroke="#142033" stroke-width="1.8"'))
+    b.append(arrow(232, 223, 262, 223, "ink", width=1.8, head=8))
+    b.append(arrow(232, 323, 262, 323, "ink", width=1.8, head=8))
+    b.append(arrow(232, 423, 262, 423, "ink", width=1.8, head=8))
+
+    # Middle -> Right (4 straight arrows)
+    for y, col in [(123, "teal"), (223, "ink"), (323, "ink"), (423, "accent")]:
+        b.append(arrow(516, y, 560, y, col, width=1.9, head=8))
+
+    # Bottom legend bar
+    b.append(line(28, 478, 872, 478, "grid"))
+    badge(44, 498, "#0f766e")
+    b.append(T(54, 502, "含 Lean 形式化重放（内核通过）", "tiny", anchor="start", size="10.2", fill="#142033"))
+    badge(262, 498, "#c88b16")
+    b.append(T(272, 502, "族内部分覆盖（如 Schanuel / abc 有 Lean，MT / 一般界无）", "tiny", anchor="start", size="10.2", fill="#142033"))
+    badge(634, 498, "#64748b")
+    b.append(T(644, 502, "仅预印本 / 经典基础（无 Lean）", "tiny", anchor="start", size="10.2", fill="#142033"))
+
+    return wrap(900, 532, "ETG 与 ATG 论文体系技术依赖与 Lean 形式化覆盖全景图", "".join(b))
+
+
 # ---------------------------------------------------------------------------
 # Public registry
 # ---------------------------------------------------------------------------
@@ -1556,4 +1655,5 @@ FIGURES = {
     "two_squares": fig_two_squares,
     "gauss_primes_plot": fig_gauss_primes_plot,
     "gauss_factor_65": fig_gauss_factor_65,
+    "atg_dependency_map": fig_atg_dependency_map,
 }

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Chapter 08C: Detailed Proof-by-Contradiction Catalog Across All ETG/ATG Problems."""
-from components import callout, formula, h2, h3, source_box, table
+from components import callout, figure, formula, h2, h3, source_box, table
+from figures import FIGURES
 
 
 def build():
@@ -34,6 +35,14 @@ def build():
             (r"\text{④ 矛盾排除反例}", r"当高次幂 \(n\to\infty\) 且网格缩放 \(N\to\infty\) 使均摊余项渐近趋零时，左侧下界严格超过右侧上界，从而排除反例，证得原命题 \(W\)。"),
         ],
         label="式 (8C.1) · ETG/ATG 四步反证逻辑总链",
+    ))
+
+    body.append(figure(
+        FIGURES["atg_dependency_map"](),
+        34,
+        "ETG / ATG 公开预印本体系的技术依赖与 Lean 形式化覆盖全景（截至 2026-12-20）。",
+        read="先看左列分叉：单域 ETG 直接经由均宽与 CAT(0) 三叉星导出 Family 379（不经过 ATG）；ATG 则按技术桥梁拆成三条独立主线——Hodge 滤过/单值群对应 Family 382（含 p-adic Schanuel 与 Leopoldt/Gross–Kuz'min），Adelic 与同时比较对应 Family 383/385，模谱平坦空间与算术相交对应 Family 384/386（ERH 与弱 BSD 均不依赖 Hodge 滤过）。圆点颜色标出各节点的 Lean 覆盖差异。",
+        fid="fig-atg-dependency-map",
     ))
 
     # ------------------------------------------------------------------

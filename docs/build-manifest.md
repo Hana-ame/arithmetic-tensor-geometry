@@ -3,8 +3,8 @@
 - chapters: 24
 - examples (in chapter example sections): 157
 - formula cards: 112
-- numbered figures: 33
-- figure numbers: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33
+- numbered figures: 34
+- figure numbers: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34
 
 ## Pages
 
@@ -22,7 +22,7 @@
 - chapters/08-frontier.html (64457 bytes)
 - chapters/08a-why-atg-works.html (50234 bytes)
 - chapters/08b-hodge-bsd-atg.html (35841 bytes)
-- chapters/08c-atg-proof-catalog.html (49800 bytes)
+- chapters/08c-atg-proof-catalog.html (60237 bytes)
 - chapters/09-exam.html (43459 bytes)
 - chapters/10-symbols.html (36077 bytes)
 - chapters/11-references.html (33065 bytes)
